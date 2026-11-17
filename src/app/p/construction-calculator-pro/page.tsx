@@ -55,10 +55,10 @@ export default function ConstructionCalculatorGatewayPage() {
 
           {/* Heading */}
           <h1 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight leading-tight">
-            Select Your Role to Continue
+            Who Are You Building For?
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1.5 mb-6 max-w-md mx-auto">
-            Choose your edition for customized templates, checklists, and bill verification:
+            Select your role so we tailor the calculation templates, site checklists, and bill verification tools for your project:
           </p>
 
           {/* THE 2 ROLE BUTTONS - CLEAN, PROMINENT, MINIMUM DESCRIPTION */}
