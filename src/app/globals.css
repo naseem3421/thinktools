@@ -59,7 +59,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 45s linear infinite;
+  animation: marquee-scroll 95s linear infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -70,7 +70,7 @@
 
 @media (max-width: 640px) {
   .animate-marquee {
-    animation-duration: 35s;
+    animation-duration: 75s;
   }
 }
 

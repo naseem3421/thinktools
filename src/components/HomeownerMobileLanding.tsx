@@ -143,8 +143,8 @@ export default function HomeownerMobileLanding() {
       role: "First-time House Builders",
       city: "Hyderabad, Telangana",
       rating: 5,
-      savings: "Flagged 21 missing cement bags",
-      review: "The contractor bill check sheet flagged our cement billing. The contractor billed 195 bags of OPC, but the sheet calculated 172 bags maximum for that slab area. We counted the empty sacks on site and found a clear discrepancy of 21 bags before releasing payment.",
+      savings: "Flagged 23 missing cement bags",
+      review: "The contractor bill check sheet flagged our cement billing. The contractor billed 195 bags of OPC, but the sheet calculated 172 bags maximum for that slab area. We counted the empty sacks on site and found a clear discrepancy of 23 bags before releasing payment.",
     },
     {
       name: "Abhishek Verma",
@@ -196,7 +196,7 @@ export default function HomeownerMobileLanding() {
       <div className="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 py-1.5 px-3 text-center text-[10px] sm:text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-xs">
         <Sparkles className="w-3.5 h-3.5 fill-current shrink-0" />
         <span className="leading-tight">
-          ⚡ SPECIAL HOMEOWNER LAUNCH: ₹299/- (Regular ₹999/-) • 38 CONNECTED SHEETS • INSTANT DOWNLOAD
+          ⚡ SPECIAL HOMEOWNER LAUNCH: ₹299/- (Regular ₹999/-) • 40 CONNECTED SHEETS • INSTANT DOWNLOAD
         </span>
       </div>
 
@@ -238,45 +238,90 @@ export default function HomeownerMobileLanding() {
 
           {/* Subtitle with Clear Engineering Authority */}
           <p className="text-xs min-[380px]:text-[13px] sm:text-base text-slate-600 leading-relaxed mt-2.5 max-w-2xl">
-            The exact civil engineering calculation system calibrated for Indian site realities (IS 456 &amp; CPWD norms). Know exact quantities before concrete is poured and cross-check contractor running bills in 5 minutes.
+            Calculate exact cement, steel, bricks &amp; tiles before work begins. Cross-check contractor quotes and verify running bills in 5 minutes with zero guesswork.
           </p>
 
-          {/* 3-Minute Walkthrough Video Hero Card (High-Engagement Mobile Asset) */}
-          <div className="mt-4 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 text-white shadow-xl relative overflow-hidden">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 text-[10px] font-black uppercase">
-                    3-Min Demo Video
-                  </span>
-                  <span className="text-[11px] text-slate-400">Watch 38 Sheets in Action</span>
-                </div>
-                <h3 className="text-xs min-[380px]:text-sm sm:text-base font-bold text-white">
-                  See how an independent home builder cross-checks contractor bills
-                </h3>
+          {/* 30-Second Starter Blueprint Callout */}
+          <div className="mt-3.5 p-3 rounded-2xl bg-amber-500/10 border border-amber-300/80 flex items-center justify-between gap-3 text-left shadow-2xs">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="text-xl shrink-0">⚡</span>
+              <div className="text-xs">
+                <span className="font-extrabold text-slate-950">Don&apos;t want to measure every wall?</span>
+                <span className="text-slate-600 block sm:inline sm:ml-1">
+                  Pick a <strong>3BHK starter plan</strong> and get an accurate total cost in under 60 seconds.
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsSheetModalOpen(true)}
+              className="shrink-0 text-[11px] font-black text-amber-950 bg-amber-300 hover:bg-amber-400 px-3 py-1.5 rounded-xl transition-colors whitespace-nowrap cursor-pointer shadow-xs"
+            >
+              View Plans &rarr;
+            </button>
+          </div>
+
+          {/* 5-Minute Walkthrough Video Snapshot Card with Glowing Play Button */}
+          <div
+            onClick={() => openReel("main-calculator")}
+            className="mt-3.5 rounded-2xl border border-slate-800 bg-slate-950 text-white shadow-xl relative overflow-hidden group cursor-pointer"
+          >
+            {/* Visual Thumbnail Snapshot with Video Preview Frame */}
+            <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/screenshots/all_sheets/32_Dashboard.png"
+                alt="Construction Calculator Pro 5-Minute Video Walkthrough Preview"
+                className="w-full h-full object-cover object-top opacity-85 group-hover:scale-105 group-hover:opacity-95 transition-all duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-slate-950/20" />
+
+              {/* Top Video Badges */}
+              <div className="absolute top-2.5 inset-x-3 flex items-center justify-between">
+                <span className="px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 text-[10px] sm:text-xs font-black uppercase tracking-wider flex items-center gap-1 shadow-md">
+                  <Play className="w-2.5 h-2.5 fill-current" />
+                  <span>5-Min Video Walkthrough</span>
+                </span>
+                <span className="px-2 py-0.5 rounded bg-slate-950/80 backdrop-blur-xs border border-white/20 text-[10px] font-mono text-slate-300">
+                  Full HD • 04:54
+                </span>
               </div>
 
-              <button
-                type="button"
-                onClick={() => openReel("main-calculator")}
-                className="animate-blink-glow w-full sm:w-auto py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm border-2 border-amber-300 shadow-md shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.02] shrink-0 active:scale-[0.98]"
-              >
-                <div className="w-5 h-5 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center">
-                  <Play className="w-2.5 h-2.5 fill-amber-400 ml-0.5" />
+              {/* Center Glowing Play Button */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="relative">
+                  <div className="absolute -inset-3 rounded-full bg-amber-400/30 blur-md animate-pulse" />
+                  <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-2xl ring-4 ring-amber-300/80 group-hover:scale-110 group-hover:bg-amber-400 transition-all duration-200">
+                    <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-slate-950 ml-1 text-slate-950" />
+                  </div>
                 </div>
-                <span>Watch 3-Minute Video Demo</span>
-                <span className="relative flex h-2 w-2 shrink-0 ml-0.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
+              </div>
+
+              {/* Bottom Video Caption & Action Teaser */}
+              <div className="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider block">
+                    Watch 40 Sheets in Action
+                  </span>
+                  <p className="text-xs sm:text-sm font-extrabold text-white truncate drop-shadow-sm">
+                    See how a home builder verifies contractor bills &amp; materials
+                  </p>
+                </div>
+                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-amber-400/30 shrink-0">
+                  <span>Click to Play</span>
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                  </span>
                 </span>
-              </button>
+              </div>
             </div>
 
-            {/* Quick Authority Badges inside Hero Card */}
-            <div className="mt-3 pt-3 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] sm:text-xs text-slate-300">
+            {/* Quick Authority Badges inside Snapshot Card */}
+            <div className="p-2.5 sm:p-3 bg-slate-950 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] sm:text-xs text-slate-300">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>38 Connected Sheets</span>
+                <span>40 Connected Sheets</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -284,7 +329,7 @@ export default function HomeownerMobileLanding() {
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>IS 456 &amp; CPWD Norms</span>
+                <span>Indian Site Norms</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -294,7 +339,7 @@ export default function HomeownerMobileLanding() {
           </div>
 
           {/* Primary Action Button - Big, Bold, Mobile Thumb Friendly */}
-          <div className="mt-4 space-y-2">
+          <div className="mt-4 space-y-2.5">
             <button
               id="btn-hero-cta"
               onClick={() => setIsCheckoutOpen(true)}
@@ -305,6 +350,14 @@ export default function HomeownerMobileLanding() {
               <span className="text-slate-900 font-normal line-through text-xs sm:text-sm">₹999</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </button>
+
+            {/* Instant Delivery Assurance Pill */}
+            <div className="w-full flex items-center justify-center">
+              <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-900 text-center shadow-2xs">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span>Instant email download link + WhatsApp delivery confirmation — Works directly on your phone and laptop</span>
+              </div>
+            </div>
 
             {/* UPI Badges */}
             <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-slate-500 pt-0.5">
@@ -341,18 +394,18 @@ export default function HomeownerMobileLanding() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-1 flex-wrap">
                     <h3 className="text-xs sm:text-sm font-bold text-slate-900">
-                      The "50 Bags Cement Aur Mangwao" Phone Call
+                      The "50 Bags Cement Extra" Phone Call
                     </h3>
                     <span className="text-[10px] font-mono font-bold text-rose-700 bg-rose-100 px-1.5 py-0.2 rounded">
                       Loss: ₹30,000–₹60,000
                     </span>
                   </div>
                   <p className="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">
-                    Contractors frequently order 15-20% extra cement for "safety", which gets spoiled in rain or used on neighboring contracts.
+                    Contractors often ask for 15–20% extra cement for "safety", which gets wasted in rain or diverted elsewhere.
                   </p>
                   <p className="text-[11px] text-emerald-800 font-bold mt-1.5 flex items-center gap-1 bg-emerald-50 border border-emerald-200/60 p-1.5 rounded-lg">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span><strong>How it's solved:</strong> Tab 09 gives exact bag counts from your wall area &amp; mix ratio.</span>
+                    <span><strong>Solution:</strong> Enter room sizes to get exact bag counts for slabs, plaster &amp; brickwork before buying.</span>
                   </p>
                 </div>
               </div>
@@ -372,11 +425,11 @@ export default function HomeownerMobileLanding() {
                     </span>
                   </div>
                   <p className="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">
-                    Steel is billed in metric tons at ₹65,000–₹75,000/ton. Guessing thumb rules adds 1.5 to 2 tons of unnecessary steel.
+                    Steel costs ₹65–₹75/kg. Vague thumb rules cause contractors to order 1 to 2 tonnes of unnecessary steel at your expense.
                   </p>
                   <p className="text-[11px] text-emerald-800 font-bold mt-1.5 flex items-center gap-1 bg-emerald-50 border border-emerald-200/60 p-1.5 rounded-lg">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span><strong>How it's solved:</strong> Tab 07 calculates exact rebar weight with standard BBS cutting wastage.</span>
+                    <span><strong>Solution:</strong> Steel sheet calculates theoretical rebar weight with standard cutting allowances.</span>
                   </p>
                 </div>
               </div>
@@ -396,11 +449,11 @@ export default function HomeownerMobileLanding() {
                     </span>
                   </div>
                   <p className="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">
-                    Contractors tell you to buy 20-30 extra boxes of expensive tiles. Once cut, shops refuse returns, leaving ₹30,000 dead in storage.
+                    Buying 20–30 extra boxes of expensive tiles leads to unusable dead stock that tile dealers refuse to refund.
                   </p>
                   <p className="text-[11px] text-emerald-800 font-bold mt-1.5 flex items-center gap-1 bg-emerald-50 border border-emerald-200/60 p-1.5 rounded-lg">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span><strong>How it's solved:</strong> Tab 15 calculates room-by-room box counts with exact skirtings.</span>
+                    <span><strong>Solution:</strong> Paint &amp; Tiles sheet calculates exact room-by-room box counts including skirtings.</span>
                   </p>
                 </div>
               </div>
@@ -408,60 +461,7 @@ export default function HomeownerMobileLanding() {
           </div>
         </section>
 
-        {/* 5. SIDE-BY-SIDE: GUESSWORK VS. ENGINEERING PRECISION */}
-        <section className="py-7 px-3.5 sm:px-6 max-w-4xl mx-auto">
-          <div className="text-center mb-5">
-            <h2 className="text-lg sm:text-2xl font-black text-slate-950">
-              The Difference Between Stress &amp; Control
-            </h2>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {/* The Old Guesswork Method */}
-            <div className="bg-rose-950/5 border border-rose-200 rounded-2xl p-4 text-xs text-slate-700">
-              <div className="flex items-center gap-1.5 text-rose-700 font-bold mb-2">
-                <XCircle className="w-4 h-4" />
-                <span>Without Construction Calculator Pro</span>
-              </div>
-              <ul className="space-y-2 text-[11px] sm:text-xs">
-                <li className="flex items-start gap-1.5">
-                  <span className="text-rose-600 font-bold">✗</span>
-                  <span>Blind reliance on rough per-sqft verbal estimates.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="text-rose-600 font-bold">✗</span>
-                  <span>Handwritten running bills on Saturday night demanding cash.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="text-rose-600 font-bold">✗</span>
-                  <span>Unexplained budget escalations of ₹5–₹10 Lakhs by roof slab stage.</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* The Engineering System */}
-            <div className="bg-emerald-950/5 border border-emerald-300 rounded-2xl p-4 text-xs text-slate-800">
-              <div className="flex items-center gap-1.5 text-emerald-700 font-bold mb-2">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>With Construction Calculator Pro</span>
-              </div>
-              <ul className="space-y-2 text-[11px] sm:text-xs">
-                <li className="flex items-start gap-1.5">
-                  <span className="text-emerald-600 font-bold">✓</span>
-                  <span>Exact bill of quantities printed room-by-room before day 1.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="text-emerald-600 font-bold">✓</span>
-                  <span>Audit running contractor bills against calculated site quantities.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="text-emerald-600 font-bold">✓</span>
-                  <span>Total cost locked down with what-if price stress testing.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
 
         {/* 6. COMPLETE DELIVERABLES BREAKDOWN (THE VALUE STACK) */}
         <section className="py-7 bg-white border-y border-slate-200 px-3.5 sm:px-6">
@@ -484,7 +484,7 @@ export default function HomeownerMobileLanding() {
                   1
                 </div>
                 <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">38 Connected Calculation Sheets</h3>
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">40 Connected Calculation Sheets</h3>
                   <p className="text-[11px] text-slate-600 mt-0.5">Footings, columns, beams, slabs, brickwork, plaster, tiles, compound wall &amp; MEP.</p>
                 </div>
               </div>
@@ -520,7 +520,7 @@ export default function HomeownerMobileLanding() {
               </div>
             </div>
 
-            {/* Quick 38-Sheet Inspector Button */}
+            {/* Quick 40-Sheet Inspector Button */}
             <div className="mt-4 text-center">
               <button
                 type="button"
@@ -528,7 +528,7 @@ export default function HomeownerMobileLanding() {
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs border border-slate-700 shadow-2xs transition-all cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 text-amber-400" />
-                <span>Click to Inspect All 38 Sheets, Inputs &amp; Formulas</span>
+                <span>Click to Inspect All 40 Sheets, Inputs &amp; Formulas</span>
               </button>
             </div>
           </div>
@@ -581,7 +581,7 @@ export default function HomeownerMobileLanding() {
                     Construction Calculator Pro + All 3 Homeowner Companion Workbooks (₹499)
                   </h3>
                   <p className="text-[11px] text-slate-500">
-                    Individual tool price: ₹596 • Bundle price: ₹499 (Save an extra ₹97 • ₹1,896 total retail value)
+                    Get all 4 master workbooks for ₹499 (Regular ₹1,896 — Save 74% today)
                   </p>
                 </div>
 
@@ -777,7 +777,7 @@ export default function HomeownerMobileLanding() {
             <div className="py-3 space-y-1.5 text-xs text-slate-700 text-left">
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>38 Connected Sheets (.xlsx) with zero macros</span>
+                <span>40 Connected Sheets (.xlsx) with zero macros</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -802,16 +802,24 @@ export default function HomeownerMobileLanding() {
               </span>
             </button>
 
-            {/* Trust line */}
-            <div className="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-center gap-2 text-[10px] text-slate-500 text-center">
-              <span className="flex items-center gap-1 font-semibold text-slate-700">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                Instant UPI &amp; Cards (GPay, PhonePe, Paytm)
-              </span>
-              <span>•</span>
-              <span className="text-slate-600 font-medium">
-                Email Backup + WhatsApp Receipt
-              </span>
+            {/* Trust line & Delivery Assurance */}
+            <div className="mt-2.5 pt-2 border-t border-slate-100 space-y-2">
+              <div className="flex items-center justify-center">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] sm:text-[11px] font-semibold text-emerald-900 text-center">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>Instant email download link + WhatsApp delivery confirmation — Works directly on your phone and laptop</span>
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2 text-[10px] text-slate-500 text-center">
+                <span className="flex items-center gap-1 font-semibold text-slate-700">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  Instant UPI &amp; Cards (GPay, PhonePe, Paytm)
+                </span>
+                <span>•</span>
+                <span className="text-slate-600 font-medium">
+                  Email Backup + WhatsApp Receipt
+                </span>
+              </div>
             </div>
           </div>
         </section>
@@ -824,6 +832,10 @@ export default function HomeownerMobileLanding() {
 
           <div className="space-y-2">
             {[
+              {
+                q: "I am not good at Excel. Can I still use this?",
+                a: "100% Yes. All complex formula cells are locked in green so you can never break them. You only enter simple dimensions into yellow boxes, or just click one of the 4 starter blueprints."
+              },
               {
                 q: "Can I use this on my phone or do I need a computer?",
                 a: "You can view and use this on both. The file is a standard unlocked Microsoft Excel (.xlsx) workbook. You can open and edit it in the free Microsoft Excel app on your Android or iPhone, or open it on any Windows or Mac laptop or PC."
@@ -838,7 +850,7 @@ export default function HomeownerMobileLanding() {
               },
               {
                 q: "Does it support Feet & Inches?",
-                a: "Yes. In Quick Start & Setup, a single cell lets you toggle between Feet-Inches and Metres. Lengths, room areas, concrete volumes, rebar weight, and brick counts adapt immediately across all 38 sheets."
+                a: "Yes. In Quick Start & Setup, a single cell lets you toggle between Feet-Inches and Metres. Lengths, room areas, concrete volumes, rebar weight, and brick counts adapt immediately across all 40 sheets."
               },
               {
                 q: "How do I receive my download after payment?",
@@ -927,7 +939,7 @@ export default function HomeownerMobileLanding() {
         onOpenCheckout={() => setIsCheckoutOpen(true)}
       />
 
-      {/* 38-Tab Detailed Inspection Modal */}
+      {/* 40-Tab Detailed Inspection Modal */}
       <SheetCatalogModal
         isOpen={isSheetModalOpen}
         onClose={() => setIsSheetModalOpen(false)}

@@ -30,13 +30,13 @@ export default function Header({
             width={180}
             height={44}
             priority
-            className="h-7.5 sm:h-8.5 md:h-9 w-auto object-contain group-hover:opacity-95 transition-opacity"
+            className="h-6.5 min-[360px]:h-7.5 sm:h-8.5 md:h-9 w-auto object-contain group-hover:opacity-95 transition-opacity"
           />
         </Link>
 
         {isFocusMode ? (
           /* Focus Mode (Meta Ads Landing Page): Trust badge + Direct Buy CTA */
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
             <div className="hidden md:flex items-center gap-1.5 text-[11px] text-emerald-300 bg-emerald-950/70 border border-emerald-800/70 px-2.5 py-1 rounded-full font-medium">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>Instant Download • One-Time Payment</span>
@@ -44,9 +44,9 @@ export default function Header({
 
             <button
               onClick={onCtaClick}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-md shadow-amber-500/20 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] min-[360px]:text-xs sm:text-sm transition-all shadow-md shadow-amber-500/20 cursor-pointer whitespace-nowrap"
             >
-              <Zap className="w-3.5 h-3.5 fill-current" />
+              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current shrink-0" />
               <span>Get Access (₹{price})</span>
             </button>
           </div>

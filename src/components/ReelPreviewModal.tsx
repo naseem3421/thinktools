@@ -46,6 +46,8 @@ export default function ReelPreviewModal({
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(false); // Volume always ON by default
   const [progress, setProgress] = useState<number>(0);
+  const [currentTime, setCurrentTime] = useState<number>(0);
+  const [duration, setDuration] = useState<number>(294); // Default 4m 54s
   const [videoError, setVideoError] = useState<boolean>(false);
   const [showCenterIcon, setShowCenterIcon] = useState<boolean>(false);
   const [showControls, setShowControls] = useState<boolean>(false); // Texts around OFF by default
@@ -59,7 +61,7 @@ export default function ReelPreviewModal({
     onClose();
   };
 
-  // When viewing add-ons, 38 sheets (main calculator) is completely removed from the add-on player
+  // When viewing add-ons, 40 sheets (main calculator) is completely removed from the add-on player
   const isMainProductReel = activeReelId === "main-calculator";
   const isHomeownerReel =
     targetAudience === "homeowner" || HOMEOWNER_ADDON_IDS.includes(activeReelId);
@@ -227,10 +229,19 @@ export default function ReelPreviewModal({
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     const current = videoRef.current.currentTime;
-    const duration = videoRef.current.duration;
-    if (duration > 0) {
-      setProgress((current / duration) * 100);
+    const dur = videoRef.current.duration;
+    setCurrentTime(current);
+    if (dur > 0) {
+      setDuration(dur);
+      setProgress((current / dur) * 100);
     }
+  };
+
+  const formatTime = (seconds: number) => {
+    if (isNaN(seconds) || seconds < 0) return "00:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   };
 
   const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -254,19 +265,21 @@ export default function ReelPreviewModal({
       className="fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 bg-slate-950/92 backdrop-blur-md animate-in fade-in duration-200"
       onClick={handleClose}
     >
-      {/* Outer Wrapper centering strict 9:16 player and exterior controls */}
+      {/* Outer Wrapper centering player and exterior controls */}
       <div
-        className="relative flex items-center justify-center"
+        className={`relative flex flex-col items-center justify-center ${
+          isMainProductReel ? "w-[min(94vw,980px)]" : ""
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Exterior Desktop Close Button (never covers video) */}
+        {/* Exterior Close Button (never covers video) */}
         <button
           type="button"
           onClick={handleClose}
           aria-label="Close video player"
-          className="hidden md:flex absolute -top-12 -right-4 z-[60] p-2 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white transition-all cursor-pointer border border-white/20 shadow-xl hover:scale-110"
+          className="absolute -top-10 sm:-top-12 -right-1 sm:-right-2 z-[60] p-1.5 sm:p-2 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white transition-all cursor-pointer border border-white/20 shadow-xl hover:scale-110 flex items-center justify-center"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
 
         {/* Side Nav Arrows (Desktop - Placed outside 9:16 frame, only when multiple reels exist) */}
@@ -291,23 +304,29 @@ export default function ReelPreviewModal({
           </>
         )}
 
-        {/* STRICT 9:16 REELS CONTAINER */}
+        {/* REELS CONTAINER: 16:9 ADAPTIVE FOR MAIN PRODUCT DEMO, 9:16 FOR ADDONS */}
         <div
-          className="relative aspect-[9/16] h-[min(90vh,760px)] w-auto max-w-[94vw] bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/15 flex items-center justify-center select-none"
+          className={`relative ${
+            isMainProductReel
+              ? "aspect-video w-[min(94vw,980px)] max-h-[72vh]"
+              : "aspect-[9/16] h-[min(90vh,760px)] w-auto max-w-[94vw]"
+          } bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/15 flex items-center justify-center select-none`}
         >
-          {/* Top Video Progress & Scrub Bar */}
-          <div
-            onClick={handleSeek}
-            className="absolute top-0 left-0 right-0 h-3 z-30 cursor-pointer group flex items-start"
-            title="Click to jump forward/back"
-          >
-            <div className="w-full h-1 group-hover:h-2 bg-white/20 transition-all">
-              <div
-                className="h-full bg-amber-400 transition-all duration-100 ease-linear"
-                style={{ width: `${progress}%` }}
-              />
+          {/* Top Video Progress & Scrub Bar (For 9:16 Addon reels only; 5-min demo uses dedicated playing bar below) */}
+          {!isMainProductReel && (
+            <div
+              onClick={handleSeek}
+              className="absolute top-0 left-0 right-0 h-3 z-30 cursor-pointer group flex items-start"
+              title="Click to jump forward/back"
+            >
+              <div className="w-full h-1 group-hover:h-2 bg-white/20 transition-all">
+                <div
+                  className="h-full bg-amber-400 transition-all duration-100 ease-linear"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Top Floating Controls Bar */}
           <div
@@ -411,6 +430,11 @@ export default function ReelPreviewModal({
                 loop
                 muted={isMuted}
                 onTimeUpdate={handleTimeUpdate}
+                onLoadedMetadata={() => {
+                  if (videoRef.current && videoRef.current.duration > 0) {
+                    setDuration(videoRef.current.duration);
+                  }
+                }}
                 onError={handleVideoError}
                 className="w-full h-full object-contain bg-black"
               />
@@ -441,104 +465,198 @@ export default function ReelPreviewModal({
             )}
           </div>
 
-          {/* Bottom Floating Reel Switcher & Action Bar - ALWAYS visible while playing video */}
-          <div
-            className="absolute bottom-3 left-2.5 right-2.5 z-30 space-y-2 pointer-events-auto select-none"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Reel Switcher Pills (Only shown for the 3 Add-on tools; 38 Sheets is excluded) */}
-            {reelList.length > 1 && (
-              <div className="flex items-center justify-center gap-1 overflow-x-auto p-1 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 scrollbar-none shadow-lg">
-                {reelList.map((reel) => {
-                  const isActive = reel.id === activeReelId;
-                  const label = ADDON_SHORT_TITLES[reel.id] || reel.title;
-                  return (
-                    <button
-                      key={reel.id}
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectReel(reel.id);
-                      }}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-tight whitespace-nowrap transition-all cursor-pointer ${
-                        isActive
-                          ? "bg-amber-500 text-slate-950 shadow-sm"
-                          : "text-slate-300 hover:text-white hover:bg-white/10"
-                      }`}
-                    >
-                      {label} ({reel.priceTag})
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+          {/* Bottom Floating Reel Switcher & Action Bar - ONLY for Add-on Reels (!isMainProductReel) so 5-min video captions are NEVER covered */}
+          {!isMainProductReel && (
+            <div
+              className="absolute bottom-3 left-2.5 right-2.5 z-30 space-y-2 pointer-events-auto select-none"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Reel Switcher Pills (Only shown for the 3 Add-on tools; 40 Sheets is excluded) */}
+              {reelList.length > 1 && (
+                <div className="flex items-center justify-center gap-1 overflow-x-auto p-1 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 scrollbar-none shadow-lg">
+                  {reelList.map((reel) => {
+                    const isActive = reel.id === activeReelId;
+                    const label = ADDON_SHORT_TITLES[reel.id] || reel.title;
+                    return (
+                      <button
+                        key={reel.id}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectReel(reel.id);
+                        }}
+                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-tight whitespace-nowrap transition-all cursor-pointer ${
+                          isActive
+                            ? "bg-amber-500 text-slate-950 shadow-sm"
+                            : "text-slate-300 hover:text-white hover:bg-white/10"
+                        }`}
+                      >
+                        {label} ({reel.priceTag})
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
-            {/* Bottom Row: BACK button to close player + Action CTA */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleClose();
-                }}
-                className="py-2.5 px-3.5 sm:px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-black text-xs min-[360px]:text-sm flex items-center justify-center gap-1.5 border border-white/20 shadow-xl backdrop-blur-md transition-all cursor-pointer hover:scale-105 active:scale-95 shrink-0"
-                aria-label="Close video player and go back"
-              >
-                <ArrowLeft className="w-4 h-4 text-amber-400 stroke-[2.5]" />
-                <span>BACK</span>
-              </button>
-
-              {currentReel.isMainProduct ? (
+              {/* Bottom Row: BACK button to close player + Action CTA */}
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     handleClose();
-                    onOpenCheckout();
                   }}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs min-[360px]:text-sm flex items-center justify-center gap-1.5 shadow-xl shadow-black/50 transition-all cursor-pointer hover:scale-[1.02] active:scale-95 truncate"
+                  className="py-2.5 px-3.5 sm:px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-black text-xs min-[360px]:text-sm flex items-center justify-center gap-1.5 border border-white/20 shadow-xl backdrop-blur-md transition-all cursor-pointer hover:scale-105 active:scale-95 shrink-0"
+                  aria-label="Close video player and go back"
                 >
-                  <span className="truncate">
-                    <span className="hidden min-[380px]:inline">Get Instant Access — ₹299</span>
-                    <span className="min-[380px]:hidden">Get Access — ₹299</span>
-                  </span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  <ArrowLeft className="w-4 h-4 text-amber-400 stroke-[2.5]" />
+                  <span>BACK</span>
                 </button>
-              ) : currentReel.addonId ? (
+
+                {currentReel.addonId ? (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleAddon(currentReel.addonId!);
+                    }}
+                    className={`flex-1 py-2.5 px-3 rounded-xl font-black text-xs min-[360px]:text-sm flex items-center justify-center gap-1.5 shadow-xl shadow-black/50 transition-all cursor-pointer hover:scale-[1.02] active:scale-95 truncate ${
+                      isAddonInCart
+                        ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
+                        : "bg-amber-500 hover:bg-amber-400 text-slate-950"
+                    }`}
+                  >
+                    {isAddonInCart ? (
+                      <>
+                        <Check className="w-4 h-4 stroke-[3] shrink-0" />
+                        <span className="truncate">
+                          <span className="hidden min-[380px]:inline">✓ Added to Order (₹99)</span>
+                          <span className="min-[380px]:hidden">✓ Added (₹99)</span>
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="w-4 h-4 stroke-[3] shrink-0" />
+                        <span className="truncate">
+                          <span className="hidden min-[380px]:inline">+ Add to Order (₹99)</span>
+                          <span className="min-[380px]:hidden">+ Add (₹99)</span>
+                        </span>
+                      </>
+                    )}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* DEDICATED DURATION BAR / VIDEO PLAYING BAR (Below the video, above the action buttons) */}
+        {isMainProductReel && (
+          <div
+            className="w-full mt-2.5 px-3 py-2 rounded-xl bg-slate-900/95 border border-white/15 backdrop-blur-md flex flex-col gap-1.5 shadow-xl select-none pointer-events-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Interactive Timeline Progress Scrubber */}
+            <div
+              onClick={handleSeek}
+              className="w-full h-3 cursor-pointer group flex items-center"
+              title="Click or drag to seek"
+            >
+              <div className="relative w-full h-1.5 group-hover:h-2.5 rounded-full bg-slate-700/80 overflow-hidden transition-all">
+                <div
+                  className="h-full bg-gradient-to-r from-amber-500 to-amber-400 rounded-full transition-all duration-75"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Play Controls + Live Time + Audio */}
+            <div className="flex items-center justify-between text-xs text-slate-300">
+              <div className="flex items-center gap-3">
+                {/* Play/Pause Button */}
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onToggleAddon(currentReel.addonId!);
-                  }}
-                  className={`flex-1 py-2.5 px-3 rounded-xl font-black text-xs min-[360px]:text-sm flex items-center justify-center gap-1.5 shadow-xl shadow-black/50 transition-all cursor-pointer hover:scale-[1.02] active:scale-95 truncate ${
-                    isAddonInCart
-                      ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
-                      : "bg-amber-500 hover:bg-amber-400 text-slate-950"
-                  }`}
+                  onClick={togglePlayPause}
+                  className="p-1 rounded-lg hover:bg-white/10 text-white transition-colors cursor-pointer flex items-center gap-1.5 font-bold"
+                  title={isPlaying ? "Pause video" : "Play video"}
                 >
-                  {isAddonInCart ? (
-                    <>
-                      <Check className="w-4 h-4 stroke-[3] shrink-0" />
-                      <span className="truncate">
-                        <span className="hidden min-[380px]:inline">✓ Added to Order (₹99)</span>
-                        <span className="min-[380px]:hidden">✓ Added (₹99)</span>
-                      </span>
-                    </>
+                  {isPlaying ? (
+                    <Pause className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                   ) : (
-                    <>
-                      <Plus className="w-4 h-4 stroke-[3] shrink-0" />
-                      <span className="truncate">
-                        <span className="hidden min-[380px]:inline">+ Add to Order (₹99)</span>
-                        <span className="min-[380px]:hidden">+ Add (₹99)</span>
-                      </span>
-                    </>
+                    <Play className="w-3.5 h-3.5 fill-amber-400 text-amber-400 ml-0.5" />
                   )}
+                  <span className="text-[11px] text-amber-400 font-mono font-bold">
+                    {isPlaying ? "PAUSE" : "PLAY"}
+                  </span>
                 </button>
-              ) : null}
+
+                {/* Duration Display: 01:23 / 04:54 */}
+                <div className="font-mono text-[11px] text-slate-300 flex items-center gap-1 font-semibold">
+                  <span className="text-white font-bold">{formatTime(currentTime)}</span>
+                  <span className="text-slate-500">/</span>
+                  <span>{formatTime(duration || 294)}</span>
+                </div>
+              </div>
+
+              {/* Volume / Mute Toggle */}
+              <button
+                type="button"
+                onClick={toggleMute}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                title={isMuted ? "Unmute audio" : "Mute audio"}
+              >
+                {isMuted ? (
+                  <>
+                    <VolumeX className="w-3.5 h-3.5 text-rose-400" />
+                    <span className="text-[10px] font-bold text-rose-300">MUTED (TAP FOR AUDIO)</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-[10px] font-bold text-emerald-300">AUDIO ON 🔊</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
-        </div>
+        )}
+
+        {/* EXTERNAL ACTION BAR (Placed BELOW the duration bar) */}
+        {isMainProductReel && (
+          <div
+            className="w-full mt-2 flex items-center gap-2.5 pointer-events-auto select-none"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleClose();
+              }}
+              className="py-2.5 px-3.5 sm:px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-black text-xs min-[360px]:text-sm flex items-center justify-center gap-1.5 border border-white/20 shadow-xl backdrop-blur-md transition-all cursor-pointer hover:scale-105 active:scale-95 shrink-0"
+              aria-label="Close video player and go back"
+            >
+              <ArrowLeft className="w-4 h-4 text-amber-400 stroke-[2.5]" />
+              <span>BACK</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleClose();
+                onOpenCheckout();
+              }}
+              className="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs min-[360px]:text-sm flex items-center justify-center gap-2 shadow-xl shadow-amber-500/25 transition-all cursor-pointer hover:scale-[1.01] active:scale-95 truncate"
+            >
+              <span className="truncate">
+                <span className="hidden min-[380px]:inline">Get Construction Calculator Pro — ₹299</span>
+                <span className="min-[380px]:hidden">Get Calculator — ₹299</span>
+              </span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

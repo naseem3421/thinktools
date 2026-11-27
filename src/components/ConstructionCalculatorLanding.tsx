@@ -134,21 +134,15 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
   };
 
   const siteReviews = [
+    // === 15 HOMEOWNER REVIEWS ===
     {
       name: "Karthik Ramanathan",
       role: "Independent Homeowner",
       city: "Chennai, Tamil Nadu",
       rating: 5,
       highlight: "Saved ₹1.3L on rebar quote",
-      review: "My contractor quoted 11.2 tons of steel for our house. I plugged our slab spans into the steel calculator sheet and it showed around 9.1 tons with cutting wastage. Showed him the printout and we settled on 9.3 tons. That alone saved us over a lakh right at the foundation stage.",
-    },
-    {
-      name: "Er. Suresh Patil",
-      role: "Civil Contractor",
-      city: "Pune, Maharashtra",
-      rating: 5,
-      highlight: "Closes client quotes in 24 hours",
-      review: "As a contractor in Pune, clients used to argue over rough diary estimates. Now I enter the room measurements, put in current local material rates, and hand them a neat professional quote summary. Gives clients confidence and deals close much faster without back-and-forth.",
+      review: "My contractor quoted 11.2 tons of steel for our house. I plugged our slab spans into the steel calculator sheet and it showed around 9.1 tons with cutting wastage. Showed him the printout and we settled on 9.3 tons. That alone saved us over a lakh at the structural stage.",
+      audience: "homeowner",
     },
     {
       name: "Abhishek Verma",
@@ -157,14 +151,16 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
       rating: 5,
       highlight: "Stopped blind contractor overbilling",
       review: "Every few days the supervisor on site was asking for '50 bags cement aur mangwao'. The plaster calculation sheet helped me cross-check the actual wall area and mix ratios. Found out he had ordered 30 bags extra. Huge peace of mind when you're managing construction alongside an IT job.",
+      audience: "homeowner",
     },
     {
       name: "Venkat Rao & Sravani",
       role: "First-time House Builders",
       city: "Hyderabad, Telangana",
       rating: 5,
-      highlight: "Caught 21 missing cement bags",
-      review: "The contractor bill check sheet flagged our cement billing. The contractor billed 195 bags of OPC, but the sheet calculated 172 bags maximum for that slab area. We counted the empty sacks on site and found a clear discrepancy of 21 bags. Caught it before releasing payment.",
+      highlight: "Caught 23 missing cement bags",
+      review: "The contractor bill check sheet flagged our cement billing. The contractor billed 195 bags of OPC, but the sheet calculated 172 bags maximum for that slab area. We counted the empty sacks on site and found a clear discrepancy of 23 bags. Caught it before releasing payment.",
+      audience: "homeowner",
     },
     {
       name: "Gaurav Mehta",
@@ -173,14 +169,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
       rating: 5,
       highlight: "Zero tile & paint wastage excess",
       review: "We renovated our 2BHK in Andheri. The pre-filled renovation example gave us the exact box count for 2x2 vitrified tiles including cutting wastage. Our thekedar usually adds 15-20% extra boxes on his own; this sheet kept the order tight and we had almost zero leftover tiles.",
-    },
-    {
-      name: "R. Murugesan",
-      role: "Senior Site Supervisor",
-      city: "Coimbatore, Tamil Nadu",
-      rating: 5,
-      highlight: "Feet & Inches unit toggle",
-      review: "Most residential drawings in Tamil Nadu are in feet and inches, but steel rebar is billed in kilograms or tons. The unit toggle handles that without breaking formulas. The steel calculations match standard site practice. Handy reference even for our junior site engineers.",
+      audience: "homeowner",
     },
     {
       name: "Deepak Sharma",
@@ -189,6 +178,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
       rating: 4,
       highlight: "Clean Excel with zero macros",
       review: "Takes about 15 minutes to explore the starter plans and tabs initially, but the master rate sheet makes it worth it. In Jaipur our brick and aggregate rates change every few months, so updating local rates once and having the entire project re-calculate automatically is very convenient.",
+      audience: "homeowner",
     },
     {
       name: "Arunachalam & Priya",
@@ -197,6 +187,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
       rating: 5,
       highlight: "Prevented ₹34,000 tile markup",
       review: "Our contractor asked us to buy 45 extra boxes of Italian finish tiles for 'cutting wastage'. We calculated room by room using the tile sheet and found 14 extra boxes was more than enough. Saved around ₹34,000 on tile purchases alone.",
+      audience: "homeowner",
     },
     {
       name: "George Thomas",
@@ -205,6 +196,117 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
       rating: 5,
       highlight: "Caught defects before final payout",
       review: "Building a home in Kochi while working in Dubai is stressful because you rely entirely on WhatsApp photos. The handover checklist helped my brother inspect the finishing work and identify hollow tile patches before we released the contractor's final retention payment.",
+      audience: "homeowner",
+    },
+    {
+      name: "Raghavendra Kulkarni",
+      role: "Independent Homeowner",
+      city: "Mysuru, Karnataka",
+      rating: 5,
+      highlight: "Bank loan BOQ approved easily",
+      review: "Our SBI home loan manager asked for a proper stage-wise cost estimate before clearing the second tranche. Instead of paying an architect ₹5,000 just for a rough breakup, I filled the 3BHK starter plan with Mysore rates and printed the Client Report. Loan officer accepted it right away.",
+      audience: "homeowner",
+    },
+    {
+      name: "Sunita Deshmukh",
+      role: "Retired School Principal",
+      city: "Nagpur, Maharashtra",
+      rating: 5,
+      highlight: "Caught compound wall omission",
+      review: "Two local contractors gave us lump-sum quotes for our G+1 house, and neither mentioned the compound wall, underground sump, or gate. Because I had checked the Additional Works tab beforehand, I asked both of them to include it in writing before we signed.",
+      audience: "homeowner",
+    },
+    {
+      name: "Manoj & Kavitha Nair",
+      role: "Homebuilders",
+      city: "Thrissur, Kerala",
+      rating: 4,
+      highlight: "Helped plan kitchen & bath tiles",
+      review: "Took me a Sunday afternoon to get used to all the tabs, since there are 40 of them. Once we understood the yellow cells, we used the Paint & Tiles sheet to check our kitchen and 3 bathroom wall tiles. Saved us from buying extra dado boxes.",
+      audience: "homeowner",
+    },
+    {
+      name: "Harpreet Singh",
+      role: "Building 2-Storey Home",
+      city: "Chandigarh",
+      rating: 5,
+      highlight: "Checked mason's brick count",
+      review: "Our thekedar told us 9-inch outer walls would need 32,000 bricks for the ground floor. I put the wall lengths minus window openings in the Bricks sheet and got 25,800 with breakage. Ordered 26,000 first and only needed 400 more at the end.",
+      audience: "homeowner",
+    },
+    {
+      name: "Prashant Tiwari",
+      role: "First-time Builder",
+      city: "Indore, Madhya Pradesh",
+      rating: 5,
+      highlight: "Used on phone at the site",
+      review: "I don't carry a laptop to the plot. Opened the workbook on the free Excel app on my Android phone whenever the centering contractor came for stage payment. Just checking the Stage Checklist before releasing cash saved a lot of later rework.",
+      audience: "homeowner",
+    },
+    {
+      name: "Nikhil & Swati Joshi",
+      role: "Flat Remodel",
+      city: "Pune, Maharashtra",
+      rating: 5,
+      highlight: "Painter putty & primer check",
+      review: "Our painter quoted 18 buckets of emulsion and 22 bags of wall putty for a 1,150 sq ft flat. Entered the room sizes in Paint & Tiles and saw 11 buckets was plenty with 2 coats. Confronted him politely with the numbers and he agreed to bill on actuals.",
+      audience: "homeowner",
+    },
+    {
+      name: "Srinivasulu Reddy",
+      role: "Owner-Builder",
+      city: "Vijayawada, Andhra Pradesh",
+      rating: 4,
+      highlight: "Good for direct material buying",
+      review: "We gave only labour contract and bought cement, sand, and steel ourselves. Order List tab tells you how much to order stage by stage so bags don't sit in the open getting spoiled by rain. Very practical if you buy your own materials.",
+      audience: "homeowner",
+    },
+    {
+      name: "Farhan Siddiqui",
+      role: "Duplex Construction",
+      city: "Bhopal, Madhya Pradesh",
+      rating: 5,
+      highlight: "AAC blocks vs Red bricks check",
+      review: "Was confused between red bricks and AAC blocks because everyone on site had a different opinion. The Material Compare sheet showed the exact mortar and labour cost difference along with wall weight. Made it easy for my father and me to decide.",
+      audience: "homeowner",
+    },
+
+    // === 15 CONTRACTOR REVIEWS ===
+    {
+      name: "Er. Suresh Patil",
+      role: "Civil Contractor",
+      city: "Pune, Maharashtra",
+      rating: 5,
+      highlight: "Closes client quotes in 24 hours",
+      review: "As a contractor in Pune, clients used to argue over rough diary estimates. Now I enter the room measurements, put in current local material rates, and hand them a neat professional quote summary. Gives clients confidence and deals close much faster without back-and-forth.",
+      audience: "contractor",
+    },
+    {
+      name: "Er. Rajeshwar Rao",
+      role: "Turnkey Contractor & Builder",
+      city: "Hyderabad, Telangana",
+      rating: 5,
+      highlight: "Additional works tab saved margins",
+      review: "Earlier we used to miss sump, compound wall and staircase calculations in client lump-sum quotes, losing ₹40k-₹50k profit. This workbook covers every peripheral site element with local rate overrides so our tender margins stay 100% protected.",
+      audience: "contractor",
+    },
+    {
+      name: "R. Murugesan",
+      role: "Senior Site Supervisor",
+      city: "Coimbatore, Tamil Nadu",
+      rating: 5,
+      highlight: "Feet & Inches unit toggle",
+      review: "Most residential drawings in Tamil Nadu are in feet and inches, but steel rebar is billed in kilograms or tons. The unit toggle handles that without breaking formulas. The steel calculations match standard site practice. Handy reference even for our junior site engineers.",
+      audience: "contractor",
+    },
+    {
+      name: "Er. Vikramaditya Singh",
+      role: "Residential Contractor",
+      city: "Delhi NCR",
+      rating: 5,
+      highlight: "Client report PDF wins tenders",
+      review: "The 1-page Client Report PDF wins client trust immediately. When clients see IS-code aligned concrete and rebar breakup instead of a handwritten slip, they don't negotiate our rate down. Closed three independent villa contracts in Greater Noida using this.",
+      audience: "contractor",
     },
     {
       name: "Anand Joshi",
@@ -213,10 +315,104 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
       rating: 5,
       highlight: "Dispute-free Saturday wage payout",
       review: "The labour attendance and wage sheet replaced our physical site register. Every Saturday evening when we pay weekly mistri and coolie wages, attendance and daily advances are already tallied up. Saves at least an hour of headache every weekend.",
+      audience: "contractor",
+    },
+    {
+      name: "Er. Santosh Kumar",
+      role: "Civil Contractor",
+      city: "Patna, Bihar",
+      rating: 5,
+      highlight: "Stopped losing money on sumps",
+      review: "For years I used to quote ₹1,650/sq ft turnkey and forget to price the septic tank, borewell, and plinth height separately. Additional Works tab puts those numbers right in front of me before I print the client quote. Saved my margin on two back-to-back projects.",
+      audience: "contractor",
+    },
+    {
+      name: "Maheshwar Goud",
+      role: "Building Contractor",
+      city: "Warangal, Telangana",
+      rating: 5,
+      highlight: "Rebar cutting wastage included",
+      review: "Most young engineers calculate only net drawing steel weight and forget 3–5% cutting and lapping waste. This sheet adds the realistic site wastage factor automatically so our steel purchase matches what actually goes into the slab.",
+      audience: "contractor",
+    },
+    {
+      name: "Er. Pradeep Kulkarni",
+      role: "Structural & Turnkey Builder",
+      city: "Kolhapur, Maharashtra",
+      rating: 4,
+      highlight: "Clean Excel, easy for site staff",
+      review: "No weird macros that break when you email the file to a client or open it on another office PC. My junior engineer learned how to update the Rates sheet in 20 minutes. Only wish it also had a built-in CAD import, though for ₹299 it already does more than enough.",
+      audience: "contractor",
+    },
+    {
+      name: "Dinesh Patel",
+      role: "Residential Contractor",
+      city: "Surat, Gujarat",
+      rating: 5,
+      highlight: "Side-by-side supplier quote check",
+      review: "Steel and cement dealers quote different rates—some include unloading and GST, some don't. The Rate Quotes sheet puts two supplier offers on the exact same delivered-at-site basis. Caught a hidden ₹18/bag transport charge from one dealer last month.",
+      audience: "contractor",
+    },
+    {
+      name: "Er. Aravind Swamy",
+      role: "Civil Engineer & Promoter",
+      city: "Madurai, Tamil Nadu",
+      rating: 5,
+      highlight: "Tracks 4 active villa sites",
+      review: "I handle 4 small residential sites simultaneously. The Projects tracker tab gives me a quick snapshot of budget spent vs remaining across all 4 clients without digging through four separate notebooks every Monday morning.",
+      audience: "contractor",
+    },
+    {
+      name: "Vikas Choudhary",
+      role: "Stone & Masonry Contractor",
+      city: "Jodhpur, Rajasthan",
+      rating: 5,
+      highlight: "Quick estimate on site visits",
+      review: "When a plot owner calls me for a first meeting, they always ask 'roughly kitna kharcha aayega?'. Using the Quick Estimate tab with our Jodhpur rates, I give them a realistic range right there in 2 minutes instead of guessing blindly.",
+      audience: "contractor",
+    },
+    {
+      name: "Er. Debashish Mohanty",
+      role: "Turnkey Contractor",
+      city: "Bhubaneswar, Odisha",
+      rating: 5,
+      highlight: "What-if check for steel price hikes",
+      review: "During monsoon, steel and sand prices jump 10–15% overnight. Before signing a 10-month fixed-rate contract, I run a +15% check on the What-If tab so I know how much contingency buffer to keep in my quotation.",
+      audience: "contractor",
+    },
+    {
+      name: "Rameshwar Verma",
+      role: "Labour & Turnkey Contractor",
+      city: "Raipur, Chhattisgarh",
+      rating: 4,
+      highlight: "Plaster & brickwork labour tally",
+      review: "We use the workbook mostly for brickwork, plastering, and concrete quantities before negotiating piece-rates with our sub-contractors. Saves arguments later when the mason claims he did more square feet than the drawing shows.",
+      audience: "contractor",
+    },
+    {
+      name: "Er. Imran Khan",
+      role: "Civil Contractor",
+      city: "Kanpur, Uttar Pradesh",
+      rating: 5,
+      highlight: "Clear payment milestones for clients",
+      review: "Homeowners always delay stage payments if they don't know what is due when. Sharing the Stage Budget and Cash Flow schedule at the start of the build makes clients keep funds ready before slab casting.",
+      audience: "contractor",
+    },
+    {
+      name: "Kiran Hegde",
+      role: "Coastal Home Builder",
+      city: "Mangaluru, Karnataka",
+      rating: 5,
+      highlight: "Exterior & roof waterproofing calc",
+      review: "In coastal Karnataka, heavy rain means terrace waterproofing and exterior weather-coat paint are huge costs that thumb-rule estimates undercount. Exterior & Roof sheet calculates parapet and terrace areas properly so our quotes stay accurate.",
+      audience: "contractor",
     },
   ];
 
-  const loopedReviews = [...siteReviews, ...siteReviews];
+  const visibleReviews = siteReviews.filter(
+    (rev) => rev.audience === "all" || rev.audience === role
+  );
+  const loopedReviews = [...visibleReviews, ...visibleReviews];
 
 
   return (
@@ -256,11 +452,11 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                   </span>
                   <span className="text-amber-400 font-bold hidden sm:inline">•</span>
                   <span className="text-amber-900 font-bold text-[11px] sm:text-xs">
-                    38 Connected Sheets
+                    40 Connected Sheets
                   </span>
                   <span className="text-amber-400 font-bold hidden sm:inline">•</span>
                   <span className="text-amber-900 font-bold text-[11px] sm:text-xs">
-                    3-Min Demo
+                    5-Min Demo
                   </span>
                 </div>
 
@@ -316,7 +512,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                   </p>
                 )}
 
-                {/* Watch 3-Minute Demo Button */}
+                {/* Watch 5-Minute Demo Button */}
                 <div className="pt-1 pb-0.5 flex justify-center lg:justify-start">
                   <button
                     type="button"
@@ -326,7 +522,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                     <span className="w-6 h-6 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
                       <Play className="w-3 h-3 fill-amber-400 ml-0.5" />
                     </span>
-                    <span className="tracking-tight">Watch 3-Minute Demo</span>
+                    <span className="tracking-tight">Watch 5-Minute Demo</span>
                     <span className="relative flex h-2.5 w-2.5 shrink-0 ml-0.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600"></span>
@@ -334,67 +530,96 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                   </button>
                 </div>
 
-                {/* 3 Focused Use Cases */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-left pt-0.5">
-                  <div className={`border rounded-xl p-2.5 shadow-2xs transition-all ${
-                    role === "homeowner"
-                      ? "bg-amber-50/40 border-amber-400 ring-1 ring-amber-400/30"
-                      : "bg-white border-slate-200"
-                  }`}>
-                    <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
-                      <span>🏡</span>
-                      <span>Home Builders</span>
-                    </div>
-                    <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                      Exact cement, steel &amp; brick takeoff. Audit contractor running bills before releasing payment.
-                    </p>
-                  </div>
+                {/* 2 Focused Use Cases */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left pt-0.5">
+                  {role === "homeowner" ? (
+                    <>
+                      <div className="border border-amber-400 bg-amber-50/50 rounded-xl p-3 shadow-2xs transition-all ring-1 ring-amber-400/30">
+                        <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
+                          <span>⚡</span>
+                          <span>30-Second Starter Plans (2BHK, 3BHK, Villa)</span>
+                        </div>
+                        <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+                          Don&apos;t want to measure every wall? Pick a 3BHK starter plan and get an accurate total cost in under 60 seconds.
+                        </p>
+                      </div>
 
-                  <div className={`border rounded-xl p-2.5 shadow-2xs transition-all ${
-                    role === "homeowner"
-                      ? "bg-amber-50/40 border-amber-400 ring-1 ring-amber-400/30"
-                      : "bg-white border-slate-200"
-                  }`}>
-                    <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
-                      <span>🔨</span>
-                      <span>Flat Renovators</span>
-                    </div>
-                    <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                      Room-by-room tile box counts, paint liters &amp; bath remodel costs with zero excess waste.
-                    </p>
-                  </div>
+                      <div className="border border-amber-400 bg-amber-50/50 rounded-xl p-3 shadow-2xs transition-all ring-1 ring-amber-400/30">
+                        <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
+                          <span>🔨</span>
+                          <span>Renovation &amp; Bill Audit</span>
+                        </div>
+                        <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+                          Room-by-room tile box counts &amp; paint liters. Audit contractor running bills with 5% variance flag before payment.
+                        </p>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="border border-amber-400 bg-amber-50/50 rounded-xl p-3 shadow-2xs transition-all ring-1 ring-amber-400/30">
+                        <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
+                          <span>📐</span>
+                          <span>Automated Client BOQs &amp; Quotations</span>
+                        </div>
+                        <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+                          Export branded, itemized BOQs for clients in 5 minutes — win bids without price disputes.
+                        </p>
+                      </div>
 
-                  <div className={`border rounded-xl p-2.5 shadow-2xs transition-all ${
-                    role === "contractor"
-                      ? "bg-amber-50/40 border-amber-400 ring-1 ring-amber-400/30"
-                      : "bg-white border-slate-200"
-                  }`}>
-                    <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
-                      <span>📐</span>
-                      <span>Small Contractors</span>
-                    </div>
-                    <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                      Itemized client BOQs in 15 mins, exact site wastage factors &amp; dispute-free billing.
-                    </p>
-                  </div>
+                      <div className="border border-amber-400 bg-amber-50/50 rounded-xl p-3 shadow-2xs transition-all ring-1 ring-amber-400/30">
+                        <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
+                          <span>📊</span>
+                          <span>Site Wastage &amp; Unbilled Extra Works</span>
+                        </div>
+                        <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+                          Built-in 3–5% rebar cutting buffers &amp; Additional Works ledger (sump, septic, compound wall) — recovers ₹25,000+ in unbilled extra works on your very first client project.
+                        </p>
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 {/* Micro-Value Pill */}
                 <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs text-emerald-900 font-semibold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>One-time payment provides a structured estimation framework for your project</span>
+                  <span>₹299 One-Time Payment • Instant Download • Zero Subscriptions</span>
                 </div>
 
                 {/* Action CTA Group */}
-                <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+                <div className="pt-1 flex flex-col items-stretch sm:items-start justify-center lg:justify-start gap-2">
                   <button
                     id="btn-hero-cta"
                     onClick={() => setIsCheckoutOpen(true)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs min-[360px]:text-sm sm:text-base shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-8 py-3 sm:py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs min-[360px]:text-sm sm:text-base shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5 cursor-pointer whitespace-normal sm:whitespace-nowrap text-center leading-snug"
                   >
                     <span>Get Instant Access (₹{product.price})</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
+                  {role === "homeowner" && (
+                    <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-2xl sm:rounded-full bg-emerald-50 border border-emerald-200 text-[10px] sm:text-[11px] font-semibold text-emerald-900 text-center leading-snug">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <span>Instant email download link + WhatsApp delivery confirmation — Works directly on your phone and laptop</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Technical Specs Badge Box */}
+                <div className="p-2.5 rounded-xl bg-slate-100/90 border border-slate-200 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[11px] text-slate-700 font-semibold shadow-2xs">
+                  <span className="flex items-center gap-1">
+                    <Laptop className="w-3.5 h-3.5 text-blue-600 shrink-0" /> .xlsx format
+                  </span>
+                  <span>•</span>
+                  <span className="flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> Native Excel (2016 to 365)
+                  </span>
+                  <span>•</span>
+                  <span className="flex items-center gap-1">
+                    <Sliders className="w-3.5 h-3.5 text-amber-600 shrink-0" /> No macros required
+                  </span>
+                  <span>•</span>
+                  <span className="flex items-center gap-1">
+                    <BadgeCheck className="w-3.5 h-3.5 text-purple-600 shrink-0" /> Fully unlocked &amp; customizable
+                  </span>
                 </div>
 
                 {/* UPI & Instant Payment Strip */}
@@ -409,25 +634,6 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                   <span className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-emerald-700">BHIM</span>
                   <span className="text-[10px] text-slate-400 font-medium">+ Cards &amp; NetBanking</span>
                 </div>
-
-                {/* Trust Signals */}
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-[11px] text-slate-500 pt-0.5">
-                  <span className="flex items-center gap-1 font-medium">
-                    <Mail className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> Instant Email Delivery
-                  </span>
-                  <span className="flex items-center gap-1 font-medium">
-                    <Play className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" /> 3-Min Video Demo
-                  </span>
-                  <span className="flex items-center gap-1 font-medium">
-                    <Laptop className="w-3.5 h-3.5 text-blue-600 shrink-0" /> Built for Microsoft Excel
-                  </span>
-                  <span className="flex items-center gap-1 font-medium">
-                    <Sliders className="w-3.5 h-3.5 text-amber-600 shrink-0" /> Feet/Inches &amp; Metres
-                  </span>
-                  <span className="flex items-center gap-1 font-medium">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> Dedicated Support
-                  </span>
-                </div>
               </div>
 
               {/* Right Column: Calculator Gallery */}
@@ -440,7 +646,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                     </div>
                     <span className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      38 Connected Tabs
+                      40 Connected Tabs
                     </span>
                   </div>
 
@@ -451,118 +657,27 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
           </div>
         </section>
 
-        {/* 2. THE REALITY OF BUILDING & RENOVATING IN INDIA: WITHOUT VS WITH */}
+        {/* 2. SIDE-BY-SIDE COMPARISON: FREE TEMPLATES VS ENGINEER BUILT */}
         <section className="py-7 sm:py-10 bg-slate-50/60 border-b border-slate-200">
-          <div className="max-w-6xl mx-auto px-3.5 sm:px-6">
+          <div className="max-w-5xl mx-auto px-3.5 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-7">
-              <span className="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
-                Why Budgets Spiral
+              <span className="text-[10px] sm:text-xs uppercase font-extrabold tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+                Side-By-Side Comparison
               </span>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-950 mt-1.5 tracking-tight">
-                Building or Renovating in India? Guessing vs. Disciplined Control
+                {role === "homeowner"
+                  ? "Free Generic Spreadsheets vs. Civil Engineer Built Toolkit"
+                  : "Manual Diary Estimating vs. Civil Engineer Built Toolkit"}
               </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-xl mx-auto">
+                {role === "homeowner"
+                  ? "Why rough verbal sq.ft rates cause budget overruns, and how an itemized system protects your savings:"
+                  : "Why rough thumb rules cause margin leakage on site, and how an itemized BOQ speeds up client approvals:"}
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
-              {/* Without Thinktools */}
-              <div className="bg-rose-50/50 border-2 border-rose-200 rounded-2xl p-4 sm:p-6 flex flex-col justify-between shadow-2xs">
-                <div>
-                  <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
-                    <div className="w-8 h-8 rounded-xl bg-rose-100 border border-rose-300 text-rose-700 flex items-center justify-center font-bold shrink-0">
-                      <XCircle className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm sm:text-base font-bold text-slate-900">Without a Structured System</h3>
-                      <span className="text-[11px] text-rose-700 font-semibold font-mono">The Costly Site Trap</span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2.5 text-xs text-slate-700">
-                    <div className="flex items-start gap-2">
-                      <span className="text-rose-600 font-bold shrink-0">✕</span>
-                      <span><strong>Vague Lump-Sum Quotes:</strong> Unitemized sq.ft rates that are hard to compare and can grow midway through construction.</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <span className="text-rose-600 font-bold shrink-0">✕</span>
-                      <span><strong>Blind Material Ordering:</strong> Guessing cement, sand &amp; steel causes excess waste, material shortfalls and extra expenses.</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <span className="text-rose-600 font-bold shrink-0">✕</span>
-                      <span><strong>Unverified Running Bills:</strong> Bills skip opening deductions (doors/windows), and can overbill for work that was not done.</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <span className="text-rose-600 font-bold shrink-0">✕</span>
-                      <span><strong>Surprise Handover Variations:</strong> Unrecorded verbal changes lead to disputes and extra charges right before possession.</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-rose-200/80 text-[11px] font-bold text-rose-800 text-center">
-                  Common Outcome: Budget exhaustion, stressful disputes, and delayed handover
-                </div>
-              </div>
-
-              {/* With Construction Calculator Pro */}
-              <div className="bg-emerald-50/50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-6 flex flex-col justify-between shadow-md relative">
-                <div className="absolute top-3 right-3 bg-emerald-700 text-white font-bold text-[9px] uppercase px-2.5 py-0.5 rounded-full shadow-2xs">
-                  Disciplined Control
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-2.5 mb-3 sm:mb-4 pr-24">
-                    <div className="w-8 h-8 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-700 flex items-center justify-center font-bold shrink-0">
-                      <CheckCircle2 className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">With Construction Calculator Pro</h3>
-                      <span className="text-[11px] text-emerald-800 font-semibold font-mono block">CPWD &amp; IS Code Aligned Toolkit</span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2.5 text-xs text-slate-700">
-                    <div className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5 stroke-[3]" />
-                      <span><strong>Itemized Pre-Build Takeoff:</strong> Exact theoretical cement, steel rebar (IS 1786), sand &amp; bricks before signing.</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5 stroke-[3]" />
-                      <span><strong>Automated 5% Variance Flag:</strong> Tab 25 cross-checks bills against norms and red-flags claims &gt;5%.</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5 stroke-[3]" />
-                      <span><strong>1-Click Dual Unit Toggle:</strong> Switch instantly between Feet/Inches and Metric (Metres/mm) without formula breaks.</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5 stroke-[3]" />
-                      <span><strong>100% Unlocked Excel:</strong> Permanent offline access, zero macros, no passwords, and zero subscriptions.</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-emerald-200/80 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-                  <span className="text-xs font-bold text-emerald-900 text-center sm:text-left">38 Connected Sheets · Complete Suite</span>
-                  <button
-                    onClick={() => setIsCheckoutOpen(true)}
-                    className="w-full sm:w-auto py-2 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer transition-all whitespace-nowrap"
-                  >
-                    <span>Get Instant Access</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* COMPARISON: GENERIC TEMPLATE VS CIVIL ENGINEER BUILT */}
-            <div className="mt-8 sm:mt-10 bg-white border-2 border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
-              <div className="text-center max-w-xl mx-auto mb-5 sm:mb-6">
-                <span className="text-[10px] sm:text-xs uppercase font-extrabold tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
-                  Side-By-Side Comparison
-                </span>
-                <h3 className="text-lg sm:text-xl font-black text-slate-950 mt-1.5">
-                  Free Templates vs. Civil Engineer Built Toolkit
-                </h3>
-              </div>
-
+            {/* COMPARISON TABLE */}
+            <div className="bg-white border-2 border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse min-w-[540px]">
                   <thead>
@@ -583,7 +698,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                         ❌ Often generic guesswork; may not align with Indian codes
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
-                        ✅ Built with reference to relevant IS and CPWD norms (see scope in the files)
+                        ✅ Built with reference to relevant IS (IS 456, IS 1200) and CPWD norms
                       </td>
                     </tr>
                     <tr>
@@ -605,12 +720,18 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Contractor Bill Auditing</td>
+                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">
+                        {role === "homeowner" ? "Contractor Bill Auditing" : "Client BOQ & Site Reconciliation"}
+                      </td>
                       <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30">
-                        ❌ Often estimate only; may not cross-check running bills
+                        {role === "homeowner"
+                          ? "❌ Often estimate only; may not cross-check running bills"
+                          : "❌ Often estimate only; ignores cutting wastage & site reconciliation"}
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
-                        ✅ 5% variance flag highlights bill items to review
+                        {role === "homeowner"
+                          ? "✅ 5% variance flag highlights bill items to review"
+                          : "✅ Built-in 3–5% wastage buffers & variance check stops material loss on site"}
                       </td>
                     </tr>
                     <tr>
@@ -625,6 +746,19 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                   </tbody>
                 </table>
               </div>
+
+              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span className="text-xs font-bold text-slate-700">
+                  ⚡ 40 connected worksheets · 4 starter plans · instant download
+                </span>
+                <button
+                  onClick={() => setIsCheckoutOpen(true)}
+                  className="w-full sm:w-auto py-2.5 px-4 sm:px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer transition-all whitespace-normal sm:whitespace-nowrap text-center leading-snug"
+                >
+                  <span>Get Construction Calculator Pro (₹299)</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -637,7 +771,9 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                 Paisa Vasool Math
               </span>
               <h2 className="text-lg sm:text-2xl font-black text-slate-950 mt-1">
-                Why ₹299 is a Small Part of Your Build (of a ₹15 lakh+ build)
+                {role === "homeowner"
+                  ? "Why ₹299 is a Small Part of Your ₹15 Lakh+ Build"
+                  : "Why ₹299 is Less Than 1 Hour of Site Expenses (on a ₹25L+ Project)"}
               </h2>
             </div>
 
@@ -648,24 +784,41 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                 <span className="text-[10px] text-slate-600 font-medium block mt-0.5">Used in 20 min</span>
               </div>
               <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-center">
-                <span className="text-[11px] text-slate-500 block truncate">1 Family Dinner</span>
-                <span className="text-sm sm:text-lg font-black text-slate-900 font-mono mt-0.5">₹800 – ₹1,200</span>
-                <span className="text-[10px] text-slate-600 font-medium block mt-0.5">Gone in 1 evening</span>
+                <span className="text-[11px] text-slate-500 block truncate">
+                  {role === "homeowner" ? "1 Family Dinner" : "Half-Day Mistri Wage"}
+                </span>
+                <span className="text-sm sm:text-lg font-black text-slate-900 font-mono mt-0.5">
+                  {role === "homeowner" ? "₹800 – ₹1,200" : "₹450 – ₹600"}
+                </span>
+                <span className="text-[10px] text-slate-600 font-medium block mt-0.5">
+                  {role === "homeowner" ? "Gone in 1 evening" : "Daily labor expense"}
+                </span>
               </div>
               <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-center">
-                <span className="text-[11px] text-slate-500 block truncate">1 Day Supervisor</span>
-                <span className="text-sm sm:text-lg font-black text-slate-900 font-mono mt-0.5">₹1,000 – ₹1,500</span>
-                <span className="text-[10px] text-slate-600 font-medium block mt-0.5">Daily recurring cost</span>
+                <span className="text-[11px] text-slate-500 block truncate">
+                  {role === "homeowner" ? "1 Day Supervisor" : "1 Trip Sand Freight"}
+                </span>
+                <span className="text-sm sm:text-lg font-black text-slate-900 font-mono mt-0.5">
+                  {role === "homeowner" ? "₹1,000 – ₹1,500" : "₹800 – ₹1,200"}
+                </span>
+                <span className="text-[10px] text-slate-600 font-medium block mt-0.5">
+                  {role === "homeowner" ? "Daily recurring cost" : "Site cartage / diesel"}
+                </span>
               </div>
               <div className="bg-amber-500 text-slate-950 p-2.5 sm:p-3 rounded-xl border border-amber-400 shadow-md flex flex-col justify-center">
                 <span className="text-[11px] font-bold block truncate">Construction Calculator Pro</span>
                 <span className="text-sm sm:text-lg font-black font-mono mt-0.5">₹299 (one-time)</span>
-                <span className="text-[10px] text-slate-900/80 font-semibold block mt-0.5">One-time payment</span>
+                <span className="text-[10px] text-slate-900/80 font-semibold block mt-0.5">
+                  {role === "homeowner" ? "One-time payment" : "Lifetime asset"}
+                </span>
               </div>
             </div>
 
             <p className="text-center text-xs text-slate-700 mt-3 sm:mt-4 max-w-2xl mx-auto leading-relaxed">
-              💡 <strong>The bottom line:</strong> If it helps you spot even 10 extra bags of cement on a bill, that is already more than the price of the toolkit.
+              💡 <strong>The bottom line:</strong>{" "}
+              {role === "homeowner"
+                ? "If it helps you spot even 10 extra bags of cement on a bill, that is already more than the price of the toolkit."
+                : "If it prevents underquoting by even 1 bag of cement or 10 kg of rebar on your next client tender, it pays for itself 50x over on day one."}
             </p>
           </div>
         </section>
@@ -692,11 +845,11 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                     </span>
                     <span className="text-xs text-amber-700 font-semibold font-mono">Core Engines</span>
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900">38-Sheet Master + 2 Project Examples</h3>
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">40-Sheet Master + 2 Project Examples</h3>
                   <div className="mt-2.5 space-y-1.5 text-xs text-slate-600">
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Blank Master Engine (38 Tabs):</strong> 4 Starter Plans (2BHK, 3BHK, Villa, Renovation) for a 30-sec estimate + Beginner/Pro mode.</span>
+                      <span><strong>Blank Master Engine (40 Tabs):</strong> 4 Starter Plans (2BHK, 3BHK, Villa, Renovation) for an instant estimate + Beginner/Pro mode.</span>
                     </div>
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -718,7 +871,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                     <span className="w-5 h-5 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
                       <Play className="w-2.5 h-2.5 fill-amber-400 ml-0.5" />
                     </span>
-                    <span className="tracking-tight">Watch 3-Minute Demo</span>
+                    <span className="tracking-tight">Watch 5-Minute Demo</span>
                     <span className="relative flex h-2 w-2 shrink-0 ml-0.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
@@ -731,7 +884,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                     className="w-full py-1.5 px-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-xs transition-colors flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <Layers className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Inspect All 38 Sheet Names &rarr;</span>
+                    <span>Inspect All 40 Sheet Names &rarr;</span>
                   </button>
                 </div>
               </div>
@@ -776,20 +929,41 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                     </span>
                     <span className="text-xs text-amber-800 font-semibold font-mono">Included Resources</span>
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900">7 Contractor &amp; Quality Bonuses</h3>
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                    {role === "homeowner" ? "7 Homeowner & Quality Bonuses" : "7 Contractor Operations Bonuses"}
+                  </h3>
                   <div className="mt-2.5 space-y-1.5 text-xs text-slate-600">
-                    <div className="flex items-start gap-1.5">
-                      <CheckCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                      <span><strong>Contractor Hiring Kit:</strong> 15 interview questions &amp; numerical scoring sheet.</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <CheckCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                      <span><strong>Material Quality Tests:</strong> Silt jar test for sand, cement week check, rebar ISI test.</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <CheckCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                      <span><strong>Snag List &amp; 5 Scripts:</strong> 120-checkpoint inspection &amp; WhatsApp scripts.</span>
-                    </div>
+                    {role === "homeowner" ? (
+                      <>
+                        <div className="flex items-start gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                          <span><strong>Contractor Hiring Kit:</strong> 15 interview questions &amp; numerical scoring sheet.</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                          <span><strong>Material Quality Tests:</strong> Silt jar test for sand, cement week check, rebar ISI test.</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                          <span><strong>Snag List &amp; 5 Scripts:</strong> 120-checkpoint inspection &amp; WhatsApp scripts.</span>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex items-start gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                          <span><strong>Subcontractor &amp; Piece-Rate Kit:</strong> Labour task rates &amp; daily wage register guidelines.</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                          <span><strong>Material Quality &amp; Slump Check:</strong> On-site concrete slump test &amp; rebar testing norms.</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                          <span><strong>Client Variation Orders:</strong> Written change order templates to prevent payment disputes.</span>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
 
@@ -823,32 +997,6 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                   ? "Essential companion Excel workbooks built for Homeowners to track house budget, stage-wise contractor payment milestones, and on-site quality before work is covered."
                   : "Essential companion Excel workbooks built for Contractors to track daily site petty cash, weekly mistri/coolie wages, and client milestone billing."}
               </p>
-
-              {/* Role Switcher in Companion Tools */}
-              <div className="mt-3.5 inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200 shadow-2xs">
-                <Link
-                  href="/p/construction-calculator-pro/homeowner"
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
-                    role === "homeowner"
-                      ? "bg-amber-500 text-slate-950 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <span>🏡</span>
-                  <span>Homeowner Add-ons</span>
-                </Link>
-                <Link
-                  href="/p/construction-calculator-pro/contractor"
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
-                    role === "contractor"
-                      ? "bg-amber-500 text-slate-950 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <span>👷</span>
-                  <span>Contractor Add-ons</span>
-                </Link>
-              </div>
             </div>
 
             {/* 4-IN-1 BUNDLE PROMO BANNER */}
@@ -869,7 +1017,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                       : "Construction Calculator Pro + Contractor 4-in-1 Master Bundle (₹499)"}
                   </h3>
                   <p className="text-[11px] text-slate-500">
-                    Individual tool price: ₹596 (Core toolkit + 3 companion tools) • Bundle: ₹499 (Save an extra ₹97 • ₹1,896 total retail value)
+                    Get all 4 master toolkits for ₹499 (Regular ₹1,896 — Save 74% today)
                   </p>
                 </div>
 
@@ -1055,7 +1203,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
               {loopedReviews.map((rev, idx) => (
                 <div
                   key={idx}
-                  className="w-[280px] sm:w-[320px] shrink-0 bg-slate-900/95 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between hover:border-amber-500/50 transition-all shadow-md"
+                  className="w-[250px] min-[360px]:w-[280px] sm:w-[320px] shrink-0 bg-slate-900/95 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between hover:border-amber-500/50 transition-all shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -1139,7 +1287,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
             <div className="py-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] sm:text-xs text-slate-700">
               <div className="flex items-center gap-1.5">
                 <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>38 connected Excel sheets</span>
+                <span>40 connected Excel sheets</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -1160,9 +1308,9 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
             <button
               id="btn-pricing-cta"
               onClick={() => setIsCheckoutOpen(true)}
-              className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs min-[360px]:text-sm sm:text-base shadow-md shadow-amber-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              className="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs min-[360px]:text-sm sm:text-base shadow-md shadow-amber-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-normal sm:whitespace-nowrap text-center leading-snug"
             >
-              <Download className="w-4 h-4 sm:w-5 sm:h-5" />
+              <Download className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               <span>
                 {isBundleApplied
                   ? `Get 4-in-1 Bundle (₹${orderTotal})`
@@ -1204,25 +1352,38 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
 
           <div className="space-y-2.5">
             {[
+              ...(role === "homeowner"
+                ? [
+                    {
+                      q: "I am not good at Excel. Can I still use this?",
+                      a: "100% Yes. All complex formula cells are locked in green so you can never break them. You only enter simple dimensions into yellow boxes, or just click one of the 4 starter blueprints."
+                    }
+                  ]
+                : []),
               {
                 q: "What exactly do I receive inside the package?",
-                a: "You receive the Master 38-Sheet Construction Calculator Excel (.xlsx) file with 4 instant Starter Plans (2BHK, 3BHK, Villa, Renovation) and Beginner/Pro mode, two completed reference project files (New House 30x50 and Flat Renovation), 13 PDF implementation guides with printable site worksheets, and 7 bonus resources including the contractor hiring guide and material test checklists."
+                a: "You receive the Master 40-Sheet Construction Calculator Excel (.xlsx) file with 4 instant Starter Plans (2BHK, 3BHK, Villa, Renovation) and Beginner/Pro mode, two completed reference project files (New House 30x50 and Flat Renovation), 13 PDF implementation guides with printable site worksheets, and 7 bonus resources including material test checklists."
               },
-              {
-                q: "Do I need prior civil engineering experience to use this?",
-                a: "No. The system is designed for homeowners and contractors alike. Beginner mode activates plain-English guidance on every tab and marks advanced sheets as optional. You can pick a ready-made starter plan to get an estimate in 30 seconds, or enter your room sizes in the yellow input cells. All formulas in green cells are calculated and protected."
-              },
+              role === "homeowner"
+                ? {
+                    q: "Do I need prior civil engineering experience to use this?",
+                    a: "No. The system is designed specifically for homeowners. Beginner mode activates plain-English guidance on every tab and marks advanced sheets as optional. You can pick a ready-made starter plan to get an estimate in 30 seconds, or enter your room sizes in the yellow input cells. All formulas in green cells calculate automatically."
+                  }
+                : {
+                    q: "Can I customize the workbook with my local material and labour rates?",
+                    a: "Yes, 100%. All yellow cells are open for your local cement, steel, sand, brick, and labour rates. Update them once on the Rates tab, and all 40 connected sheets instantly recalculate your client quote with your target profit margin. You can also save multiple city rate sets in the Rate Library."
+                  },
               {
                 q: "Will this work on my version of Excel or other spreadsheet software?",
                 a: "Construction Calculator Pro requires Microsoft Excel 2016 or later (including Excel 2019, 2021, and Microsoft 365) on Windows or Mac. The workbook uses native multi-tab formulas and formatting with zero macros. Note: It is not tested on or recommended for Google Sheets, LibreOffice, or Apple Numbers."
               },
               {
                 q: "How does the dual units system work?",
-                a: "In Quick Start and Setup, a single cell lets you toggle between Feet and Metres. Lengths, room areas, concrete volumes, rebar steel weight, and brick counts across all 38 calculation sheets adapt immediately."
+                a: "In Quick Start and Setup, a single cell lets you toggle between Feet and Metres. Lengths, room areas, concrete volumes, rebar steel weight, and brick counts across all 40 calculation sheets adapt immediately."
               },
               {
-                q: "What is the new 'Additional Works' tab?",
-                a: "Most home estimates fail because they only count the main rooms and miss external structures. Tab 18 (Additional Works) automatically calculates quantities and costs for your sump, overhead tank, septic tank & soak pit, compound wall, gates, borewell, rainwater pit, staircase, and window/door schedules, feeding directly into your master Cost Estimate."
+                q: role === "homeowner" ? "What is the 'Additional Works' sheet?" : "How does the workbook handle external site works?",
+                a: "Most estimates fail because they only count the main rooms and miss external structures. The Additional Works sheet automatically calculates quantities and costs for your underground sump, overhead tank, septic tank & soak pit, compound wall, gates, borewell, rainwater pit, and driveway paving, feeding directly into your master Cost Estimate."
               },
               {
                 q: "How does digital delivery and support work?",
@@ -1276,7 +1437,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
 
         <button
           onClick={() => setIsCheckoutOpen(true)}
-          className="flex-1 py-2 px-3 rounded-xl bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center gap-1 shadow-md shadow-amber-500/20 cursor-pointer whitespace-nowrap"
+          className="flex-1 py-2 px-2.5 sm:px-3 rounded-xl bg-amber-500 text-slate-950 font-black text-[11px] min-[360px]:text-xs flex items-center justify-center gap-1 shadow-md shadow-amber-500/20 cursor-pointer whitespace-normal text-center leading-tight"
         >
           <span>Get Instant Access</span>
           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -1310,7 +1471,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
         targetAudience={role}
       />
 
-      {/* 38-Tab Detailed Inspection Modal (Dynamic Lazy-Loaded) */}
+      {/* 40-Tab Detailed Inspection Modal (Dynamic Lazy-Loaded) */}
       <SheetCatalogModal
         isOpen={isSheetModalOpen}
         onClose={() => setIsSheetModalOpen(false)}

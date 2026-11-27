@@ -241,7 +241,7 @@ export default function ContractorChecklistModal({
                 Need Automated Estimation?
               </span>
               <h4 className="text-sm font-bold mt-0.5">
-                Construction Calculator Pro (38 Sheets + 13 PDFs)
+                Construction Calculator Pro (40 Sheets + 13 PDFs)
               </h4>
               <p className="text-xs text-slate-300 mt-1">
                 Includes full printable worksheets, master Bill of Quantities, and contractor rate comparison sheets.

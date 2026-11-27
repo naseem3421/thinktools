@@ -389,7 +389,7 @@ export default function CheckoutModal({
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-0.5">
-                      38 connected sheets (.xlsx) · 4 Starter Plans · 2 Examples · 13 PDF guides
+                      40 connected sheets (.xlsx) · 4 Starter Plans · 2 Examples · 13 PDF guides
                     </p>
                   </div>
                 </div>

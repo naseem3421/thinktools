@@ -21,10 +21,10 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     availability: "Available Now",
     isAvailable: true,
     coverImage: "/screenshots/01_cost_estimate.png",
-    description: "An end-to-end 38-sheet connected Excel estimation system for Indian home builders, contractors, and renovations.",
+    description: "An end-to-end 40-sheet connected Excel estimation system for Indian home builders, contractors, and renovations.",
     facts: [
-      "38 connected Excel sheets with 4 Starter Plans",
-      "3-Min Video Walkthrough included",
+      "40 connected Excel sheets with 4 Starter Plans",
+      "5-Min Video Walkthrough included",
       "Feet/Inches & Metres 1-cell switchable",
       "Additional Works (sump, septic, compound wall)",
       "13 execution PDF guides & 7 bonus kits",

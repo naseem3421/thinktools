@@ -152,11 +152,11 @@ export const PRODUCTS: Record<string, Product> = {
     subtitle: "Plan, price and pay for your house build or flat renovation across India with precision.",
     packageStats: {
       workbooksCount: 3,
-      tabsCount: 38,
+      tabsCount: 40,
       pdfGuidesCount: 13,
       bonusesCount: 7,
       combinedGuidePages: 43,
-      versionDate: "14 November 2026 Package"
+      versionDate: "27 November 2026 Package"
     },
     workbooksIncluded: [
       {
@@ -184,7 +184,7 @@ export const PRODUCTS: Record<string, Product> = {
     originalPrice: 999,
     currency: "INR",
     currencySymbol: "₹",
-    badge: "38 Connected Sheets · 3-Min Demo · 2 Finished Examples · 13 PDF Guides · 7 Bonuses",
+    badge: "40 Connected Sheets · 5-Min Demo · 2 Finished Examples · 13 PDF Guides · 7 Bonuses",
     unitsSupported: [
       "Feet & Inches (Indian Construction Practice)",
       "Metres & Millimetres (Metric Units)"
@@ -197,7 +197,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Instant Digital Download • One-Time Payment"
     ],
     summary:
-      "Construction Calculator Pro is one Excel workbook (38 tabs) that takes your room sizes and local rates and gives you a full cost estimate, a material buying list, a stage-wise budget, a payment and cash-flow plan, a schedule, and a client-ready report. Includes 4 starter plans (2BHK, 3BHK, Villa, Renovation) for a 30-second estimate, beginner/pro mode, yellow input cells with locked green formula cells, and an Additional Works tab for sump, septic, compound wall, and gates.",
+      "Construction Calculator Pro is one Excel workbook (40 tabs) that takes your room sizes and local rates and gives you a full cost estimate, a material buying list, a stage-wise budget, a payment and cash-flow plan, a schedule, and a client-ready report. Includes 4 starter plans (2BHK, 3BHK, Villa, Renovation) for an instant estimate, beginner/pro mode, yellow input cells with locked green formula cells, and an Additional Works tab for sump, septic, compound wall, and gates.",
     targetAudience: [
       {
         title: "Homeowner Building a House",
@@ -243,21 +243,21 @@ export const PRODUCTS: Record<string, Product> = {
         step: 3,
         name: "Price",
         action: "Pick 9-city sample rates or enter local supplier quotes with 90-day staleness warning",
-        tabs: "Rates (26), Rate Quotes (27), Rate Library (38)",
+        tabs: "Rates, Rate Sets, Rate Quotes, Rate Library",
         docs: "Module 4, Worksheet D, Template 1, Script 1, Brand Sheet"
       },
       {
         step: 4,
         name: "Check & Simulate",
         action: "Review estimate, 9-stage budget, Cash Flow forecast, What-If simulation, and Material Compare",
-        tabs: "Cost Estimate (19), Stage Budget (21), Cash Flow (22), What-If (24), Material Compare (25), Dashboard (30)",
+        tabs: "Cost Estimate, Stage Budget, Cash Flow, What-If, Material Compare, Dashboard",
         docs: "Module 5, Action Plan Week 3"
       },
       {
         step: 5,
         name: "Control & Report",
         action: "Generate Order List, Client Report, Quotation, audit contractor bills, and record payments",
-        tabs: "Order List (23), Client Report (31), Quotation (32), Bill Check (34), Payments (36)",
+        tabs: "Order List, Client Report, Quotation, Bill Check, Payments",
         docs: "Modules 6–8, Checklists, 7 Bonuses, Snag List"
       }
     ],
@@ -283,21 +283,21 @@ export const PRODUCTS: Record<string, Product> = {
       },
       {
         number: 3,
+        name: "Quick Estimate",
+        category: "Guided Start",
+        part: "Part 1 · Guided Start",
+        description: "One-minute rough budget and material list (cement, steel, bricks, sand) based on your built-up area thumb rules.",
+        userEnters: "Built-up area (sq ft or sq m), finish level (Basic, Standard, Premium)",
+        userGets: "Instant thumb-rule material quantities and rough budget comparison range"
+      },
+      {
+        number: 4,
         name: "Setup",
         category: "Guided Start",
         part: "Part 1 · Guided Start",
         description: "Project parameters, unit conversion engine, contingency %, and company details for reports.",
         userEnters: "Company name, phone, GST number, logo box, contingency % (10% default)",
         userGets: "Business details populate Client Report and Quotation automatically"
-      },
-      {
-        number: 4,
-        name: "Starter Plans",
-        category: "Guided Start",
-        part: "Part 1 · Guided Start",
-        description: "Ready-made starter plan templates: 2BHK, 3BHK, Villa, or Renovation for an instant 30-second estimate.",
-        userEnters: "Select starter plan (2BHK, 3BHK, Villa, or Renovation)",
-        userGets: "Pre-fills rooms, concrete, earthwork, steel, bricks, paint, and tasks instantly"
       },
 
       // PART 2: MEASURING & QUANTITIES
@@ -312,15 +312,6 @@ export const PRODUCTS: Record<string, Product> = {
       },
       {
         number: 6,
-        name: "Paint & Tiles",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Net interior wall areas with doors/windows deducted; calculates primer, paint litres, and tile box counts.",
-        userEnters: "Wall heights, openings per room, tile sizes & coverage",
-        userGets: "Net wall area, primer & paint litres, tile box counts, and finishing costs"
-      },
-      {
-        number: 7,
         name: "Earthwork",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -329,7 +320,25 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Total volume to dig (cu.ft / cu.m) and excavation labor cost"
       },
       {
+        number: 7,
+        name: "Paint & Tiles",
+        category: "Measure & Quantify",
+        part: "Part 2 · Measure & Quantify",
+        description: "Net interior wall areas with doors/windows deducted; calculates primer, paint litres, and tile box counts.",
+        userEnters: "Wall heights, openings per room, tile sizes & coverage",
+        userGets: "Net wall area, primer & paint litres, tile box counts, and finishing costs"
+      },
+      {
         number: 8,
+        name: "Exterior & Roof",
+        category: "Measure & Quantify",
+        part: "Part 2 · Measure & Quantify",
+        description: "Outside building perimeter, exterior wall weather-proof paint coverage, and flat terrace waterproofing area.",
+        userEnters: "Outside wall length, height, openings; flat roof dimensions",
+        userGets: "Exterior paint litres, painting labor, terrace waterproofing cost"
+      },
+      {
+        number: 9,
         name: "Concrete",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -338,7 +347,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Wet & dry concrete volume, cement bags, sand, aggregate, cost"
       },
       {
-        number: 9,
+        number: 10,
         name: "Bricks & Blocks",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -347,7 +356,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Total brick / AAC block count, mortar cement bags, masonry labor"
       },
       {
-        number: 10,
+        number: 11,
         name: "Plaster",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -356,7 +365,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Cement bags, sand volume, material cost, and plastering labor"
       },
       {
-        number: 11,
+        number: 12,
         name: "Steel",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -365,7 +374,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Weight in kg and metric tonnes; total rebar cost with cutting wastage"
       },
       {
-        number: 12,
+        number: 13,
         name: "Services",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -374,7 +383,16 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Total plumbing & electrical point contracting estimates"
       },
       {
-        number: 13,
+        number: 14,
+        name: "Doors & Windows",
+        category: "Measure & Quantify",
+        part: "Part 2 · Measure & Quantify",
+        description: "Schedule of doors and windows by type, size, and rate (sq ft rate or rate per piece) feeding Cost Estimate.",
+        userEnters: "Door & window types, width, height, count, unit rates or piece prices",
+        userGets: "Itemized schedule of openings and automated total doors/windows cost"
+      },
+      {
+        number: 15,
         name: "Additional Works",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -382,19 +400,19 @@ export const PRODUCTS: Record<string, Product> = {
         userEnters: "People count, tank sizes, wall length/height, gate size, borewell depth",
         userGets: "Exact materials & costs that flow automatically into Cost Estimate & Order List"
       },
-      {
-        number: 14,
-        name: "Exterior & Roof",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Outside building perimeter, exterior wall weather-proof paint coverage, and flat terrace waterproofing area.",
-        userEnters: "Outside wall length, height, openings; flat roof dimensions",
-        userGets: "Exterior paint litres, painting labor, terrace waterproofing cost"
-      },
 
       // PART 3: COSTING & BUDGET
       {
-        number: 15,
+        number: 16,
+        name: "Material Compare",
+        category: "Cost & Budget",
+        part: "Part 3 · Cost & Budget",
+        description: "Side-by-side trade-off matrix: Red Brick vs AAC Block vs Fly-Ash walls, and M15 vs M20 vs M25 concrete.",
+        userEnters: "Select material option and local quoted rates",
+        userGets: "Direct comparison on total cost, execution time, and dead weight"
+      },
+      {
+        number: 17,
         name: "Cost Estimate",
         category: "Cost & Budget",
         part: "Part 3 · Cost & Budget",
@@ -403,7 +421,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Complete itemized estimate, 10% contingency, GST, cost per sq ft"
       },
       {
-        number: 16,
+        number: 18,
         name: "Room Costs",
         category: "Cost & Budget",
         part: "Part 3 · Cost & Budget",
@@ -412,7 +430,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Finish cost per room and each room's % share of finishing spend"
       },
       {
-        number: 17,
+        number: 19,
         name: "Stage Budget",
         category: "Cost & Budget",
         part: "Part 3 · Cost & Budget",
@@ -421,16 +439,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Estimate vs target per stage, variance flag, budget share chart"
       },
       {
-        number: 18,
-        name: "Budget Alerts",
-        category: "Cost & Budget",
-        part: "Part 3 · Cost & Budget",
-        description: "Early warning system flagging each stage as over target, close, or on track in plain words before money is spent.",
-        userEnters: "Tolerance buffer % (default 5%)",
-        userGets: "Visual status flags (Green = On Track, Amber = Close, Red = Overspend Alert)"
-      },
-      {
-        number: 19,
+        number: 20,
         name: "What-If",
         category: "Cost & Budget",
         part: "Part 3 · Cost & Budget",
@@ -438,28 +447,10 @@ export const PRODUCTS: Record<string, Product> = {
         userEnters: "Percentage change for key materials or labour (-20% to +20%)",
         userGets: "Impact on total project cost, cost per sq ft, and contingency buffer"
       },
-      {
-        number: 20,
-        name: "Material Compare",
-        category: "Cost & Budget",
-        part: "Part 3 · Cost & Budget",
-        description: "Side-by-side trade-off matrix: Red Brick vs AAC Block vs Fly-Ash walls, and M15 vs M20 vs M25 concrete.",
-        userEnters: "Select material option and local quoted rates",
-        userGets: "Direct comparison on total cost, execution time, and dead weight"
-      },
 
       // PART 4: BUYING, PAYING & TRACKING
       {
         number: 21,
-        name: "Order List",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Consolidated material purchase list with wastage buffers and costs grouped by construction stage.",
-        userEnters: "Wastage allowance % (e.g. 5%), selected supplier, order-by date",
-        userGets: "Itemized buying list ready to hand to suppliers or compare with quotes"
-      },
-      {
-        number: 22,
         name: "Cash Flow",
         category: "Buy, Track & Approve",
         part: "Part 4 · Buy, Track & Approve",
@@ -468,34 +459,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Monthly cash demand forecast: know exactly what to arrange for next 3 months"
       },
       {
-        number: 23,
-        name: "Timeline",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Construction phase schedule monitoring planned start/end dates and actual milestone progress.",
-        userEnters: "Phase dates, completion percentage",
-        userGets: "Phase duration, critical path progress, and days remaining before handover"
-      },
-      {
-        number: 24,
-        name: "Payments",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Milestone payment tracker logging disbursements, contractor running balances, and retention money.",
-        userEnters: "Payment amount, date, milestone, and approved change order costs",
-        userGets: "Total paid to date, outstanding contractor balance, and remaining funds"
-      },
-      {
-        number: 25,
-        name: "Task Tracker",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Site execution schedule tracking tasks, trade owners, target dates, and overdue alerts in red.",
-        userEnters: "Task name, stage, owner, start/end dates, priority, status",
-        userGets: "Days remaining, automated overdue alerts, visual progress chart"
-      },
-      {
-        number: 26,
+        number: 22,
         name: "Stage Checklist",
         category: "Buy, Track & Approve",
         part: "Part 4 · Buy, Track & Approve",
@@ -504,8 +468,26 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Readiness clearance before paying contractors or starting next phase"
       },
       {
-        number: 27,
-        name: "Permits & Approvals",
+        number: 23,
+        name: "Order List",
+        category: "Buy, Track & Approve",
+        part: "Part 4 · Buy, Track & Approve",
+        description: "Consolidated material purchase list with wastage buffers and costs grouped by construction stage.",
+        userEnters: "Wastage allowance % (e.g. 5%), selected supplier, order-by date",
+        userGets: "Itemized buying list ready to hand to suppliers or compare with quotes"
+      },
+      {
+        number: 24,
+        name: "Task Tracker",
+        category: "Buy, Track & Approve",
+        part: "Part 4 · Buy, Track & Approve",
+        description: "Site execution schedule tracking tasks, trade owners, target dates, and overdue alerts in red.",
+        userEnters: "Task name, stage, owner, start/end dates, priority, status",
+        userGets: "Days remaining, automated overdue alerts, visual progress chart"
+      },
+      {
+        number: 25,
+        name: "Permits",
         category: "Buy, Track & Approve",
         part: "Part 4 · Buy, Track & Approve",
         description: "Regulatory tracking ledger for municipal plan sanctions, electricity meter, water connections, and fees.",
@@ -515,7 +497,7 @@ export const PRODUCTS: Record<string, Product> = {
 
       // PART 5: RATES & ASSUMPTIONS
       {
-        number: 28,
+        number: 26,
         name: "Rates",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
@@ -524,7 +506,16 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Single-point update: changing one rate recalculates every sheet in the workbook"
       },
       {
-        number: 29,
+        number: 27,
+        name: "Rate Sets",
+        category: "Rates & Assumptions",
+        part: "Part 5 · Rates & Assumptions",
+        description: "Indicative benchmark rates for 9 major Indian cities (Chennai, Bengaluru, Hyderabad, Mumbai, Delhi, etc.) for instant testing.",
+        userEnters: "City selection from Quick Start dropdown",
+        userGets: "Instant indicative rates pre-filled across the entire file"
+      },
+      {
+        number: 28,
         name: "Rate Quotes",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
@@ -533,7 +524,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Highlights the true cheaper option factoring in delivery terms"
       },
       {
-        number: 30,
+        number: 29,
         name: "Assumptions",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
@@ -542,13 +533,22 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Complete formula audit trail with source validation status"
       },
       {
-        number: 31,
+        number: 30,
         name: "Terms & Disclaimer",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
         description: "Operational scope, limit of liability, licensing terms (named buyer, own projects, no resale), and disclaimers.",
         userEnters: "Nothing (Standard usage terms and license framework)",
         userGets: "Legal clarity on preliminary estimation vs structural drawings"
+      },
+      {
+        number: 31,
+        name: "Starter Plans",
+        category: "Rates & Assumptions",
+        part: "Part 5 · Rates & Assumptions",
+        description: "Ready-made starter plan templates: 2BHK, 3BHK, Villa, or Renovation for an instant 30-second estimate.",
+        userEnters: "Select starter plan (2BHK, 3BHK, Villa, or Renovation)",
+        userGets: "Pre-fills rooms, concrete, earthwork, steel, bricks, paint, and tasks instantly"
       },
 
       // PART 6: OVERVIEW, CONTROL & CLIENT REPORTS
@@ -563,42 +563,6 @@ export const PRODUCTS: Record<string, Product> = {
       },
       {
         number: 33,
-        name: "Bill Check",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Contractor bill auditing tool. Compares claimed quantities against calculated norms with a 5% variance flag.",
-        userEnters: "Contractor's claimed bill quantities; tolerance margin (5% default)",
-        userGets: "Identifies quantity discrepancies and flags overclaims above tolerance"
-      },
-      {
-        number: 34,
-        name: "Projects",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Multi-site portfolio tracker managing budgets, estimates, and actual spend for up to 5 properties.",
-        userEnters: "Project names, allocated budget, client details",
-        userGets: "Percentage of budget utilized and financial status per project"
-      },
-      {
-        number: 35,
-        name: "Bids",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Contractor quotation comparison matrix analyzing up to 3 competitive bids side-by-side.",
-        userEnters: "Line-item quotations from up to 3 contractors",
-        userGets: "Identifies lowest bidder per scope and calculates total savings"
-      },
-      {
-        number: 36,
-        name: "Quotation",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Clean, print-ready Bill of Quantities (BOQ) with business name, contact, GST number, and logo box.",
-        userEnters: "Business details entered once on Setup",
-        userGets: "Professional quotation ready to print or save as PDF for clients"
-      },
-      {
-        number: 37,
         name: "Client Report",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -607,7 +571,61 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Executive A4 summary to show clients, family members, or bank managers"
       },
       {
+        number: 34,
+        name: "Bill Check",
+        category: "Overview & Reports",
+        part: "Part 6 · Overview & Reports",
+        description: "Contractor bill auditing tool. Compares claimed quantities against calculated norms with a 5% variance flag.",
+        userEnters: "Contractor's claimed bill quantities; tolerance margin (5% default)",
+        userGets: "Identifies quantity discrepancies and flags overclaims above tolerance"
+      },
+      {
+        number: 35,
+        name: "Projects",
+        category: "Overview & Reports",
+        part: "Part 6 · Overview & Reports",
+        description: "Multi-site portfolio tracker managing budgets, estimates, and actual spend for up to 5 properties.",
+        userEnters: "Project names, allocated budget, client details",
+        userGets: "Percentage of budget utilized and financial status per project"
+      },
+      {
+        number: 36,
+        name: "Bids",
+        category: "Overview & Reports",
+        part: "Part 6 · Overview & Reports",
+        description: "Contractor quotation comparison matrix analyzing up to 3 competitive bids side-by-side.",
+        userEnters: "Line-item quotations from up to 3 contractors",
+        userGets: "Identifies lowest bidder per scope and calculates total savings"
+      },
+      {
+        number: 37,
+        name: "Payments",
+        category: "Overview & Reports",
+        part: "Part 6 · Overview & Reports",
+        description: "Milestone payment tracker logging disbursements, contractor running balances, and retention money.",
+        userEnters: "Payment amount, date, milestone, and approved change order costs",
+        userGets: "Total paid to date, outstanding contractor balance, and remaining funds"
+      },
+      {
         number: 38,
+        name: "Timeline",
+        category: "Overview & Reports",
+        part: "Part 6 · Overview & Reports",
+        description: "Construction phase schedule monitoring planned start/end dates and actual milestone progress.",
+        userEnters: "Phase dates, completion percentage",
+        userGets: "Phase duration, critical path progress, and days remaining before handover"
+      },
+      {
+        number: 39,
+        name: "Quotation",
+        category: "Overview & Reports",
+        part: "Part 6 · Overview & Reports",
+        description: "Clean, print-ready Bill of Quantities (BOQ) with business name, contact, GST number, and logo box.",
+        userEnters: "Business details entered once on Setup",
+        userGets: "Professional quotation ready to print or save as PDF for clients"
+      },
+      {
+        number: 40,
         name: "Rate Library",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -808,7 +826,7 @@ export const PRODUCTS: Record<string, Product> = {
     faqs: [
       {
         question: "What is included in the package?",
-        answer: "You receive 38 connected Excel sheets across master templates and finished examples (Blank Project Engine with 4 Starter Plans, New House 30x50 Example, and Flat Renovation Example), plus 13 PDF implementation guides, worksheets, checklists, negotiation scripts, and 7 specialized bonus kits."
+        answer: "You receive 40 connected Excel sheets across master templates and finished examples (Blank Project Engine with 4 Starter Plans, New House 30x50 Example, and Flat Renovation Example), plus 13 PDF implementation guides, worksheets, checklists, negotiation scripts, and 7 specialized bonus kits."
       },
       {
         question: "Can I use this for flat, apartment, or room renovations?",
@@ -820,7 +838,7 @@ export const PRODUCTS: Record<string, Product> = {
       },
       {
         question: "Can I enter my local city rates for cement, steel and sand?",
-        answer: "Yes, absolutely! Sheet #26 is the 'Rates' tab. You can select pre-filled sample rates for 9 major Indian cities to get started, or overwrite with your own supplier quotes. All 38 sheets, cost estimate, cash flow, and client reports update in real time. It even includes a 90-day rate staleness warning."
+        answer: "Yes, absolutely! Sheet #26 is the 'Rates' tab. You can select pre-filled sample rates for 9 major Indian cities to get started, or overwrite with your own supplier quotes. All 40 sheets, cost estimate, cash flow, and client reports update in real time. It even includes a 90-day rate staleness warning."
       },
       {
         question: "How does the 'Bill Check' tab help review contractor claims?",
@@ -828,7 +846,7 @@ export const PRODUCTS: Record<string, Product> = {
       },
       {
         question: "How does the digital delivery work?",
-        answer: "This is an instant digital product. Immediately after completing checkout, you will receive on-screen download links for all 38 Excel sheets and all 13 PDF guides, along with an automated email backup confirmation."
+        answer: "This is an instant digital product. Immediately after completing checkout, you will receive on-screen download links for all 40 Excel sheets and all 13 PDF guides, along with an automated email backup confirmation."
       },
       {
         question: "Are there any recurring monthly charges?",
@@ -970,7 +988,7 @@ export const PRODUCTS: Record<string, Product> = {
       {
         stepNumber: 1,
         action: "Inspect the Finished Example",
-        details: "Open the new-build example file (30x50 House Example) to see how a completed project looks with all 38 tabs linked.",
+        details: "Open the new-build example file (30x50 House Example) to see how a completed project looks with all 40 tabs linked.",
         fileOrGuide: "Construction_Calculator_Pro_EXAMPLE_filled.xlsx"
       },
       {
@@ -1006,43 +1024,43 @@ export const PRODUCTS: Record<string, Product> = {
     ],
     workbookLinkingFlow: [
       {
-        from: "Quick Start (Tab 02)",
-        to: "Setup (Tab 03)",
+        from: "Quick Start",
+        to: "Setup & General Info",
         description: "Populates project units, contingency %, city, and built-up area"
       },
       {
-        from: "Setup (Tab 03)",
-        to: "Every Calculator (Tabs 04–12)",
+        from: "Setup & General Info",
+        to: "Every Calculator Sheet",
         description: "Applies unit conversions (Feet/Metres), default contingency, and GST parameters across all sheets"
       },
       {
-        from: "Room Area (Tab 04)",
-        to: "Paint & Tiles (Tab 06) & Plaster (Tab 10)",
+        from: "Room Area",
+        to: "Paint & Tiles & Plaster",
         description: "Transfers room lengths and widths for automatic wall, ceiling, and dado surface calculations"
       },
       {
-        from: "Paint & Tiles (Tab 06)",
-        to: "Bricks & Blocks (Tab 09) & Room Costs (Tab 14)",
+        from: "Paint & Tiles",
+        to: "Bricks & Blocks & Room Costs",
         description: "Deducts door and window opening areas from masonry walls; feeds room-by-room finishing shares"
       },
       {
-        from: "Calculators 05–18 (Rooms, Concrete, Masonry, Steel, Services, Additional Works)",
-        to: "Cost Estimate (Tab 19)",
+        from: "Calculators (Rooms, Concrete, Masonry, Steel, Services, Doors & Windows, Additional Works)",
+        to: "Cost Estimate",
         description: "Feeds all material quantities and specialized costs into the master summary estimate"
       },
       {
-        from: "Cost Estimate (Tab 19)",
-        to: "Stage Budget (21), Cash Flow (22), Dashboard (30), Payments (36), Client Report (31), Quotation (32)",
+        from: "Cost Estimate",
+        to: "Stage Budget, Cash Flow, Dashboard, Payments, Client Report, Quotation",
         description: "Drives executive charts, client BOQ proposals, stage allocations, cash-flow projection, and running financial forecast"
       },
       {
-        from: "Calculators 05–18",
-        to: "Order List (Tab 23) & Bill Check (Tab 34)",
+        from: "Calculators",
+        to: "Order List & Bill Check",
         description: "Creates procurement quantities with wastage buffers and populates baseline 'Our Calculation' on Bill Check"
       },
       {
-        from: "Rate Quotes (27) & Rate Library (38)",
-        to: "Master Rates (Tab 26)",
+        from: "Rate Quotes & Rate Library",
+        to: "Master Rates",
         description: "Compares supplier bids to choose best rates, then feeds every monetary formula across the workbook"
       }
     ],
@@ -1088,8 +1106,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-1",
         situation: "How much will my house cost to build in my city?",
         category: "cost",
-        whereToGo: "Quick Start → Calculators (05–18) → Rates (26) → Cost Estimate (19)",
-        tabs: ["02 Quick Start", "05 Room Area", "26 Rates", "19 Cost Estimate"],
+        whereToGo: "Quick Start → Calculators → Master Rates → Cost Estimate",
+        tabs: ["Quick Start", "Room Area", "Master Rates", "Cost Estimate"],
         docs: ["00_Start_Here.pdf", "01_Main_Guide.pdf (Modules 1–4)"],
         reason: "Enter basic room dimensions (or pick a 30-second starter plan), select 9-city rates or plug in your local supplier prices, and immediately see your total cost and rate per sq ft."
       },
@@ -1097,8 +1115,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-2",
         situation: "Which contractor should I choose without getting scammed?",
         category: "contractor",
-        whereToGo: "Specification Sheet → Contractor Hiring Kit → Bids Tab (33)",
-        tabs: ["33 Bids", "32 Quotation"],
+        whereToGo: "Specification Sheet → Contractor Hiring Kit → Contractor Bids Sheet",
+        tabs: ["Contractor Bids", "Quotation"],
         docs: ["Bonus_Specification_and_Brand_Sheet.pdf", "Bonus_Contractor_Hiring_Kit.pdf"],
         reason: "Send every contractor the exact same 5-page brand and spec sheet so only price varies, then score their references and past sites."
       },
@@ -1106,8 +1124,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-3",
         situation: "Is this material supplier really cheaper, or are delivery fees hidden?",
         category: "materials",
-        whereToGo: "Rate Quotes Tab (27) → Worksheet D → Negotiation Script 1",
-        tabs: ["27 Rate Quotes", "38 Rate Library"],
+        whereToGo: "Rate Quotes Sheet → Worksheet D → Negotiation Script 1",
+        tabs: ["Rate Quotes", "Rate Library"],
         docs: ["03_Worksheets.pdf (Worksheet D)", "07_Scripts.pdf (Script 1)"],
         reason: "Compare two suppliers on identical unit definitions and on-site delivery terms to reveal hidden freight charges."
       },
@@ -1115,8 +1133,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-4",
         situation: "How much cement, sand and TMT steel do I order, and when?",
         category: "materials",
-        whereToGo: "Concrete (09) & Steel (12) Tabs → Order List (23)",
-        tabs: ["09 Concrete", "12 Steel", "23 Order List"],
+        whereToGo: "Concrete & Steel Sheets → Order List",
+        tabs: ["Concrete", "Steel", "Order List"],
         docs: ["01_Main_Guide.pdf (Module 6)", "09_Cheat_Sheet.pdf"],
         reason: "Calculates exact required quantities with buffer wastage percentages and calculates the precise order-by dates before the stage starts."
       },
@@ -1124,8 +1142,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-5",
         situation: "The truck has arrived on site. Is the material high quality or substandard?",
         category: "materials",
-        whereToGo: "Material Quality Checks Bonus → Order List (23) & Task Tracker (35)",
-        tabs: ["23 Order List", "35 Task Tracker"],
+        whereToGo: "Material Quality Checks Bonus → Order List & Task Tracker",
+        tabs: ["Order List", "Task Tracker"],
         docs: ["Bonus_Material_Quality_Checks.pdf"],
         reason: "Run immediate field tests: sand silt jar test, cement bag manufacture week, steel ISI embossing, and brick water immersion tests."
       },
@@ -1133,8 +1151,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-6",
         situation: "The contractor's bill looks unusually high. How do I challenge it politely?",
         category: "bills",
-        whereToGo: "Bill Check Tab (34) → Bonus 1 → Script 2 → Worksheet E",
-        tabs: ["34 Bill Check", "19 Cost Estimate"],
+        whereToGo: "Bill Check Sheet → Bonus 1 → Script 2 → Worksheet E",
+        tabs: ["Bill Check", "Cost Estimate"],
         docs: ["Bonus_1_Contractor_Bill_Check.pdf", "07_Scripts.pdf (Script 2)", "03_Worksheets.pdf (Worksheet E)"],
         reason: "Enter the claimed quantities. The tab flags any variation over 5%. Script 2 gives you the polite, non-confrontational words to request measurement sheets."
       },
@@ -1142,8 +1160,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-7",
         situation: "The contractor demands extra money on the final bill for changes.",
         category: "bills",
-        whereToGo: "Change Order Template 2 → Bonus 3 → Script 3 → Payments Tab (36)",
-        tabs: ["36 Payments"],
+        whereToGo: "Change Order Template → Bonus 3 → Script 3 → Payments Sheet",
+        tabs: ["Payments"],
         docs: ["06_Templates.pdf (Template 2)", "Bonus_3_Change_Order_Control.pdf", "07_Scripts.pdf (Script 3)"],
         reason: "Enforce the golden rule: no variation work starts without a signed, pre-priced change order, which automatically updates the revised budget forecast."
       },
@@ -1151,8 +1169,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-8",
         situation: "Should I release the next stage payment or hold it back?",
         category: "stages",
-        whereToGo: "Pre-Payment Checklist → Payments Balance (36) → Script 4",
-        tabs: ["36 Payments"],
+        whereToGo: "Pre-Payment Checklist → Payments Balance → Script 4",
+        tabs: ["Payments"],
         docs: ["04_Checklists.pdf", "03_Worksheets.pdf (Worksheet F)", "07_Scripts.pdf (Script 4)"],
         reason: "Complete the 5-point technical check before writing a cheque, and send Script 4 to explain why funds are held until inspections pass."
       },
@@ -1160,8 +1178,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-9",
         situation: "Am I over budget on any construction stage?",
         category: "cost",
-        whereToGo: "Stage Budget Tab (21) → Executive Dashboard (30) → Cash Flow (22)",
-        tabs: ["21 Stage Budget", "30 Dashboard", "22 Cash Flow", "19 Cost Estimate"],
+        whereToGo: "Stage Budget Sheet → Executive Dashboard → Cash Flow",
+        tabs: ["Stage Budget", "Dashboard", "Cash Flow", "Cost Estimate"],
         docs: ["01_Main_Guide.pdf (Module 5)"],
         reason: "Compare target stage shares against real costs with automated Over/Within budget visual alerts and month-by-month cash-flow forecast."
       },
@@ -1169,8 +1187,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-10",
         situation: "Which municipal approvals and additional works do I need, and how much will they cost?",
         category: "stages",
-        whereToGo: "Additional Works / Extras (18) → Cost Estimate (19)",
-        tabs: ["18 Additional Works", "19 Cost Estimate"],
+        whereToGo: "Additional Works / Extras → Cost Estimate",
+        tabs: ["Additional Works", "Cost Estimate"],
         docs: ["06_Templates.pdf (Template 4)"],
         reason: "Calculates sumps, septic tanks, compound walls, gates, borewell, rainwater pit, and municipal approvals, automatically feeding totals into your Cost Estimate."
       },
@@ -1178,8 +1196,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-11",
         situation: "The house is finished. Can I pay the contractor in full?",
         category: "stages",
-        whereToGo: "Snag List & Handover Check Bonus → Payments (36)",
-        tabs: ["36 Payments"],
+        whereToGo: "Snag List & Handover Check Bonus → Payments",
+        tabs: ["Payments"],
         docs: ["Bonus_Snag_List_and_Handover.pdf", "04_Checklists.pdf"],
         reason: "Walk the house room-by-room with tools, document defects, and retain the agreed retention balance until all punch-list items are certified."
       },
@@ -1187,8 +1205,8 @@ export const PRODUCTS: Record<string, Product> = {
         id: "sit-12",
         situation: "I'm a contractor pricing a client job and running several sites.",
         category: "contractor",
-        whereToGo: "Calculators → Cost Estimate (19) → Client Report (31) → Quotation (32) → Rate Library (38)",
-        tabs: ["19 Cost Estimate", "31 Client Report", "32 Quotation", "38 Rate Library"],
+        whereToGo: "Calculators → Cost Estimate → Client Report → Quotation → Rate Library",
+        tabs: ["Cost Estimate", "Client Report", "Quotation", "Rate Library"],
         docs: ["06_Templates.pdf", "08_Trackers.pdf"],
         reason: "Generate a print-ready client BOQ quotation with your company logo & GST, monitor cash flow, and preserve supplier rates for future jobs."
       }
@@ -1314,7 +1332,7 @@ export const PRODUCTS: Record<string, Product> = {
     sellerChecklist: [
       {
         id: 1,
-        item: "Open all 38 sheets across templates in Microsoft Excel and run the Excel Test Script (including negative-amount check)",
+        item: "Open all 40 sheets across templates in Microsoft Excel and run the Excel Test Script (including negative-amount check)",
         status: "Pending",
         notes: "Verifies macro-free formula integrity and conditional formatting across Excel versions"
       },
@@ -1420,9 +1438,9 @@ export const REEL_VIDEOS: Record<string, ReelVideo> = {
     id: "main-calculator",
     src: "/videos/main-calculator-reel.mp4",
     title: "Construction Calculator Pro",
-    subtitle: "38 Connected Excel Sheets Walkthrough",
+    subtitle: "5-Min Complete Excel Walkthrough Demo",
     priceTag: "₹299",
-    duration: "3m",
+    duration: "5m",
     isMainProduct: true
   },
   "site-expense-profit-tracker": {

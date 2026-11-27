@@ -64,8 +64,10 @@ export async function GET(request: Request) {
     // 2. Locate the requested file
     if (requestedFile === "main") {
       const candidateMainPaths = [
-        path.join(process.cwd(), "public", "downloads", "d7x9m2k4q8v1", "Construction_Calculator_Pro_Excel.zip"),
+        path.join(process.cwd(), "storage", "downloads", "Construction Calculator Pro.zip"),
         path.join(process.cwd(), "storage", "downloads", "Construction_Calculator_Pro_Excel.zip"),
+        path.join(process.cwd(), "public", "downloads", "d7x9m2k4q8v1", "Construction_Calculator_Pro_Excel.zip"),
+        path.join(process.cwd(), "public", "downloads", "d7x9m2k4q8v1", "Construction Calculator Pro.zip"),
         path.join(process.cwd(), "public", "downloads", "Construction_Calculator_Pro_Excel.zip"),
       ];
 
@@ -75,7 +77,7 @@ export async function GET(request: Request) {
           break;
         }
       }
-      downloadFilename = "Construction_Calculator_Pro_Excel.zip";
+      downloadFilename = "Construction_Calculator_Pro.zip";
       isZip = true;
     } else {
       const addonObj = ADDON_PRODUCTS[requestedFile];
