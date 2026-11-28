@@ -18,6 +18,7 @@ interface CheckoutModalProps {
   onToggleBundle?: () => void;
   onWatchDemo?: (addonId: string) => void;
   targetAudience?: "homeowner" | "contractor";
+  allowRoleSwitch?: boolean;
 }
 
 interface RazorpaySuccessResponse {
@@ -89,8 +90,10 @@ export default function CheckoutModal({
   onToggleBundle,
   onWatchDemo,
   targetAudience = "homeowner",
+  allowRoleSwitch = false,
 }: CheckoutModalProps) {
   const router = useRouter();
+  const [activeRole, setActiveRole] = useState<"homeowner" | "contractor">(targetAudience);
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
@@ -98,9 +101,13 @@ export default function CheckoutModal({
   const [validationError, setValidationError] = useState<string>("");
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
 
+  useEffect(() => {
+    setActiveRole(targetAudience);
+  }, [targetAudience, isOpen]);
+
   // Filter addons according to the selected persona
   const relevantAddonIds =
-    targetAudience === "contractor" ? CONTRACTOR_ADDON_IDS : HOMEOWNER_ADDON_IDS;
+    activeRole === "contractor" ? CONTRACTOR_ADDON_IDS : HOMEOWNER_ADDON_IDS;
   const availableAddons: AddonProduct[] = relevantAddonIds
     .map((id) => ADDON_PRODUCTS[id])
     .filter(Boolean);
@@ -192,8 +199,8 @@ export default function CheckoutModal({
             customer_name: name.trim(),
             customer_email: email.trim(),
             customer_phone: phone.trim(),
-            role: targetAudience,
-            target_audience: targetAudience,
+            role: activeRole,
+            target_audience: activeRole,
           },
         }),
       });
@@ -269,7 +276,7 @@ export default function CheckoutModal({
                 product_title: product.title,
                 addon_ids: activeAddonIds,
                 amount: amountInPaise,
-                role: targetAudience,
+                role: activeRole,
               }),
             });
 
@@ -290,7 +297,7 @@ export default function CheckoutModal({
               email: encodeURIComponent(email),
               phone: encodeURIComponent(phone),
               amount: String(grandTotal),
-              role: targetAudience,
+              role: activeRole,
             };
             if (verifyData.download_token) {
               queryParams.token = verifyData.download_token;
@@ -360,6 +367,47 @@ export default function CheckoutModal({
           <h2 className="text-lg sm:text-2xl font-black text-white mt-0.5 tracking-tight">
             Pay once. Download instantly.
           </h2>
+
+          {/* Highlighted Role Switcher when opened from Gateway Hub */}
+          {allowRoleSwitch && (
+            <div className="mt-2.5 flex flex-col items-center gap-1">
+              <span className="text-[10px] text-slate-400 font-medium">
+                Select your role for tailored companion tools:
+              </span>
+              <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-700 shadow-inner">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveRole("homeowner");
+                    setInternalAddonIds([]);
+                  }}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+                    activeRole === "homeowner"
+                      ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30 ring-2 ring-amber-300"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  <span>🏡</span>
+                  <span>Homeowner</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveRole("contractor");
+                    setInternalAddonIds([]);
+                  }}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+                    activeRole === "contractor"
+                      ? "bg-blue-600 text-white shadow-md shadow-blue-500/30 ring-2 ring-blue-400"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  <span>👷</span>
+                  <span>Contractor</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Main 2-Column Split Content */}

@@ -435,6 +435,7 @@ export default function ConstructionCalculatorGatewayPage() {
         selectedAddonIds={[]}
         onRemoveAddon={() => {}}
         onWatchDemo={() => setIsReelModalOpen(true)}
+        allowRoleSwitch={true}
       />
 
       {/* 5-Min Walkthrough Video Modal */}
