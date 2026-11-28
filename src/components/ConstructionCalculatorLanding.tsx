@@ -585,6 +585,35 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                   <span>₹299 One-Time Payment • Instant Download • Zero Subscriptions</span>
                 </div>
 
+                {/* Highlighted 2-Line Ease-of-Use Reassurance + Mini Visual */}
+                <div className="rounded-xl bg-emerald-50 border-2 border-emerald-400 p-3 shadow-xs space-y-2 text-left">
+                  <div className="flex items-start gap-2.5">
+                    <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <div className="text-xs leading-snug">
+                      <p className="font-extrabold text-emerald-950">
+                        Zero Excel Skills Needed — Just Type Numbers in the Yellow Boxes.
+                      </p>
+                      <p className="text-emerald-900/90 mt-0.5 text-[11px]">
+                        All formulas stay safely locked in green so you can never break them, and <strong>4 Ready Starter Plans + Step-by-Step Guides</strong> walk you through every click.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 bg-white/90 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-[10px] font-mono">
+                    <span className="text-slate-500 font-sans font-semibold mr-1">Example:</span>
+                    <span className="px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 text-slate-950 font-bold">
+                      Length: 12 ft
+                    </span>
+                    <span className="text-slate-400 font-bold">×</span>
+                    <span className="px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 text-slate-950 font-bold">
+                      Width: 10 ft
+                    </span>
+                    <span className="text-emerald-600 font-black">→</span>
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold">
+                      🔒 Auto Result: 120 sq.ft
+                    </span>
+                  </div>
+                </div>
+
                 {/* Action CTA Group */}
                 <div className="pt-1 flex flex-col items-stretch sm:items-start justify-center lg:justify-start gap-2">
                   <button
@@ -1304,6 +1333,75 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                 <span>13 PDF guides + 7 checklists</span>
               </div>
             </div>
+
+            {/* Highlighted 2-Line Ease-of-Use Reassurance */}
+            <div className="mb-3 rounded-xl bg-emerald-50 border-2 border-emerald-400 p-2.5 sm:p-3 text-left space-y-2">
+              <div className="flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div className="text-[11px] sm:text-xs leading-snug">
+                  <p className="font-extrabold text-emerald-950">
+                    Zero Excel Skills Needed — Just Type Numbers in the Yellow Boxes.
+                  </p>
+                  <p className="text-emerald-900/90 mt-0.5 text-[10px] sm:text-[11px]">
+                    All formulas stay safely locked in green so you can never break them, and <strong>4 Ready Starter Plans + Step-by-Step Guides</strong> walk you through every click.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 bg-white/90 border border-emerald-200 rounded-lg px-2 py-1 text-[10px] font-mono">
+                <span className="px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 text-slate-950 font-bold">
+                  12 ft
+                </span>
+                <span className="text-slate-400 font-bold">×</span>
+                <span className="px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 text-slate-950 font-bold">
+                  10 ft
+                </span>
+                <span className="text-emerald-600 font-black">→</span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold">
+                  🔒 Auto Result: 120 sq.ft
+                </span>
+              </div>
+            </div>
+
+            {/* 1-Click Most Popular 4-in-1 Bundle Upgrade Toggle */}
+            <button
+              type="button"
+              onClick={toggleBundle}
+              className={`w-full mb-3 p-3 rounded-xl border-2 text-left transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
+                isBundleApplied
+                  ? "bg-amber-50 border-amber-500 ring-2 ring-amber-400/30"
+                  : "bg-slate-50 hover:bg-amber-50/40 border-dashed border-amber-400"
+              }`}
+            >
+              <div className="flex items-start gap-2.5 min-w-0">
+                <div
+                  className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                    isBundleApplied
+                      ? "bg-amber-500 border-amber-600 text-slate-950"
+                      : "bg-white border-slate-400"
+                  }`}
+                >
+                  {isBundleApplied && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[9px] font-black uppercase">
+                      🔥 Most Popular
+                    </span>
+                    <span className="text-xs font-extrabold text-slate-950">
+                      Upgrade to 4-in-1 Bundle (+₹200)
+                    </span>
+                  </div>
+                  <p className="text-[10px] sm:text-[11px] text-slate-600 mt-0.5 leading-snug">
+                    {role === "contractor"
+                      ? "Includes all 3 Contractor Site Trackers (Petty Cash, Wage Register & Running Bills) — Save 74%"
+                      : "Includes all 3 Homeowner Trackers (Budget Tracker, Payment Milestones & Snag Checklist) — Save 74%"}
+                  </p>
+                </div>
+              </div>
+              <span className="font-mono font-black text-xs sm:text-sm text-emerald-700 shrink-0">
+                ₹499
+              </span>
+            </button>
 
             <button
               id="btn-pricing-cta"

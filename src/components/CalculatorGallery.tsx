@@ -572,6 +572,7 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [isZoomed, setIsZoomed] = useState<boolean>(false);
   const [isAutoPlay, setIsAutoPlay] = useState<boolean>(true);
   const [isHovered, setIsHovered] = useState<boolean>(false);
 
@@ -580,6 +581,7 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
   const touchStartXRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
   const isSwipingRef = useRef<boolean>(false);
+  const lastTapRef = useRef<number>(0);
 
   const filteredScreenshots = selectedCategory === "all"
     ? CALCULATOR_SCREENSHOTS
@@ -630,6 +632,11 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
       }
     }
   }, [activeIndex]);
+
+  // Reset lightbox zoom whenever slide changes or modal closes
+  useEffect(() => {
+    setIsZoomed(false);
+  }, [activeIndex, isModalOpen]);
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -946,21 +953,59 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
               </div>
             </div>
 
-            {/* Modal Image Body - Uncropped High-Res View with Touch Swipe */}
-            <div
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              className="flex-1 overflow-auto bg-slate-950 p-1.5 sm:p-4 flex items-center justify-center touch-pan-y select-none"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                key={currentItem.id}
-                src={currentItem.imageSrc}
-                alt={currentItem.altText}
-                draggable={false}
-                className="max-w-full max-h-[60vh] sm:max-h-[72vh] object-contain rounded-lg sm:rounded-xl border border-slate-800 shadow-2xl transition-opacity duration-200"
-              />
+            {/* Modal Image Body - Cropped High-Res View with Double Tap to Zoom */}
+            <div className="relative flex-1 overflow-hidden bg-slate-950 flex flex-col">
+              <div
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={(e) => {
+                  if (!isZoomed) {
+                    handleTouchEnd(e);
+                  } else {
+                    touchStartXRef.current = null;
+                    touchStartYRef.current = null;
+                  }
+
+                  if (!isSwipingRef.current) {
+                    const now = Date.now();
+                    if (now - lastTapRef.current < 320) {
+                      setIsZoomed((prev) => !prev);
+                      lastTapRef.current = 0;
+                    } else {
+                      lastTapRef.current = now;
+                    }
+                  }
+                }}
+                onDoubleClick={() => setIsZoomed((prev) => !prev)}
+                className={`flex-1 overflow-auto p-1.5 sm:p-4 flex select-none ${
+                  isZoomed
+                    ? "items-start justify-start touch-pan-x touch-pan-y cursor-zoom-out"
+                    : "items-center justify-center touch-pan-y cursor-zoom-in"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  key={currentItem.id}
+                  src={currentItem.imageSrc}
+                  alt={currentItem.altText}
+                  draggable={false}
+                  className={
+                    isZoomed
+                      ? "w-[185%] sm:w-[155%] max-w-none h-auto rounded-lg border border-slate-800 shadow-2xl transition-all duration-200"
+                      : "max-w-full max-h-[60vh] sm:max-h-[72vh] object-contain rounded-lg sm:rounded-xl border border-slate-800 shadow-2xl transition-all duration-200"
+                  }
+                />
+              </div>
+
+              {/* Double Tap to Zoom Pill Indicator */}
+              <button
+                type="button"
+                onClick={() => setIsZoomed((prev) => !prev)}
+                className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-4 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 backdrop-blur-md border border-amber-400/50 text-amber-300 text-[10px] sm:text-xs font-bold flex items-center gap-1.5 shadow-lg cursor-pointer z-10"
+              >
+                <ZoomIn className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>{isZoomed ? "Double Tap to Reset" : "Double Tap to Zoom"}</span>
+              </button>
             </div>
 
             {/* Modal Footer Description */}
