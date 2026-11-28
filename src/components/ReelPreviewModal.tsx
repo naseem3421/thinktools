@@ -17,7 +17,8 @@ import {
   FileSpreadsheet,
   AlertCircle,
   Eye,
-  EyeOff
+  EyeOff,
+  Maximize2
 } from "lucide-react";
 import { ReelVideo, REEL_VIDEOS, HOMEOWNER_ADDON_IDS, CONTRACTOR_ADDON_IDS } from "@/data/products";
 
@@ -262,13 +263,13 @@ export default function ReelPreviewModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 bg-slate-950/92 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-1 sm:p-4 bg-slate-950/92 backdrop-blur-md animate-in fade-in duration-200"
       onClick={handleClose}
     >
       {/* Outer Wrapper centering player and exterior controls */}
       <div
         className={`relative flex flex-col items-center justify-center ${
-          isMainProductReel ? "w-[min(94vw,980px)]" : ""
+          isMainProductReel ? "w-[min(98vw,980px)] sm:w-[min(94vw,980px)]" : ""
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -308,7 +309,7 @@ export default function ReelPreviewModal({
         <div
           className={`relative ${
             isMainProductReel
-              ? "aspect-video w-[min(94vw,980px)] max-h-[72vh]"
+              ? "aspect-video w-[min(98vw,980px)] sm:w-[min(94vw,980px)] max-h-[72vh]"
               : "aspect-[9/16] h-[min(90vh,760px)] w-auto max-w-[94vw]"
           } bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/15 flex items-center justify-center select-none`}
         >
@@ -550,10 +551,21 @@ export default function ReelPreviewModal({
           )}
         </div>
 
+        {/* Mobile Pinch-to-Zoom Hint (Never covers video captions) */}
+        {isMainProductReel && (
+          <div className="sm:hidden w-full mt-2 flex items-center justify-center">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold tracking-wide">
+              <span>🤏 Pinch to Zoom on video</span>
+              <span className="text-slate-500">•</span>
+              <span>Or tap Full Screen</span>
+            </span>
+          </div>
+        )}
+
         {/* DEDICATED DURATION BAR / VIDEO PLAYING BAR (Below the video, above the action buttons) */}
         {isMainProductReel && (
           <div
-            className="w-full mt-2.5 px-3 py-2 rounded-xl bg-slate-900/95 border border-white/15 backdrop-blur-md flex flex-col gap-1.5 shadow-xl select-none pointer-events-auto"
+            className="w-full mt-2 px-3 py-2 rounded-xl bg-slate-900/95 border border-white/15 backdrop-blur-md flex flex-col gap-1.5 shadow-xl select-none pointer-events-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Interactive Timeline Progress Scrubber */}
@@ -598,25 +610,47 @@ export default function ReelPreviewModal({
                 </div>
               </div>
 
-              {/* Volume / Mute Toggle */}
-              <button
-                type="button"
-                onClick={toggleMute}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-200 hover:text-white transition-colors cursor-pointer"
-                title={isMuted ? "Unmute audio" : "Mute audio"}
-              >
-                {isMuted ? (
-                  <>
-                    <VolumeX className="w-3.5 h-3.5 text-rose-400" />
-                    <span className="text-[10px] font-bold text-rose-300">MUTED (TAP FOR AUDIO)</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-[10px] font-bold text-emerald-300">AUDIO ON 🔊</span>
-                  </>
-                )}
-              </button>
+              <div className="flex items-center gap-1.5">
+                {/* Volume / Mute Toggle */}
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                  title={isMuted ? "Unmute audio" : "Mute audio"}
+                >
+                  {isMuted ? (
+                    <>
+                      <VolumeX className="w-3.5 h-3.5 text-rose-400" />
+                      <span className="text-[10px] font-bold text-rose-300 hidden min-[360px]:inline">MUTED</span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-[10px] font-bold text-emerald-300 hidden min-[360px]:inline">AUDIO ON</span>
+                    </>
+                  )}
+                </button>
+
+                {/* Native Fullscreen Button */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    const vid = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+                    if (!vid) return;
+                    if (vid.requestFullscreen) {
+                      vid.requestFullscreen().catch(() => {});
+                    } else if (vid.webkitEnterFullscreen) {
+                      vid.webkitEnterFullscreen();
+                    }
+                  }}
+                  className="flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 transition-colors cursor-pointer"
+                  title="Full Screen"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span className="text-[10px] font-bold hidden sm:inline">FULL SCREEN</span>
+                </button>
+              </div>
             </div>
           </div>
         )}
