@@ -899,7 +899,7 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
           onClick={() => setIsModalOpen(false)}
         >
           <div
-            className="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl max-w-6xl w-full max-h-[92vh] overflow-hidden flex flex-col shadow-2xl relative"
+            className="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl max-w-6xl w-full h-[86vh] sm:h-[88vh] overflow-hidden flex flex-col shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -992,7 +992,7 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
                   className={
                     isZoomed
                       ? "w-[185%] sm:w-[155%] max-w-none h-auto rounded-lg border border-slate-800 shadow-2xl transition-all duration-200"
-                      : "max-w-full max-h-[60vh] sm:max-h-[72vh] object-contain rounded-lg sm:rounded-xl border border-slate-800 shadow-2xl transition-all duration-200"
+                      : "max-w-full max-h-full object-contain rounded-lg sm:rounded-xl border border-slate-800 shadow-2xl transition-all duration-200"
                   }
                 />
               </div>

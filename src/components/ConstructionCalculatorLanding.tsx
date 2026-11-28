@@ -448,7 +448,7 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                   </span>
                   <span className="text-amber-400 font-bold hidden sm:inline">•</span>
                   <span className="font-bold text-slate-800 text-[11px] sm:text-xs">
-                    Uses relevant IS &amp; CPWD norms
+                    {role === "homeowner" ? "Follows Indian Building Rules" : "Follows IS & CPWD Rules"}
                   </span>
                   <span className="text-amber-400 font-bold hidden sm:inline">•</span>
                   <span className="text-amber-900 font-bold text-[11px] sm:text-xs">
@@ -481,16 +481,16 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                 {/* Primary Headline (Dynamic based on selected persona) */}
                 {role === "homeowner" ? (
                   <h1 className="text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-950 tracking-tight leading-[1.15]">
-                    Building Your Dream Home?{" "}
+                    Building Your Own House?{" "}
                     <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 bg-clip-text text-transparent block mt-1 text-lg min-[380px]:text-xl sm:text-2xl lg:text-3xl">
-                      Plan Costs, Audit Contractor Bills &amp; Stop Overrun Before Concrete Pours.
+                      Know Exact Material Costs, Check Contractor Bills &amp; Stop Overcharging.
                     </span>
                   </h1>
                 ) : (
                   <h1 className="text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-950 tracking-tight leading-[1.15]">
                     Civil Contractor or Builder?{" "}
                     <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 bg-clip-text text-transparent block mt-1 text-lg min-[380px]:text-xl sm:text-2xl lg:text-3xl">
-                      Quote Itemized Client BOQs in 15 Minutes with Real Site Margins.
+                      Make Neat Client Quotes &amp; BOQs in 15 Minutes Without Losing Profit.
                     </span>
                   </h1>
                 )}
@@ -499,16 +499,16 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                 {role === "homeowner" ? (
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
                     <strong className="text-slate-900 font-semibold block mb-0.5">
-                      The all-in-one Excel estimation system calibrated for Indian site realities:
+                      Simple Excel tool made for Indian house construction:
                     </strong>
-                    Estimate cement, steel, sand and tiles before work starts. Built to help home builders cross-check contractor running bills, flat renovators plan finishes, and stop costly material leakage.
+                    Find out exact cement, steel, sand, and tile counts before work starts. Helps you check contractor bills, plan flat renovations, and stop wasting money on extra materials.
                   </p>
                 ) : (
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
                     <strong className="text-slate-900 font-semibold block mb-0.5">
-                      The all-in-one Excel estimation system calibrated for Indian site realities:
+                      Simple Excel tool made for Indian builders &amp; contractors:
                     </strong>
-                    Prepare accurate client quotes fast with local rate overrides, calculate rebar and brick wastage, manage mistri/coolie daily registers, and stop losing profit on unbilled extra work.
+                    Make accurate client quotes fast with your local rates, count rebar and brick wastage, manage daily labour records, and stop losing money on unbilled extra work.
                   </p>
                 )}
 
@@ -547,10 +547,10 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                       <div className="border border-amber-400 bg-amber-50/50 rounded-xl p-3 shadow-2xs transition-all ring-1 ring-amber-400/30">
                         <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
                           <span>🔨</span>
-                          <span>Renovation &amp; Bill Audit</span>
+                          <span>Renovation &amp; Bill Check</span>
                         </div>
                         <p className="text-[11px] text-slate-600 mt-1 leading-snug">
-                          Room-by-room tile box counts &amp; paint liters. Audit contractor running bills with 5% variance flag before payment.
+                          Exact tile box counts &amp; paint litres per room. Check contractor bills and spot extra charges (over 5%) before you pay.
                         </p>
                       </div>
                     </>
@@ -559,20 +559,20 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                       <div className="border border-amber-400 bg-amber-50/50 rounded-xl p-3 shadow-2xs transition-all ring-1 ring-amber-400/30">
                         <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
                           <span>📐</span>
-                          <span>Automated Client BOQs &amp; Quotations</span>
+                          <span>Ready Client BOQs &amp; Quotes</span>
                         </div>
                         <p className="text-[11px] text-slate-600 mt-1 leading-snug">
-                          Export branded, itemized BOQs for clients in 5 minutes — win bids without price disputes.
+                          Print neat, itemized BOQ quotes for clients in 5 minutes — win jobs without price arguments.
                         </p>
                       </div>
 
                       <div className="border border-amber-400 bg-amber-50/50 rounded-xl p-3 shadow-2xs transition-all ring-1 ring-amber-400/30">
                         <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
                           <span>📊</span>
-                          <span>Site Wastage &amp; Unbilled Extra Works</span>
+                          <span>Wastage &amp; Extra Works Sheet</span>
                         </div>
                         <p className="text-[11px] text-slate-600 mt-1 leading-snug">
-                          Built-in 3–5% rebar cutting buffers &amp; Additional Works ledger (sump, septic, compound wall) — recovers ₹25,000+ in unbilled extra works on your very first client project.
+                          Includes 3–5% rebar cutting waste &amp; Extra Works sheet (sump, septic, compound wall) — recovers ₹25,000+ in unbilled extra works on your first project.
                         </p>
                       </div>
                     </>
@@ -695,13 +695,13 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
               </span>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-950 mt-1.5 tracking-tight">
                 {role === "homeowner"
-                  ? "Free Generic Spreadsheets vs. Civil Engineer Built Toolkit"
-                  : "Manual Diary Estimating vs. Civil Engineer Built Toolkit"}
+                  ? "Free Online Sheets vs. Engineer-Built Toolkit"
+                  : "Handwritten Diary Notes vs. Engineer-Built Toolkit"}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-xl mx-auto">
                 {role === "homeowner"
-                  ? "Why rough verbal sq.ft rates cause budget overruns, and how an itemized system protects your savings:"
-                  : "Why rough thumb rules cause margin leakage on site, and how an itemized BOQ speeds up client approvals:"}
+                  ? "Why rough verbal sq.ft rates make you overspend, and how clear item-by-item math protects your money:"
+                  : "Why rough guesswork causes profit loss on site, and how clear BOQ quotes get faster client sign-offs:"}
               </p>
             </div>
 
@@ -711,9 +711,9 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                 <table className="w-full text-left text-xs border-collapse min-w-[540px]">
                   <thead>
                     <tr className="border-b border-slate-200">
-                      <th className="py-3 px-3 sm:px-4 text-slate-500 font-semibold w-1/3">Feature / Capability</th>
+                      <th className="py-3 px-3 sm:px-4 text-slate-500 font-semibold w-1/3">What You Get</th>
                       <th className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/60 font-bold w-1/3 rounded-t-xl">
-                        Many free templates
+                        Free / Rough Sheets
                       </th>
                       <th className="py-3 px-3 sm:px-4 text-emerald-800 bg-emerald-50/80 font-black w-1/3 rounded-t-xl border-2 border-emerald-400 border-b-0">
                         Construction Calculator Pro (Engineer Built)
@@ -722,45 +722,45 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Engineering Standards</td>
+                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Indian Building Rules</td>
                       <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30">
-                        ❌ Often generic guesswork; may not align with Indian codes
+                        ❌ Rough guesswork; often wrong for Indian houses
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
-                        ✅ Built with reference to relevant IS (IS 456, IS 1200) and CPWD norms
+                        ✅ Follows standard Indian building rules (IS &amp; CPWD)
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Unit Flexibility</td>
+                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Feet &amp; Metres Switch</td>
                       <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30">
-                        ❌ Often rigid single unit; formulas may break when mixing units
+                        ❌ Fixed to one unit; formulas break if you mix them
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
-                        ✅ 1-Click toggle between Feet/Inches (Residential) &amp; Metres
+                        ✅ 1-Click switch between Feet/Inches &amp; Metres
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Site Wastage Margins</td>
+                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Wastage Included</td>
                       <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30">
-                        ❌ Often assumes 0% waste; can cause shortages &amp; site halts
+                        ❌ Counts 0% waste; causes material shortages mid-work
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
-                        ✅ Built-in 3–5% rebar cutting, 5–8% mortar &amp; tile buffers
+                        ✅ Includes 3–5% steel cutting &amp; 5–8% mortar/tile waste
                       </td>
                     </tr>
                     <tr>
                       <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">
-                        {role === "homeowner" ? "Contractor Bill Auditing" : "Client BOQ & Site Reconciliation"}
+                        {role === "homeowner" ? "Check Contractor Bills" : "Client Quotes & Site Check"}
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30">
                         {role === "homeowner"
-                          ? "❌ Often estimate only; may not cross-check running bills"
-                          : "❌ Often estimate only; ignores cutting wastage & site reconciliation"}
+                          ? "❌ Only gives rough totals; cannot check contractor bills"
+                          : "❌ Estimate only; misses cutting waste & site checks"}
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
                         {role === "homeowner"
-                          ? "✅ 5% variance flag highlights bill items to review"
-                          : "✅ Built-in 3–5% wastage buffers & variance check stops material loss on site"}
+                          ? "✅ Highlights any bill item that is more than 5% extra"
+                          : "✅ Built-in wastage & site check stops material loss"}
                       </td>
                     </tr>
                     <tr>
@@ -857,10 +857,10 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
           <div className="max-w-6xl mx-auto px-3.5 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
               <span className="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
-                Complete Deliverables Package
+                Everything You Get Inside
               </span>
               <h2 className="text-xl sm:text-3xl font-extrabold text-slate-950 mt-1.5">
-                Complete Construction Toolkit Box
+                What Is Inside This ₹299 Pack
               </h2>
             </div>
 
@@ -870,23 +870,23 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-mono text-emerald-800 bg-emerald-100/70 border border-emerald-200 px-2 py-0.5 rounded font-bold">
-                      3 Excel Workbooks (.XLSX)
+                      3 Excel Files (.XLSX)
                     </span>
-                    <span className="text-xs text-amber-700 font-semibold font-mono">Core Engines</span>
+                    <span className="text-xs text-amber-700 font-semibold font-mono">Main Tools</span>
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900">40-Sheet Master + 2 Project Examples</h3>
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">40-Sheet Main File + 2 Examples</h3>
                   <div className="mt-2.5 space-y-1.5 text-xs text-slate-600">
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Blank Master Engine (40 Tabs):</strong> 4 Starter Plans (2BHK, 3BHK, Villa, Renovation) for an instant estimate + Beginner/Pro mode.</span>
+                      <span><strong>Main 40-Sheet Excel File:</strong> 4 Ready Plans (2BHK, 3BHK, Villa, Remodel) for fast estimates + Beginner/Pro switch.</span>
                     </div>
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>New House 30x50 Example:</strong> Fully worked independent house with live drawing quantities and city rates.</span>
+                      <span><strong>New House 30x50 Example:</strong> A full sample house with real numbers and city rates so you can see how it works.</span>
                     </div>
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Flat Renovation Example:</strong> Apartment remodel with finishes, room costs &amp; cash flow.</span>
+                      <span><strong>Flat Remodel Example:</strong> Sample flat renovation showing tile, paint, room costs &amp; cash plan.</span>
                     </div>
                   </div>
                 </div>
@@ -923,29 +923,29 @@ export default function ConstructionCalculatorLanding({ role }: ConstructionCalc
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-mono text-blue-800 bg-blue-100/70 border border-blue-200 px-2 py-0.5 rounded font-bold">
-                      13 PDF Guides &amp; Kits
+                      13 Simple PDF Guides
                     </span>
-                    <span className="text-xs text-blue-700 font-semibold font-mono">Execution Plan</span>
+                    <span className="text-xs text-blue-700 font-semibold font-mono">Step-by-Step</span>
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900">Implementation Kit &amp; Worksheets</h3>
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">Step-by-Step Guides &amp; Sheets</h3>
                   <div className="mt-2.5 space-y-1.5 text-xs text-slate-600">
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                      <span><strong>4-Week Action Plan:</strong> Weekly checklists from plot measurements to signed estimate.</span>
+                      <span><strong>4-Week Plan:</strong> Simple weekly steps from measuring your plot to getting your final cost.</span>
                     </div>
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                      <span><strong>Printable Worksheets A–F:</strong> Take dual readings on site before typing into Excel.</span>
+                      <span><strong>Printable Site Sheets (A–F):</strong> Write down room measurements on site before typing into Excel.</span>
                     </div>
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                      <span><strong>5 Practical Exercises:</strong> Practice identifying quantity discrepancies.</span>
+                      <span><strong>5 Practice Checks:</strong> Easy examples showing how to spot billing mistakes fast.</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-4 pt-2.5 border-t border-slate-200 text-[11px] text-slate-500 font-mono">
-                  Includes 43-page combined master guide
+                  Includes 43-page full step-by-step manual
                 </div>
               </div>
 
