@@ -551,14 +551,36 @@ export default function ReelPreviewModal({
           )}
         </div>
 
-        {/* Mobile Pinch-to-Zoom Hint (Never covers video captions) */}
+        {/* Two Yellow Action/Hint Boxes Directly Under Video (Never covers video captions) */}
         {isMainProductReel && (
-          <div className="sm:hidden w-full mt-2 flex items-center justify-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold tracking-wide">
-              <span>🤏 Pinch to Zoom on video</span>
-              <span className="text-slate-500">•</span>
-              <span>Or tap Full Screen</span>
-            </span>
+          <div
+            className="w-full mt-2 grid grid-cols-2 gap-2 select-none pointer-events-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Yellow Box 1: Pinch to Zoom on video */}
+            <div className="px-2.5 py-1.5 rounded-xl bg-amber-400 border-2 border-amber-300 text-slate-950 text-[10px] min-[360px]:text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 shadow-md text-center leading-tight">
+              <span>🤏</span>
+              <span>Pinch to Zoom on video</span>
+            </div>
+
+            {/* Yellow Box 2: Clickable Tap for Full Screen */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                const vid = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+                if (!vid) return;
+                if (vid.requestFullscreen) {
+                  vid.requestFullscreen().catch(() => {});
+                } else if (vid.webkitEnterFullscreen) {
+                  vid.webkitEnterFullscreen();
+                }
+              }}
+              className="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 border-2 border-amber-300 text-slate-950 text-[10px] min-[360px]:text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-all text-center leading-tight"
+            >
+              <Maximize2 className="w-3.5 h-3.5 shrink-0 stroke-[2.5]" />
+              <span>Tap for Full Screen</span>
+            </button>
           </div>
         )}
 
