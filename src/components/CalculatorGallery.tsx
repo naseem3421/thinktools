@@ -978,7 +978,7 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
                     const dx = e.touches[0].clientX - e.touches[1].clientX;
                     const dy = e.touches[0].clientY - e.touches[1].clientY;
                     const dist = Math.hypot(dx, dy);
-                    const nextScale = Math.min(3.5, Math.max(1, pinchStartScaleRef.current * (dist / pinchStartDistRef.current)));
+                    const nextScale = Math.min(2.6, Math.max(1, pinchStartScaleRef.current * (dist / pinchStartDistRef.current)));
                     setZoomScale(nextScale);
                   } else if (e.touches.length === 1 && !isPinchingRef.current) {
                     handleTouchMove(e);
@@ -1021,19 +1021,21 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  key={currentItem.id}
+                  key={`${currentItem.id}-${isZoomed ? "zoomed" : "fit"}`}
                   src={currentItem.imageSrc}
                   alt={currentItem.altText}
                   draggable={false}
-                  style={
-                    isZoomed
+                  decoding="sync"
+                  style={{
+                    imageRendering: "-webkit-optimize-contrast",
+                    ...(isZoomed
                       ? { width: `${Math.round(zoomScale * 100)}%`, maxWidth: "none", height: "auto" }
-                      : undefined
-                  }
+                      : {}),
+                  }}
                   className={
                     isZoomed
                       ? "rounded-lg border border-slate-800 shadow-2xl"
-                      : "max-w-full max-h-full object-contain rounded-lg sm:rounded-xl border border-slate-800 shadow-2xl transition-all duration-200"
+                      : "max-w-full max-h-full object-contain rounded-lg sm:rounded-xl border border-slate-800 shadow-2xl"
                   }
                 />
               </div>
