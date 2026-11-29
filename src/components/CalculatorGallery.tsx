@@ -39,7 +39,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Guided Start",
     headline: "Interactive navigation hub for all 40 tabs",
     subtitle: "Switch between Beginner and Pro mode with live progress ticks",
-    imageSrc: "/screenshots/all_sheets/01_Start_Here.png",
+    imageSrc: "/screenshots/all_sheets/01_Start_Here.png?v=2",
     altText: "Tab 01 Start Here - Interactive navigation hub for all 40 tabs",
     keyMetric: "40 connected tabs, Beginner/Pro mode switcher, status roadmap"
   },
@@ -52,7 +52,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Guided Start",
     headline: "Answer 6 simple questions to initialize your project",
     subtitle: "Sets up area, budget, city rates, and measurement units in under 2 minutes",
-    imageSrc: "/screenshots/all_sheets/02_Quick_Start.png",
+    imageSrc: "/screenshots/all_sheets/02_Quick_Start.png?v=2",
     altText: "Tab 02 Quick Start - Answer 6 simple questions to initialize your project",
     keyMetric: "Feet/Inches or Metres toggle, instant project setup"
   },
@@ -65,7 +65,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Guided Start",
     headline: "Instant 60-second rough budget & thumb-rule material quantities",
     subtitle: "Calculates cement, steel, sand, and aggregate based on built-up area",
-    imageSrc: "/screenshots/all_sheets/03_Quick_Estimate.png",
+    imageSrc: "/screenshots/all_sheets/03_Quick_Estimate.png?v=2",
     altText: "Tab 03 Quick Estimate - Instant 60-second rough budget & material quantities",
     keyMetric: "Thumb-rule quantities, Basic/Standard/Premium rates"
   },
@@ -78,7 +78,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Guided Start",
     headline: "Configure project parameters, company info & contingency",
     subtitle: "Custom branding, GST details, and unit conversion settings",
-    imageSrc: "/screenshots/all_sheets/04_Setup.png",
+    imageSrc: "/screenshots/all_sheets/04_Setup.png?v=2",
     altText: "Tab 04 Setup - Configure project parameters, company info & contingency",
     keyMetric: "Custom logo & company details, 10% contingency buffer"
   },
@@ -91,7 +91,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "Enter room dimensions once — auto-calculates carpet & built-up area",
     subtitle: "Supports up to 12 rooms with automatic sq ft to sq m conversion",
-    imageSrc: "/screenshots/all_sheets/05_Room_Area.png",
+    imageSrc: "/screenshots/all_sheets/05_Room_Area.png?v=2",
     altText: "Tab 05 Room Area - Enter room dimensions once auto-calculates carpet area",
     keyMetric: "12 custom rooms, automatic carpet & plinth area rollups"
   },
@@ -104,7 +104,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "Excavation volumes for foundations, trenches & soil cart-away",
     subtitle: "Calculates pit dimensions, safety margins, and excavation labor",
-    imageSrc: "/screenshots/all_sheets/06_Earthwork.png",
+    imageSrc: "/screenshots/all_sheets/06_Earthwork.png?v=2",
     altText: "Tab 06 Earthwork - Excavation volumes for foundations and trenches",
     keyMetric: "Trench & footing excavation volume in cu.ft / cu.m"
   },
@@ -117,7 +117,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "Wall & floor finishes with openings deducted automatically",
     subtitle: "Calculates primer litres, emulsion coats, and exact tile box counts",
-    imageSrc: "/screenshots/all_sheets/07_Paint_and_Tiles.png",
+    imageSrc: "/screenshots/all_sheets/07_Paint_and_Tiles.png?v=2",
     altText: "Tab 07 Paint & Tiles - Wall & floor finishes with openings deducted automatically",
     keyMetric: "Net wall area, 2 coats primer/paint, tile box rollups"
   },
@@ -130,7 +130,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "Exterior wall weatherproofing & terrace waterproofing coverage",
     subtitle: "Outside perimeter calculation with parapet walls and weather-coat paint",
-    imageSrc: "/screenshots/all_sheets/08_Exterior_and_Roof.png",
+    imageSrc: "/screenshots/all_sheets/08_Exterior_and_Roof.png?v=2",
     altText: "Tab 08 Exterior & Roof - Exterior wall weatherproofing & terrace waterproofing",
     keyMetric: "External perimeter, weather-proof coating, terrace waterproofing"
   },
@@ -143,7 +143,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "Footings, plinth beams, columns, lintels & roof slab concrete",
     subtitle: "Nominal mix ratios (M15, M20, M25) with dry volume cement, sand & gravel",
-    imageSrc: "/screenshots/all_sheets/09_Concrete.png",
+    imageSrc: "/screenshots/all_sheets/09_Concrete.png?v=2",
     altText: "Tab 09 Concrete - Footings, plinth beams, columns, lintels & roof slab concrete",
     keyMetric: "Structural RCC member volumes, wet-to-dry conversion"
   },
@@ -156,7 +156,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "External 9-inch & internal 4.5-inch wall masonry quantities",
     subtitle: "Supports red clay bricks, fly-ash bricks, and AAC blocks with breakage buffer",
-    imageSrc: "/screenshots/all_sheets/10_Bricks_and_Blocks.png",
+    imageSrc: "/screenshots/all_sheets/10_Bricks_and_Blocks.png?v=2",
     altText: "Tab 10 Bricks & Blocks - External 9-inch & internal 4.5-inch wall masonry",
     keyMetric: "Brick/block tally, mortar mix, cement & sand requirements"
   },
@@ -169,7 +169,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "Internal, external & ceiling plastering cement-sand takeoff",
     subtitle: "12mm, 15mm, and 20mm thicknesses with automatic area linkages",
-    imageSrc: "/screenshots/all_sheets/11_Plaster.png",
+    imageSrc: "/screenshots/all_sheets/11_Plaster.png?v=2",
     altText: "Tab 11 Plaster - Internal, external & ceiling plastering cement-sand takeoff",
     keyMetric: "Cement bags, fine sand volume, wastage margin"
   },
@@ -182,7 +182,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "IS:1786 rebar steel calculation across 8mm to 25mm diameters",
     subtitle: "Calculates total weight in kg and metric tonnes with cutting wastage",
-    imageSrc: "/screenshots/all_sheets/12_Steel.png",
+    imageSrc: "/screenshots/all_sheets/12_Steel.png?v=2",
     altText: "Tab 12 Steel - IS:1786 rebar steel calculation across 8mm to 25mm diameters",
     keyMetric: "D²/162 weight formula, total tonnes, cutting buffer"
   },
@@ -195,7 +195,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "Plumbing points & electrical switches/fixtures cost tally",
     subtitle: "Room-by-room count of electrical points, plumbing inlets, and drainage",
-    imageSrc: "/screenshots/all_sheets/13_Services.png",
+    imageSrc: "/screenshots/all_sheets/13_Services.png?v=2",
     altText: "Tab 13 Services - Plumbing points & electrical switches cost tally",
     keyMetric: "Light/power points, sanitary fittings, piping cost"
   },
@@ -208,7 +208,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "Complete schedule of doors, windows, ventilators & hardware",
     subtitle: "Itemized dimensions, material types (teak, UPVC, aluminium) and unit rates",
-    imageSrc: "/screenshots/all_sheets/14_Doors_and_Windows.png",
+    imageSrc: "/screenshots/all_sheets/14_Doors_and_Windows.png?v=2",
     altText: "Tab 14 Doors & Windows - Complete schedule of doors, windows & ventilators",
     keyMetric: "Door/window schedule, hardware fittings, total joinery cost"
   },
@@ -221,7 +221,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Measure & Quantify",
     headline: "The critical extras most estimates miss: Sump, septic, boundary & borewell",
     subtitle: "Underground water tank, compound wall, main gate, and rainwater harvesting",
-    imageSrc: "/screenshots/all_sheets/15_Additional_Works.png",
+    imageSrc: "/screenshots/all_sheets/15_Additional_Works.png?v=2",
     altText: "Tab 15 Additional Works - Sump, septic, boundary wall, gates & borewell",
     keyMetric: "Compound wall, 8,000L sump, septic tank, borewell cost"
   },
@@ -234,7 +234,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Cost & Budget",
     headline: "Side-by-side trade-off matrix: Red Bricks vs AAC vs Fly-Ash",
     subtitle: "Direct comparison on total cost, execution speed, mortar savings, and weight",
-    imageSrc: "/screenshots/all_sheets/16_Material_Compare.png",
+    imageSrc: "/screenshots/all_sheets/16_Material_Compare.png?v=2",
     altText: "Tab 16 Material Compare - Side-by-side trade-off matrix: Red Bricks vs AAC vs Fly-Ash",
     keyMetric: "Cost vs speed trade-offs, structural dead-load comparison"
   },
@@ -247,7 +247,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Cost & Budget",
     headline: "Master cost estimate itemized across 20 lines with contingency",
     subtitle: "Calculates total project cost, cost per sq ft, and 10% contingency buffer",
-    imageSrc: "/screenshots/all_sheets/17_Cost_Estimate.png",
+    imageSrc: "/screenshots/all_sheets/17_Cost_Estimate.png?v=2",
     altText: "Tab 17 Cost Estimate - Master cost estimate itemized across 20 lines with contingency",
     keyMetric: "Subtotal, 10% contingency, GST, total cost per sq ft"
   },
@@ -260,7 +260,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Cost & Budget",
     headline: "Room-by-room finishing cost breakdown & percentage share",
     subtitle: "Automatically rolls up tiles, paint, doors, and electricals per room",
-    imageSrc: "/screenshots/all_sheets/18_Room_Costs.png",
+    imageSrc: "/screenshots/all_sheets/18_Room_Costs.png?v=2",
     altText: "Tab 18 Room Costs - Room-by-room finishing cost breakdown & percentage share",
     keyMetric: "Individual room expenditure, finish cost distribution"
   },
@@ -273,7 +273,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Cost & Budget",
     headline: "9-stage milestone budget allocations with variance warnings",
     subtitle: "Compares target percentage share vs calculated cost from foundation to handover",
-    imageSrc: "/screenshots/all_sheets/19_Stage_Budget.png",
+    imageSrc: "/screenshots/all_sheets/19_Stage_Budget.png?v=2",
     altText: "Tab 19 Stage Budget - 9-stage milestone budget allocations with variance warnings",
     keyMetric: "9 milestone stages, target share vs actual estimate"
   },
@@ -286,7 +286,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Cost & Budget",
     headline: "Price-rise sensitivity simulator: Test ±5% to ±20% rate fluctuations",
     subtitle: "Instantly see how rising steel, cement, or labour rates impact total budget",
-    imageSrc: "/screenshots/all_sheets/20_What_If.png",
+    imageSrc: "/screenshots/all_sheets/20_What_If.png?v=2",
     altText: "Tab 20 What-If - Price-rise sensitivity simulator",
     keyMetric: "Material escalation impact, financial headroom buffer"
   },
@@ -299,7 +299,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Buy, Track & Approve",
     headline: "Month-by-month cash outflow forecast based on construction pace",
     subtitle: "Know exactly how much liquid cash you need for the next 30, 60, and 90 days",
-    imageSrc: "/screenshots/all_sheets/21_Cash_Flow.png",
+    imageSrc: "/screenshots/all_sheets/21_Cash_Flow.png?v=2",
     altText: "Tab 21 Cash Flow - Month-by-month cash outflow forecast",
     keyMetric: "Monthly capital requirement, cash demand projections"
   },
@@ -312,7 +312,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Buy, Track & Approve",
     headline: "Mandatory quality & stage-gate sign-off checks before releasing payments",
     subtitle: "Inspect concrete curing, rebar binding, waterproofing, and plumb before paying",
-    imageSrc: "/screenshots/all_sheets/22_Stage_Checklist.png",
+    imageSrc: "/screenshots/all_sheets/22_Stage_Checklist.png?v=2",
     altText: "Tab 22 Stage Checklist - Mandatory quality checks before releasing payments",
     keyMetric: "Quality gate approvals, contractor payment clearance"
   },
@@ -325,7 +325,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Buy, Track & Approve",
     headline: "Consolidated procurement list with stage-wise delivery schedules",
     subtitle: "Exact bags of cement, truckloads of sand, and tonnes of steel with wastage margins",
-    imageSrc: "/screenshots/all_sheets/23_Order_List.png",
+    imageSrc: "/screenshots/all_sheets/23_Order_List.png?v=2",
     altText: "Tab 23 Order List - Consolidated procurement list with delivery schedules",
     keyMetric: "Procurement quantities with wastage buffers & supplier tags"
   },
@@ -338,7 +338,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Buy, Track & Approve",
     headline: "Site execution schedule tracking contractor tasks & target dates",
     subtitle: "Automated red highlight alerts for delayed activities and site bottlenecks",
-    imageSrc: "/screenshots/all_sheets/24_Task_Tracker.png",
+    imageSrc: "/screenshots/all_sheets/24_Task_Tracker.png?v=2",
     altText: "Tab 24 Task Tracker - Site execution schedule tracking contractor tasks",
     keyMetric: "Critical path activities, overdue alert warnings, owner tracking"
   },
@@ -351,7 +351,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Buy, Track & Approve",
     headline: "Municipal plan sanction, electricity meter & water connection ledger",
     subtitle: "Tracks statutory approvals, sanction reference numbers, and government fees",
-    imageSrc: "/screenshots/all_sheets/25_Permits.png",
+    imageSrc: "/screenshots/all_sheets/25_Permits.png?v=2",
     altText: "Tab 25 Permits - Municipal plan sanction, electricity meter & water connection",
     keyMetric: "Permit tracking, sanction reference numbers, regulatory fees"
   },
@@ -364,7 +364,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Rates & Assumptions",
     headline: "Central database of 16 key material and labour rates",
     subtitle: "Update once here — all 40 sheets throughout the workbook update dynamically",
-    imageSrc: "/screenshots/all_sheets/26_Rates.png",
+    imageSrc: "/screenshots/all_sheets/26_Rates.png?v=2",
     altText: "Tab 26 Rates - Central database of 16 key material and labour rates",
     keyMetric: "Single-point rate master, 90-day rate staleness warning"
   },
@@ -377,7 +377,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Rates & Assumptions",
     headline: "Indicative benchmark rates for 9 major Indian cities",
     subtitle: "Pre-loaded market rates for Bengaluru, Chennai, Hyderabad, Mumbai, Delhi, and more",
-    imageSrc: "/screenshots/all_sheets/27_Rate_Sets.png",
+    imageSrc: "/screenshots/all_sheets/27_Rate_Sets.png?v=2",
     altText: "Tab 27 Rate Sets - Indicative benchmark rates for 9 major Indian cities",
     keyMetric: "9 metro rate profiles, realistic regional cost baselines"
   },
@@ -390,7 +390,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Rates & Assumptions",
     headline: "Side-by-side comparison ledger evaluating competing supplier quotes",
     subtitle: "Compares base rates, delivery freight, GST, and unloading charges",
-    imageSrc: "/screenshots/all_sheets/28_Rate_Quotes.png",
+    imageSrc: "/screenshots/all_sheets/28_Rate_Quotes.png?v=2",
     altText: "Tab 28 Rate Quotes - Side-by-side comparison evaluating competing supplier quotes",
     keyMetric: "True net delivered cost comparison across suppliers"
   },
@@ -403,7 +403,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Rates & Assumptions",
     headline: "Transparent civil engineering dry-volume ratios & consumption standards",
     subtitle: "Full technical audit trail of concrete mixes, mortar splits, and steel densities",
-    imageSrc: "/screenshots/all_sheets/29_Assumptions.png",
+    imageSrc: "/screenshots/all_sheets/29_Assumptions.png?v=2",
     altText: "Tab 29 Assumptions - Civil engineering dry-volume ratios & standards",
     keyMetric: "IS code standards, dry-to-wet volume coefficients"
   },
@@ -416,7 +416,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Rates & Assumptions",
     headline: "Scope of use, licensing boundaries, and engineering disclaimers",
     subtitle: "Clear guidelines on preliminary budgeting versus licensed structural drawings",
-    imageSrc: "/screenshots/all_sheets/30_Terms_and_Disclaimer.png",
+    imageSrc: "/screenshots/all_sheets/30_Terms_and_Disclaimer.png?v=2",
     altText: "Tab 30 Terms & Disclaimer - Scope of use and licensing terms",
     keyMetric: "Single-user license terms, professional advisory guidelines"
   },
@@ -429,7 +429,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Rates & Assumptions",
     headline: "Pre-engineered starter plans for 2BHK, 3BHK, Villa & Renovation",
     subtitle: "Populates rooms, concrete, steel, bricks, and paint in under 30 seconds",
-    imageSrc: "/screenshots/all_sheets/31_Starter_Plans.png",
+    imageSrc: "/screenshots/all_sheets/31_Starter_Plans.png?v=2",
     altText: "Tab 31 Starter Plans - Pre-engineered starter plans for 2BHK, 3BHK, Villa & Renovation",
     keyMetric: "4 instant starter models: 2BHK, 3BHK, Duplex Villa, Remodel"
   },
@@ -442,7 +442,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Overview & Reports",
     headline: "Executive project dashboard: Live KPIs, cost doughnut & spend charts",
     subtitle: "Complete visual summary of material vs labour costs, headroom gauge, and progress",
-    imageSrc: "/screenshots/all_sheets/32_Dashboard.png",
+    imageSrc: "/screenshots/all_sheets/32_Dashboard.png?v=2",
     altText: "Tab 32 Dashboard - Executive project dashboard with live KPIs and charts",
     keyMetric: "Live spend rollups, cost breakdown chart, balance headroom"
   },
@@ -455,7 +455,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Overview & Reports",
     headline: "One-page A4 executive summary ready for clients, banks or family",
     subtitle: "Displays project scope, cost per sq ft, stage split, and primary material totals",
-    imageSrc: "/screenshots/all_sheets/33_Client_Report.png",
+    imageSrc: "/screenshots/all_sheets/33_Client_Report.png?v=2",
     altText: "Tab 33 Client Report - One-page A4 executive summary ready for clients",
     keyMetric: "Print-ready A4 executive brief with your company header"
   },
@@ -468,7 +468,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Overview & Reports",
     headline: "Contractor bill auditing tool: Catch overcharges before releasing money",
     subtitle: "Compares contractor's claimed quantities against calculated norms with 5% tolerance",
-    imageSrc: "/screenshots/all_sheets/34_Bill_Check.png",
+    imageSrc: "/screenshots/all_sheets/34_Bill_Check.png?v=2",
     altText: "Tab 34 Bill Check - Contractor bill auditing tool with 5% tolerance",
     keyMetric: "Automated red alert when claims exceed calculated norms by >5%"
   },
@@ -481,7 +481,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Overview & Reports",
     headline: "Multi-site portfolio tracker managing up to 5 concurrent construction jobs",
     subtitle: "Track client budgets, ongoing disbursements, and profitability per project",
-    imageSrc: "/screenshots/all_sheets/35_Projects.png",
+    imageSrc: "/screenshots/all_sheets/35_Projects.png?v=2",
     altText: "Tab 35 Projects - Multi-site portfolio tracker managing up to 5 concurrent jobs",
     keyMetric: "5-site simultaneous portfolio overview, budget utilization %"
   },
@@ -494,7 +494,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Overview & Reports",
     headline: "Contractor tender comparison matrix analyzing 3 competitive bids",
     subtitle: "Evaluates item rates across masonry, RCC, plaster, and finishes side-by-side",
-    imageSrc: "/screenshots/all_sheets/36_Bids.png",
+    imageSrc: "/screenshots/all_sheets/36_Bids.png?v=2",
     altText: "Tab 36 Bids - Contractor tender comparison matrix analyzing 3 bids",
     keyMetric: "Identifies lowest bidder per scope, calculates net contractor savings"
   },
@@ -507,7 +507,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Overview & Reports",
     headline: "Milestone payment ledger logging disbursements & retention money",
     subtitle: "Records payment dates, mode of transfer, approved variations, and contractor balances",
-    imageSrc: "/screenshots/all_sheets/37_Payments.png",
+    imageSrc: "/screenshots/all_sheets/37_Payments.png?v=2",
     altText: "Tab 37 Payments - Milestone payment ledger logging disbursements",
     keyMetric: "Paid-to-date tracking, retention buffer, outstanding balance"
   },
@@ -520,7 +520,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Overview & Reports",
     headline: "Construction phase Gantt-style schedule & critical path milestones",
     subtitle: "Monitors planned vs actual dates from excavation to final paint & handover",
-    imageSrc: "/screenshots/all_sheets/38_Timeline.png",
+    imageSrc: "/screenshots/all_sheets/38_Timeline.png?v=2",
     altText: "Tab 38 Timeline - Construction phase schedule & critical path milestones",
     keyMetric: "Phase durations, critical path tracking, days remaining"
   },
@@ -533,7 +533,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Overview & Reports",
     headline: "Professional print-ready Bill of Quantities (BOQ) proposal for clients",
     subtitle: "Complete itemized quotation with payment terms, GST, and 30-day validity",
-    imageSrc: "/screenshots/all_sheets/39_Quotation.png",
+    imageSrc: "/screenshots/all_sheets/39_Quotation.png?v=2",
     altText: "Tab 39 Quotation - Professional print-ready BOQ proposal for clients",
     keyMetric: "Clean client proposal, terms of payment, printable format"
   },
@@ -546,7 +546,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     categoryLabel: "Overview & Reports",
     headline: "Historical price reference archive across past suppliers & cities",
     subtitle: "Quickly look up past quotation rates to negotiate with current suppliers",
-    imageSrc: "/screenshots/all_sheets/40_Rate_Library.png",
+    imageSrc: "/screenshots/all_sheets/40_Rate_Library.png?v=2",
     altText: "Tab 40 Rate Library - Historical price reference archive across suppliers",
     keyMetric: "Searchable supplier rate history, city-wise pricing archive"
   }
@@ -572,7 +572,7 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [isZoomed, setIsZoomed] = useState<boolean>(false);
+  const [zoomScale, setZoomScale] = useState<number>(1);
   const [isAutoPlay, setIsAutoPlay] = useState<boolean>(true);
   const [isHovered, setIsHovered] = useState<boolean>(false);
 
@@ -582,6 +582,11 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
   const touchStartYRef = useRef<number | null>(null);
   const isSwipingRef = useRef<boolean>(false);
   const lastTapRef = useRef<number>(0);
+  const pinchStartDistRef = useRef<number | null>(null);
+  const pinchStartScaleRef = useRef<number>(1);
+  const isPinchingRef = useRef<boolean>(false);
+
+  const isZoomed = zoomScale > 1.05;
 
   const filteredScreenshots = selectedCategory === "all"
     ? CALCULATOR_SCREENSHOTS
@@ -635,7 +640,7 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
 
   // Reset lightbox zoom whenever slide changes or modal closes
   useEffect(() => {
-    setIsZoomed(false);
+    setZoomScale(1);
   }, [activeIndex, isModalOpen]);
 
   // Keyboard navigation for lightbox
@@ -953,12 +958,43 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
               </div>
             </div>
 
-            {/* Modal Image Body - Cropped High-Res View with Double Tap to Zoom */}
+            {/* Modal Image Body - Cropped High-Res View with Pinch to Zoom & Double Tap */}
             <div className="relative flex-1 overflow-hidden bg-slate-950 flex flex-col">
               <div
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
+                onTouchStart={(e) => {
+                  if (e.touches.length === 2) {
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    pinchStartDistRef.current = Math.hypot(dx, dy);
+                    pinchStartScaleRef.current = zoomScale;
+                    isPinchingRef.current = true;
+                  } else if (e.touches.length === 1) {
+                    isPinchingRef.current = false;
+                    handleTouchStart(e);
+                  }
+                }}
+                onTouchMove={(e) => {
+                  if (e.touches.length === 2 && pinchStartDistRef.current) {
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    const dist = Math.hypot(dx, dy);
+                    const nextScale = Math.min(3.5, Math.max(1, pinchStartScaleRef.current * (dist / pinchStartDistRef.current)));
+                    setZoomScale(nextScale);
+                  } else if (e.touches.length === 1 && !isPinchingRef.current) {
+                    handleTouchMove(e);
+                  }
+                }}
                 onTouchEnd={(e) => {
+                  if (isPinchingRef.current) {
+                    if (e.touches.length < 2) {
+                      pinchStartDistRef.current = null;
+                      setTimeout(() => {
+                        isPinchingRef.current = false;
+                      }, 120);
+                    }
+                    return;
+                  }
+
                   if (!isZoomed) {
                     handleTouchEnd(e);
                   } else {
@@ -969,14 +1005,14 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
                   if (!isSwipingRef.current) {
                     const now = Date.now();
                     if (now - lastTapRef.current < 320) {
-                      setIsZoomed((prev) => !prev);
+                      setZoomScale((prev) => (prev > 1.05 ? 1 : 2));
                       lastTapRef.current = 0;
                     } else {
                       lastTapRef.current = now;
                     }
                   }
                 }}
-                onDoubleClick={() => setIsZoomed((prev) => !prev)}
+                onDoubleClick={() => setZoomScale((prev) => (prev > 1.05 ? 1 : 2))}
                 className={`flex-1 overflow-auto p-1.5 sm:p-4 flex select-none ${
                   isZoomed
                     ? "items-start justify-start touch-pan-x touch-pan-y cursor-zoom-out"
@@ -989,22 +1025,31 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
                   src={currentItem.imageSrc}
                   alt={currentItem.altText}
                   draggable={false}
+                  style={
+                    isZoomed
+                      ? { width: `${Math.round(zoomScale * 100)}%`, maxWidth: "none", height: "auto" }
+                      : undefined
+                  }
                   className={
                     isZoomed
-                      ? "w-[185%] sm:w-[155%] max-w-none h-auto rounded-lg border border-slate-800 shadow-2xl transition-all duration-200"
+                      ? "rounded-lg border border-slate-800 shadow-2xl"
                       : "max-w-full max-h-full object-contain rounded-lg sm:rounded-xl border border-slate-800 shadow-2xl transition-all duration-200"
                   }
                 />
               </div>
 
-              {/* Double Tap to Zoom Pill Indicator */}
+              {/* Pinch or Double Tap to Zoom Pill Indicator */}
               <button
                 type="button"
-                onClick={() => setIsZoomed((prev) => !prev)}
+                onClick={() => setZoomScale((prev) => (prev > 1.05 ? 1 : 2))}
                 className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-4 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 backdrop-blur-md border border-amber-400/50 text-amber-300 text-[10px] sm:text-xs font-bold flex items-center gap-1.5 shadow-lg cursor-pointer z-10"
               >
                 <ZoomIn className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>{isZoomed ? "Double Tap to Reset" : "Double Tap to Zoom"}</span>
+                <span>
+                  {isZoomed
+                    ? `Tap to Reset (${Math.round(zoomScale * 100)}%)`
+                    : "Pinch or Double Tap to Zoom"}
+                </span>
               </button>
             </div>
 
