@@ -270,7 +270,7 @@ export default function HomeownerMobileLanding() {
             <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/screenshots/all_sheets/32_Dashboard.png"
+                src="/screenshots/all_sheets/35_Dashboard.png?v=3"
                 alt="Construction Calculator Pro 5-Minute Video Walkthrough Preview"
                 className="w-full h-full object-cover object-top opacity-85 group-hover:scale-105 group-hover:opacity-95 transition-all duration-300"
               />

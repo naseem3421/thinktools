@@ -373,7 +373,7 @@ function GatewayContent() {
 
             <div className="relative rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 shadow-2xl max-w-4xl mx-auto">
               <Image
-                src="/screenshots/all_sheets/01_Start_Here.png?v=2"
+                src="/screenshots/all_sheets/01_Home.png?v=3"
                 alt="Construction Calculator Pro Microsoft Excel Workbook"
                 width={1710}
                 height={1158}
