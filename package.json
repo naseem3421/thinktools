@@ -31,6 +31,8 @@
   },
   "overrides": {
     "axios": "^1.21.0",
+    "cross-spawn": "^7.1.0",
+    "flatted": "^3.5.1",
     "follow-redirects": "^1.16.2",
     "minimatch": "^11.0.1"
   }
