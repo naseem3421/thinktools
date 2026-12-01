@@ -37,11 +37,11 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     shortLabel: "01. Start Here",
     category: "start",
     categoryLabel: "Guided Start",
-    headline: "Interactive navigation hub for all 40 tabs",
+    headline: "Interactive navigation hub for all 44 tabs",
     subtitle: "Switch between Beginner and Pro mode with live progress ticks",
     imageSrc: "/screenshots/all_sheets/01_Start_Here.png?v=2",
-    altText: "Tab 01 Start Here - Interactive navigation hub for all 40 tabs",
-    keyMetric: "40 connected tabs, Beginner/Pro mode switcher, status roadmap"
+    altText: "Tab 01 Start Here - Interactive navigation hub for all 44 tabs",
+    keyMetric: "44 connected tabs, Beginner/Pro mode switcher, status roadmap"
   },
   {
     id: "02-quick-start",
@@ -363,7 +363,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
     category: "rates",
     categoryLabel: "Rates & Assumptions",
     headline: "Central database of 16 key material and labour rates",
-    subtitle: "Update once here — all 40 sheets throughout the workbook update dynamically",
+    subtitle: "Update once here — all 44 sheets throughout the workbook update dynamically",
     imageSrc: "/screenshots/all_sheets/26_Rates.png?v=2",
     altText: "Tab 26 Rates - Central database of 16 key material and labour rates",
     keyMetric: "Single-point rate master, 90-day rate staleness warning"
@@ -553,7 +553,7 @@ export const CALCULATOR_SCREENSHOTS: CalculatorScreenshot[] = [
 ];
 
 const CATEGORIES = [
-  { id: "all", label: "All 40 Sheets" },
+  { id: "all", label: "All 44 Sheets" },
   { id: "start", label: "Part 1: Start (1–4)" },
   { id: "measure", label: "Part 2: Quantities (5–15)" },
   { id: "budget", label: "Part 3: Budget (16–20)" },
@@ -928,7 +928,7 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
                     }}
                     className="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-all cursor-pointer hidden sm:inline-flex items-center gap-1.5"
                   >
-                    <span>Download All 40 Tabs (₹{price})</span>
+                    <span>Download All 44 Tabs (₹{price})</span>
                   </button>
                 )}
                 <button

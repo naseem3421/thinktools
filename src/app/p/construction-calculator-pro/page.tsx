@@ -84,7 +84,7 @@ function GatewayContent() {
       {/* Top Launch Offer Ribbon */}
       <div className="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 py-1.5 px-3 text-center text-[11px] sm:text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-xs">
         <Sparkles className="w-3.5 h-3.5 fill-current shrink-0" />
-        <span>SPECIAL LAUNCH OFFER: ₹299/- • 40 MASTER CONNECTED EXCEL SHEETS • MADE FOR HOME OWNERS AND BUILDERS</span>
+        <span>SPECIAL LAUNCH OFFER: ₹299/- • 44 MASTER CONNECTED EXCEL SHEETS • MADE FOR HOME OWNERS AND BUILDERS</span>
       </div>
 
       <main className="flex-1 pt-2.5 pb-20 sm:pt-6 sm:pb-24 px-3 sm:px-6">
@@ -285,7 +285,7 @@ function GatewayContent() {
                   Want to see how it works before you pick?
                 </h3>
                 <p className="text-xs text-slate-600">
-                  Watch our short 5-minute video showing all 40 sheets in simple steps.
+                  Watch our short 5-minute video showing all 44 sheets in simple steps.
                 </p>
               </div>
             </div>
@@ -303,10 +303,10 @@ function GatewayContent() {
                 type="button"
                 onClick={() => setIsSheetModalOpen(true)}
                 className="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs border border-slate-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
-                title="See all 40 sheets"
+                title="See all 44 sheets"
               >
                 <Search className="w-3.5 h-3.5 text-amber-600" />
-                <span className="hidden sm:inline">See All 40 Sheets</span>
+                <span className="hidden sm:inline">See All 44 Sheets</span>
               </button>
             </div>
           </div>
@@ -327,7 +327,7 @@ function GatewayContent() {
                 <div className="w-10 h-10 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2.5">
                   <Layers className="w-5 h-5" />
                 </div>
-                <div className="text-xl sm:text-2xl font-black text-slate-950">40 Easy Sheets</div>
+                <div className="text-xl sm:text-2xl font-black text-slate-950">44 Easy Sheets</div>
                 <div className="text-xs text-slate-600 mt-1">Covers everything from digging to final paint</div>
               </div>
 

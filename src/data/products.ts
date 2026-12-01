@@ -196,7 +196,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Instant Digital Download • One-Time Payment"
     ],
     summary:
-      "Construction Calculator Pro is one Excel workbook (40 tabs) that takes your room sizes and local rates and gives you a full cost estimate, a material buying list, a stage-wise budget, a payment and cash-flow plan, a schedule, and a client-ready report. Includes 4 starter plans (2BHK, 3BHK, Villa, Renovation) for an instant estimate, beginner/pro mode, yellow input cells with locked green formula cells, and an Additional Works tab for sump, septic, compound wall, and gates.",
+      "Construction Calculator Pro is one Excel workbook (44 tabs) that takes your room sizes and local rates and gives you a full cost estimate, a material buying list, a stage-wise budget, a payment and cash-flow plan, a schedule, and a client-ready report. Includes 4 starter plans (2BHK, 3BHK, Villa, Renovation) for an instant estimate, beginner/pro mode, yellow input cells with locked green formula cells, and an Additional Works tab for sump, septic, compound wall, and gates.",
     targetAudience: [
       {
         title: "Homeowner Building a House",
@@ -261,9 +261,17 @@ export const PRODUCTS: Record<string, Product> = {
       }
     ],
     workbookSheets: [
-      // PART 1: GUIDED START
       {
         number: 1,
+        name: "Home",
+        category: "Guided Start",
+        part: "Part 1 · Guided Start",
+        description: "Main hub displaying Estimated Total, Headroom vs. Target budget, and quick links to every section.",
+        userEnters: "Nothing (Auto-reads project totals and target budget)",
+        userGets: "Instant project overview and one-click navigation across all 44 tabs"
+      },
+      {
+        number: 2,
         name: "Start Here",
         category: "Guided Start",
         part: "Part 1 · Guided Start",
@@ -272,7 +280,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Live progress roadmap, colour-coded tab index, active tab checklist"
       },
       {
-        number: 2,
+        number: 3,
         name: "Quick Start",
         category: "Guided Start",
         part: "Part 1 · Guided Start",
@@ -281,7 +289,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Whole workbook populated; instant starting estimate and recommended tab order"
       },
       {
-        number: 3,
+        number: 4,
         name: "Quick Estimate",
         category: "Guided Start",
         part: "Part 1 · Guided Start",
@@ -290,7 +298,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Instant thumb-rule material quantities and rough budget comparison range"
       },
       {
-        number: 4,
+        number: 5,
         name: "Setup",
         category: "Guided Start",
         part: "Part 1 · Guided Start",
@@ -298,10 +306,8 @@ export const PRODUCTS: Record<string, Product> = {
         userEnters: "Company name, phone, GST number, logo box, contingency % (10% default)",
         userGets: "Business details populate Client Report and Quotation automatically"
       },
-
-      // PART 2: MEASURING & QUANTITIES
       {
-        number: 5,
+        number: 6,
         name: "Room Area",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -310,7 +316,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Carpet area per room (sq ft & sq m), total floor area, room proportions"
       },
       {
-        number: 6,
+        number: 7,
         name: "Earthwork",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -319,7 +325,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Total volume to dig (cu.ft / cu.m) and excavation labor cost"
       },
       {
-        number: 7,
+        number: 8,
         name: "Paint & Tiles",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -328,7 +334,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Net wall area, primer & paint litres, tile box counts, and finishing costs"
       },
       {
-        number: 8,
+        number: 9,
         name: "Exterior & Roof",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -337,7 +343,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Exterior paint litres, painting labor, terrace waterproofing cost"
       },
       {
-        number: 9,
+        number: 10,
         name: "Concrete",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -346,7 +352,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Wet & dry concrete volume, cement bags, sand, aggregate, cost"
       },
       {
-        number: 10,
+        number: 11,
         name: "Bricks & Blocks",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -355,7 +361,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Total brick / AAC block count, mortar cement bags, masonry labor"
       },
       {
-        number: 11,
+        number: 12,
         name: "Plaster",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -364,7 +370,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Cement bags, sand volume, material cost, and plastering labor"
       },
       {
-        number: 12,
+        number: 13,
         name: "Steel",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -373,7 +379,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Weight in kg and metric tonnes; total rebar cost with cutting wastage"
       },
       {
-        number: 13,
+        number: 14,
         name: "Services",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -382,7 +388,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Total plumbing & electrical point contracting estimates"
       },
       {
-        number: 14,
+        number: 15,
         name: "Doors & Windows",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -391,7 +397,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Itemized schedule of openings and automated total doors/windows cost"
       },
       {
-        number: 15,
+        number: 16,
         name: "Additional Works",
         category: "Measure & Quantify",
         part: "Part 2 · Measure & Quantify",
@@ -399,10 +405,8 @@ export const PRODUCTS: Record<string, Product> = {
         userEnters: "People count, tank sizes, wall length/height, gate size, borewell depth",
         userGets: "Exact materials & costs that flow automatically into Cost Estimate & Order List"
       },
-
-      // PART 3: COSTING & BUDGET
       {
-        number: 16,
+        number: 17,
         name: "Material Compare",
         category: "Cost & Budget",
         part: "Part 3 · Cost & Budget",
@@ -411,7 +415,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Direct comparison on total cost, execution time, and dead weight"
       },
       {
-        number: 17,
+        number: 18,
         name: "Cost Estimate",
         category: "Cost & Budget",
         part: "Part 3 · Cost & Budget",
@@ -420,7 +424,16 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Complete itemized estimate, 10% contingency, GST, cost per sq ft"
       },
       {
-        number: 18,
+        number: 19,
+        name: "My Extra Works",
+        category: "Cost & Budget",
+        part: "Part 3 · Cost & Budget",
+        description: "Custom tracker for extra site items, scope additions, and owner-approved variations beyond the base plan.",
+        userEnters: "Custom extra item description, unit, quantity, and agreed rate",
+        userGets: "Itemized extra works subtotal flowing directly into Cost Estimate"
+      },
+      {
+        number: 20,
         name: "Room Costs",
         category: "Cost & Budget",
         part: "Part 3 · Cost & Budget",
@@ -429,7 +442,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Finish cost per room and each room's % share of finishing spend"
       },
       {
-        number: 19,
+        number: 21,
         name: "Stage Budget",
         category: "Cost & Budget",
         part: "Part 3 · Cost & Budget",
@@ -438,7 +451,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Estimate vs target per stage, variance flag, budget share chart"
       },
       {
-        number: 20,
+        number: 22,
         name: "What-If",
         category: "Cost & Budget",
         part: "Part 3 · Cost & Budget",
@@ -446,10 +459,8 @@ export const PRODUCTS: Record<string, Product> = {
         userEnters: "Percentage change for key materials or labour (-20% to +20%)",
         userGets: "Impact on total project cost, cost per sq ft, and contingency buffer"
       },
-
-      // PART 4: BUYING, PAYING & TRACKING
       {
-        number: 21,
+        number: 23,
         name: "Cash Flow",
         category: "Buy, Track & Approve",
         part: "Part 4 · Buy, Track & Approve",
@@ -458,7 +469,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Monthly cash demand forecast: know exactly what to arrange for next 3 months"
       },
       {
-        number: 22,
+        number: 24,
         name: "Stage Checklist",
         category: "Buy, Track & Approve",
         part: "Part 4 · Buy, Track & Approve",
@@ -467,7 +478,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Readiness clearance before paying contractors or starting next phase"
       },
       {
-        number: 23,
+        number: 25,
         name: "Order List",
         category: "Buy, Track & Approve",
         part: "Part 4 · Buy, Track & Approve",
@@ -476,7 +487,16 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Itemized buying list ready to hand to suppliers or compare with quotes"
       },
       {
-        number: 24,
+        number: 26,
+        name: "Material Received",
+        category: "Buy, Track & Approve",
+        part: "Part 4 · Buy, Track & Approve",
+        description: "Site delivery log recording cement, steel, sand, and brick arrivals against ordered quantities.",
+        userEnters: "Delivery date, supplier, material item, challan number, received quantity",
+        userGets: "Ordered vs. received balance and shortage tracking per material"
+      },
+      {
+        number: 27,
         name: "Task Tracker",
         category: "Buy, Track & Approve",
         part: "Part 4 · Buy, Track & Approve",
@@ -485,7 +505,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Days remaining, automated overdue alerts, visual progress chart"
       },
       {
-        number: 25,
+        number: 28,
         name: "Permits",
         category: "Buy, Track & Approve",
         part: "Part 4 · Buy, Track & Approve",
@@ -493,10 +513,8 @@ export const PRODUCTS: Record<string, Product> = {
         userEnters: "Approval name, status, submission date, sanction ref, fee paid",
         userGets: "Approval status log; total fees linked directly to Cost Estimate"
       },
-
-      // PART 5: RATES & ASSUMPTIONS
       {
-        number: 26,
+        number: 29,
         name: "Rates",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
@@ -505,7 +523,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Single-point update: changing one rate recalculates every sheet in the workbook"
       },
       {
-        number: 27,
+        number: 30,
         name: "Rate Sets",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
@@ -514,7 +532,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Instant indicative rates pre-filled across the entire file"
       },
       {
-        number: 28,
+        number: 31,
         name: "Rate Quotes",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
@@ -523,7 +541,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Highlights the true cheaper option factoring in delivery terms"
       },
       {
-        number: 29,
+        number: 32,
         name: "Assumptions",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
@@ -532,7 +550,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Complete formula audit trail with source validation status"
       },
       {
-        number: 30,
+        number: 33,
         name: "Terms & Disclaimer",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
@@ -541,7 +559,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Legal clarity on preliminary estimation vs structural drawings"
       },
       {
-        number: 31,
+        number: 34,
         name: "Starter Plans",
         category: "Rates & Assumptions",
         part: "Part 5 · Rates & Assumptions",
@@ -549,10 +567,8 @@ export const PRODUCTS: Record<string, Product> = {
         userEnters: "Select starter plan (2BHK, 3BHK, Villa, or Renovation)",
         userGets: "Pre-fills rooms, concrete, earthwork, steel, bricks, paint, and tasks instantly"
       },
-
-      // PART 6: OVERVIEW, CONTROL & CLIENT REPORTS
       {
-        number: 32,
+        number: 35,
         name: "Dashboard",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -561,7 +577,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "The entire project financial and physical status on one screen"
       },
       {
-        number: 33,
+        number: 36,
         name: "Client Report",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -570,7 +586,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Executive A4 summary to show clients, family members, or bank managers"
       },
       {
-        number: 34,
+        number: 37,
         name: "Bill Check",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -579,7 +595,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Identifies quantity discrepancies and flags overclaims above tolerance"
       },
       {
-        number: 35,
+        number: 38,
         name: "Projects",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -588,7 +604,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Percentage of budget utilized and financial status per project"
       },
       {
-        number: 36,
+        number: 39,
         name: "Bids",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -597,7 +613,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Identifies lowest bidder per scope and calculates total savings"
       },
       {
-        number: 37,
+        number: 40,
         name: "Payments",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -606,7 +622,16 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Total paid to date, outstanding contractor balance, and remaining funds"
       },
       {
-        number: 38,
+        number: 41,
+        name: "Contacts & Vendors",
+        category: "Overview & Reports",
+        part: "Part 6 · Overview & Reports",
+        description: "Central directory of contractors, masons, material suppliers, engineers, and site contacts.",
+        userEnters: "Vendor/contractor name, trade, phone number, GST/notes",
+        userGets: "Organized project contact list ready for site coordination"
+      },
+      {
+        number: 42,
         name: "Timeline",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -615,7 +640,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Phase duration, critical path progress, and days remaining before handover"
       },
       {
-        number: 39,
+        number: 43,
         name: "Quotation",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -624,7 +649,7 @@ export const PRODUCTS: Record<string, Product> = {
         userGets: "Professional quotation ready to print or save as PDF for clients"
       },
       {
-        number: 40,
+        number: 44,
         name: "Rate Library",
         category: "Overview & Reports",
         part: "Part 6 · Overview & Reports",
@@ -632,6 +657,7 @@ export const PRODUCTS: Record<string, Product> = {
         userEnters: "Material item, unit, city, supplier name, quoted rate, date",
         userGets: "Searchable reference library of past quotes for future projects"
       }
+    
     ],
     implementationKit: [
       {
