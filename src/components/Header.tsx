@@ -42,13 +42,15 @@ export default function Header({
               <span>Instant Download • One-Time Payment</span>
             </div>
 
-            <button
-              onClick={onCtaClick}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] min-[360px]:text-xs sm:text-sm transition-all shadow-md shadow-amber-500/20 cursor-pointer whitespace-nowrap"
-            >
-              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current shrink-0" />
-              <span>Get Access (₹{price})</span>
-            </button>
+            {onCtaClick && (
+              <button
+                onClick={onCtaClick}
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] min-[360px]:text-xs sm:text-sm transition-all shadow-md shadow-amber-500/20 cursor-pointer whitespace-nowrap"
+              >
+                <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current shrink-0" />
+                <span>Get Access (₹{price})</span>
+              </button>
+            )}
           </div>
         ) : (
           /* Standard Navigation: Products, Custom Solutions, About, FAQs + Discuss a Project CTA */

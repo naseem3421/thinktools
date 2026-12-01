@@ -14,7 +14,21 @@ declare global {
   }
 }
 
-export type TrackingEventName = "PageView" | "ViewContent" | "InitiateCheckout" | "Purchase";
+export type TrackingEventName =
+  | "PageView"
+  | "ViewContent"
+  | "InitiateCheckout"
+  | "Purchase"
+  | "gateway_choice"
+  | "buy_button_click"
+  | "tier_select";
+
+const STANDARD_META_EVENTS: ReadonlySet<TrackingEventName> = new Set([
+  "PageView",
+  "ViewContent",
+  "InitiateCheckout",
+  "Purchase",
+]);
 
 export interface TrackingEventParams {
   content_name?: string;
@@ -79,12 +93,14 @@ export function trackEvent(
 
   // 1. Meta Pixel (+ deduplicated server copy for browsing events)
   if (typeof window.fbq === "function") {
+    const isStandard = STANDARD_META_EVENTS.has(eventName);
+    const fbqMethod = isStandard ? "track" : "trackCustom";
     const isMirrored = SERVER_MIRRORED_EVENTS.has(eventName);
     const eventID = options?.eventID || (isMirrored ? createEventId(eventName) : undefined);
     if (eventID) {
-      window.fbq("track", eventName, params, { eventID });
+      window.fbq(fbqMethod, eventName, params, { eventID });
     } else {
-      window.fbq("track", eventName, params);
+      window.fbq(fbqMethod, eventName, params);
     }
     if (isMirrored && eventID) {
       sendServerEvent(eventName, eventID, params);

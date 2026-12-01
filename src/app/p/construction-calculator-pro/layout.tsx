@@ -269,9 +269,8 @@ export default function ConstructionCalculatorLayout({
       <link
         rel="preload"
         as="image"
-        href="/screenshots/all_sheets/01_Start_Here.png"
+        href="/screenshots/all_sheets/01_Start_Here.png?v=2"
         type="image/png"
-        media="(min-width: 768px)"
         fetchPriority="high"
       />
       <script

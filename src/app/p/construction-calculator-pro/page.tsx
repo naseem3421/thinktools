@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -17,9 +18,11 @@ import {
   Star,
   Building2,
   Home,
-  Check
+  Check,
 } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
+import { BUYERS_COUNT, GATEWAY_ROLE_STORAGE_KEY } from "@/config/landingConfig";
+import { trackEvent } from "@/components/TrackingScripts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import dynamic from "next/dynamic";
@@ -36,11 +39,37 @@ const SheetCatalogModal = dynamic(() => import("@/components/SheetCatalogModal")
   ssr: false,
 });
 
-export default function ConstructionCalculatorGatewayPage() {
+function GatewayContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const product = PRODUCTS["construction-calculator-pro"];
+
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isReelModalOpen, setIsReelModalOpen] = useState(false);
   const [isSheetModalOpen, setIsSheetModalOpen] = useState(false);
+
+  // Respect explicit ?for=homeowner or ?for=contractor link parameter
+  useEffect(() => {
+    const forParam = searchParams.get("for");
+    if (forParam === "homeowner" || forParam === "contractor") {
+      try {
+        localStorage.setItem(GATEWAY_ROLE_STORAGE_KEY, forParam);
+      } catch {
+        // Ignore storage restrictions
+      }
+      trackEvent("gateway_choice", { role: forParam, source: "query_param" });
+      router.replace(`/p/construction-calculator-pro/${forParam}`);
+    }
+  }, [searchParams, router]);
+
+  const handleRoleSelect = (role: "homeowner" | "contractor") => {
+    try {
+      localStorage.setItem(GATEWAY_ROLE_STORAGE_KEY, role);
+    } catch {
+      // Ignore storage restrictions
+    }
+    trackEvent("gateway_choice", { role, source: "gateway_card" });
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col selection:bg-amber-500 selection:text-slate-950 font-sans">
@@ -55,12 +84,12 @@ export default function ConstructionCalculatorGatewayPage() {
       {/* Top Launch Offer Ribbon */}
       <div className="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 py-1.5 px-3 text-center text-[11px] sm:text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-xs">
         <Sparkles className="w-3.5 h-3.5 fill-current shrink-0" />
-        <span>SPECIAL LAUNCH OFFER: ₹299/- (Regular ₹999/-) • 40 MASTER CONNECTED EXCEL SHEETS</span>
+        <span>SPECIAL LAUNCH OFFER: ₹299/- • 40 MASTER CONNECTED EXCEL SHEETS • MADE FOR HOME OWNERS AND BUILDERS</span>
       </div>
 
       <main className="flex-1 pt-2.5 pb-20 sm:pt-6 sm:pb-24 px-3 sm:px-6">
         <div className="max-w-5xl mx-auto w-full">
-          
+
           {/* Engineering Authority Badge & Compact Header */}
           <div className="text-center mb-3 sm:mb-6">
             <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-[10px] sm:text-xs font-bold text-amber-950 mb-1.5 shadow-2xs">
@@ -70,19 +99,20 @@ export default function ConstructionCalculatorGatewayPage() {
 
             {/* Page Heading */}
             <h1 className="text-xl min-[360px]:text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 tracking-tight leading-tight">
-              Are You a Homeowner or a Contractor?
+              Know Your House Construction Cost in Excel — Before You Start Building.
             </h1>
             <p className="text-[11px] min-[360px]:text-xs sm:text-sm text-slate-600 mt-1 max-w-lg mx-auto leading-snug">
               Pick who you are below so we can show you the right tools:
             </p>
           </div>
 
-          {/* THE 2 RICH INTERACTIVE ROLE CARDS (Entire Card Clickable — 100% Above the Fold Without Scrolling) */}
+          {/* THE 2 RICH INTERACTIVE ROLE CARDS (Side-by-Side) */}
           <div className="grid grid-cols-2 gap-2.5 sm:gap-6 mb-3 sm:mb-4">
-            
+
             {/* ROLE 1: HOMEOWNER (Entire Card Clickable) */}
             <Link
               href="/p/construction-calculator-pro/homeowner"
+              onClick={() => handleRoleSelect("homeowner")}
               className="relative rounded-2xl sm:rounded-3xl bg-white border-2 border-amber-400 hover:border-amber-500 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between overflow-hidden group min-w-0 cursor-pointer"
             >
               <div className="p-2.5 min-[360px]:p-3 sm:p-6 flex flex-col h-full justify-between">
@@ -97,29 +127,25 @@ export default function ConstructionCalculatorGatewayPage() {
                   </div>
 
                   <h2 className="text-[11px] min-[360px]:text-xs min-[420px]:text-sm sm:text-2xl font-black text-slate-950 tracking-tight leading-tight sm:leading-snug break-words">
-                    Building or Fixing My Own House
+                    I&apos;m building my own house
                   </h2>
                   <p className="text-[10px] sm:text-sm text-slate-600 mt-1 sm:mt-2 leading-tight sm:leading-relaxed break-words">
                     Know exact material costs and check contractor bills so you never overpay.
                   </p>
 
-                  {/* Feature checklist */}
+                  {/* 3 Short Feature Bullets */}
                   <div className="mt-2 sm:mt-5 pt-2 sm:pt-4 border-t border-slate-100 space-y-1 sm:space-y-2 text-[9.5px] min-[360px]:text-[10px] sm:text-xs text-slate-700">
                     <div className="flex items-start gap-1 sm:gap-2">
                       <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>4 Ready House Plans</strong> (2BHK, 3BHK, Villa in 1 min)</span>
+                      <span><strong>4 Ready House Plans</strong></span>
                     </div>
                     <div className="flex items-start gap-1 sm:gap-2">
                       <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Check Contractor Bills</strong> (Spot extra charges fast)</span>
+                      <span><strong>Check Contractor Bills</strong></span>
                     </div>
                     <div className="flex items-start gap-1 sm:gap-2">
                       <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Exact Material Counts</strong> (Cement, steel &amp; tiles)</span>
-                    </div>
-                    <div className="hidden sm:flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Stage Payment Plan</strong> &amp; easy checklists</span>
+                      <span><strong>Exact Material Counts</strong></span>
                     </div>
                   </div>
                 </div>
@@ -140,6 +166,7 @@ export default function ConstructionCalculatorGatewayPage() {
             {/* ROLE 2: CONTRACTOR / CIVIL ENGINEER (Entire Card Clickable) */}
             <Link
               href="/p/construction-calculator-pro/contractor"
+              onClick={() => handleRoleSelect("contractor")}
               className="relative rounded-2xl sm:rounded-3xl bg-white border-2 border-blue-400 hover:border-blue-600 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between text-slate-900 overflow-hidden group min-w-0 cursor-pointer"
             >
               <div className="p-2.5 min-[360px]:p-3 sm:p-6 flex flex-col h-full justify-between">
@@ -154,29 +181,25 @@ export default function ConstructionCalculatorGatewayPage() {
                   </div>
 
                   <h2 className="text-[11px] min-[360px]:text-xs min-[420px]:text-sm sm:text-2xl font-black text-slate-950 tracking-tight leading-tight sm:leading-snug break-words">
-                    Civil Engineers, Builders &amp; Contractors
+                    I&apos;m a contractor / engineer
                   </h2>
                   <p className="text-[10px] sm:text-sm text-slate-600 mt-1 sm:mt-2 leading-tight sm:leading-relaxed break-words">
                     Make neat client quotes fast, count material waste, and protect your profit.
                   </p>
 
-                  {/* Feature checklist */}
+                  {/* 3 Short Feature Bullets */}
                   <div className="mt-2 sm:mt-5 pt-2 sm:pt-4 border-t border-slate-100 space-y-1 sm:space-y-2 text-[9.5px] min-[360px]:text-[10px] sm:text-xs text-slate-700">
                     <div className="flex items-start gap-1 sm:gap-2">
                       <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 shrink-0 mt-0.5" />
-                      <span><strong>Ready Client Quotes</strong> (Print neat BOQ proposals)</span>
+                      <span><strong>Ready Client BOQs</strong></span>
                     </div>
                     <div className="flex items-start gap-1 sm:gap-2">
                       <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 shrink-0 mt-0.5" />
-                      <span><strong>9-City Rate List</strong> (Update rates in one place)</span>
+                      <span><strong>9-City Rate List</strong></span>
                     </div>
                     <div className="flex items-start gap-1 sm:gap-2">
                       <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 shrink-0 mt-0.5" />
-                      <span><strong>Wastage Included</strong> (3–5% rebar &amp; tile buffers)</span>
-                    </div>
-                    <div className="hidden sm:flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                      <span><strong>Extra Works Sheet</strong> (Sumps, walls &amp; gates)</span>
+                      <span><strong>Wastage Included</strong></span>
                     </div>
                   </div>
                 </div>
@@ -199,11 +222,19 @@ export default function ConstructionCalculatorGatewayPage() {
           {/* NOT SURE? QUICK HELPER STRIP */}
           <div className="mb-5 sm:mb-7 text-center text-[11px] sm:text-xs text-slate-600 px-2">
             <span>Not sure which one to pick? </span>
-            <Link href="/p/construction-calculator-pro/homeowner" className="font-bold text-amber-800 underline hover:text-amber-600">
+            <Link
+              href="/p/construction-calculator-pro/homeowner"
+              onClick={() => handleRoleSelect("homeowner")}
+              className="font-bold text-amber-800 underline hover:text-amber-600"
+            >
               Building for yourself &rarr; Tap Homeowner
             </Link>
             <span className="mx-1.5 text-slate-400">|</span>
-            <Link href="/p/construction-calculator-pro/contractor" className="font-bold text-slate-900 underline hover:text-amber-600">
+            <Link
+              href="/p/construction-calculator-pro/contractor"
+              onClick={() => handleRoleSelect("contractor")}
+              className="font-bold text-slate-900 underline hover:text-amber-600"
+            >
               Building for clients &rarr; Tap Contractor
             </Link>
           </div>
@@ -333,21 +364,21 @@ export default function ConstructionCalculatorGatewayPage() {
                 Works in Microsoft Excel
               </span>
               <h3 className="text-lg sm:text-2xl font-black text-white mt-2">
-                See Your Full House Budget on One Screen
+                See Your Full Construction Estimate &amp; Material Counts Clearly
               </h3>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1.5">
-                Type your numbers in yellow boxes. Locked green cells do all the math for you automatically.
+              <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                One clean Excel workbook for homeowners and builders.
               </p>
             </div>
 
-            <div className="relative mx-auto max-w-3xl rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl bg-black">
+            <div className="relative rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 shadow-2xl max-w-4xl mx-auto">
               <Image
-                src="/screenshots/02_dashboard.png"
-                alt="Construction Calculator Pro Executive Dashboard preview"
-                width={1200}
-                height={675}
-                className="w-full h-auto object-cover"
+                src="/screenshots/all_sheets/01_Start_Here.png?v=2"
+                alt="Construction Calculator Pro Microsoft Excel Workbook"
+                width={1710}
+                height={1158}
                 priority
+                className="w-full h-auto object-cover"
               />
             </div>
 
@@ -376,7 +407,7 @@ export default function ConstructionCalculatorGatewayPage() {
               <span className="text-xs font-black text-slate-900 ml-1.5">4.9 / 5 Rating</span>
             </div>
             <p className="text-xs text-slate-600 mb-4">
-              Trusted by 250+ Homeowners &amp; Builders Across India
+              Trusted by {BUYERS_COUNT} Homeowners &amp; Builders Across India · Made for Home Owners and Builders
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-600">
@@ -411,6 +442,7 @@ export default function ConstructionCalculatorGatewayPage() {
           <div className="flex-1 grid grid-cols-2 gap-2">
             <Link
               href="/p/construction-calculator-pro/homeowner"
+              onClick={() => handleRoleSelect("homeowner")}
               className="py-2 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] sm:text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all text-center leading-tight"
             >
               <span>🏡</span>
@@ -418,6 +450,7 @@ export default function ConstructionCalculatorGatewayPage() {
             </Link>
             <Link
               href="/p/construction-calculator-pro/contractor"
+              onClick={() => handleRoleSelect("contractor")}
               className="py-2 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-[11px] sm:text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all text-center leading-tight"
             >
               <span>👷</span>
@@ -464,5 +497,13 @@ export default function ConstructionCalculatorGatewayPage() {
         price={product.price}
       />
     </div>
+  );
+}
+
+export default function ConstructionCalculatorGatewayPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+      <GatewayContent />
+    </Suspense>
   );
 }

@@ -192,7 +192,6 @@ export const PRODUCTS: Record<string, Product> = {
     compatibility: [
       "Microsoft Excel 2016 or later (Windows & Mac)",
       "Engineered specifically for native Microsoft Excel calculation and formatting",
-      "Not tested on Google Sheets, LibreOffice or Numbers",
       "Dual Units: Toggle Feet/Inches or Metres with automatic conversions",
       "Instant Digital Download • One-Time Payment"
     ],
