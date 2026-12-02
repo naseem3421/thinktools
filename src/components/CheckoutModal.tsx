@@ -90,7 +90,7 @@ export default function CheckoutModal({
   onToggleBundle,
   onWatchDemo,
   targetAudience = "homeowner",
-  allowRoleSwitch = false,
+  allowRoleSwitch = true,
 }: CheckoutModalProps) {
   const router = useRouter();
   const [activeRole, setActiveRole] = useState<"homeowner" | "contractor">(targetAudience);
@@ -119,10 +119,11 @@ export default function CheckoutModal({
     setInternalAddonIds(selectedAddonIds);
   }, [selectedAddonIds, isOpen]);
 
-  const activeAddonIds = onToggleAddon ? selectedAddonIds : internalAddonIds;
+  const isSwitchedRole = activeRole !== targetAudience;
+  const activeAddonIds = !isSwitchedRole && onToggleAddon ? selectedAddonIds : internalAddonIds;
 
   const handleToggleAddon = (id: string) => {
-    if (onToggleAddon) {
+    if (!isSwitchedRole && onToggleAddon) {
       onToggleAddon(id);
     } else {
       setInternalAddonIds((prev) =>
@@ -132,13 +133,22 @@ export default function CheckoutModal({
   };
 
   const handleToggleBundle = () => {
-    if (onToggleBundle) {
+    if (!isSwitchedRole && onToggleBundle) {
       onToggleBundle();
     } else {
       setInternalAddonIds((prev) =>
         prev.length >= relevantAddonIds.length ? [] : relevantAddonIds
       );
     }
+  };
+
+  const handleSwitchRole = (nextRole: "homeowner" | "contractor") => {
+    if (nextRole === activeRole) return;
+    const wasBundle = activeAddonIds.length >= 3;
+    const nextRoleAddons =
+      nextRole === "contractor" ? CONTRACTOR_ADDON_IDS : HOMEOWNER_ADDON_IDS;
+    setActiveRole(nextRole);
+    setInternalAddonIds(wasBundle ? nextRoleAddons : []);
   };
 
   // Authoritatively compute total with selected add-ons and bundle discount
@@ -368,42 +378,36 @@ export default function CheckoutModal({
             Pay once. Download instantly.
           </h2>
 
-          {/* Highlighted Role Switcher when opened from Gateway Hub */}
+          {/* Highlighted Role Switcher across all Checkout flows */}
           {allowRoleSwitch && (
-            <div className="mt-2.5 flex flex-col items-center gap-1">
-              <span className="text-[10px] text-slate-400 font-medium">
-                Select your role for tailored companion tools:
+            <div className="mt-3 pt-3 border-t border-slate-800/80 flex flex-col items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
+                <span>Compare Editions: Switch Checkout Below</span>
               </span>
-              <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-700 shadow-inner">
+              <div className="w-full max-w-md grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-inner">
                 <button
                   type="button"
-                  onClick={() => {
-                    setActiveRole("homeowner");
-                    setInternalAddonIds([]);
-                  }}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+                  onClick={() => handleSwitchRole("homeowner")}
+                  className={`min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                     activeRole === "homeowner"
-                      ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30 ring-2 ring-amber-300"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/30 ring-2 ring-amber-300"
+                      : "bg-slate-800/70 hover:bg-slate-800 text-slate-200 border border-amber-500/40"
                   }`}
                 >
                   <span>🏡</span>
-                  <span>Homeowner</span>
+                  <span>Homeowners Checkout</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setActiveRole("contractor");
-                    setInternalAddonIds([]);
-                  }}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+                  onClick={() => handleSwitchRole("contractor")}
+                  className={`min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                     activeRole === "contractor"
-                      ? "bg-blue-600 text-white shadow-md shadow-blue-500/30 ring-2 ring-blue-400"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-blue-600 text-white shadow-lg shadow-blue-500/30 ring-2 ring-blue-300"
+                      : "bg-slate-800/70 hover:bg-slate-800 text-slate-200 border border-blue-500/40"
                   }`}
                 >
                   <span>👷</span>
-                  <span>Contractor</span>
+                  <span>Contractors Checkout</span>
                 </button>
               </div>
             </div>
@@ -545,7 +549,7 @@ export default function CheckoutModal({
                   <div className="mt-2.5 p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between text-xs text-emerald-400">
                     <span className="flex items-center gap-1.5 font-bold text-[11px] sm:text-xs">
                       <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      {targetAudience === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle Active!
+                      {activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle Active!
                     </span>
                     <span className="font-mono font-extrabold text-[11px] sm:text-xs">-₹97 OFF (Save ₹1,397)</span>
                   </div>
@@ -557,7 +561,7 @@ export default function CheckoutModal({
                   >
                     <span className="flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span>Upgrade to {targetAudience === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle for ₹499</span>
+                      <span>Upgrade to {activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle for ₹499</span>
                     </span>
                     <span className="text-amber-400 font-extrabold text-xs whitespace-nowrap">Save ₹1,397 &rarr;</span>
                   </button>

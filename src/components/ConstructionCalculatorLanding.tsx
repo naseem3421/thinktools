@@ -1555,6 +1555,7 @@ export default function ConstructionCalculatorLanding({
         onToggleBundle={toggleBundle}
         onWatchDemo={(addonId) => openReel(addonId)}
         targetAudience={role}
+        allowRoleSwitch={true}
       />
 
       {/* Video Walkthrough Modal */}
