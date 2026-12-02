@@ -252,7 +252,7 @@ function DownloadContent() {
                   Attached File:
                 </span>
                 <span className="font-mono font-bold text-amber-300">
-                  Construction_Calculator_Pro_Excel.zip (2.1 MB)
+                  Construction_Calculator_Pro_Excel.zip (2.3 MB)
                 </span>
               </div>
               <div className="flex items-center justify-between py-1 border-b border-white/10">
@@ -348,6 +348,28 @@ function DownloadContent() {
             </div>
           </div>
         )}
+
+        {/* HOW TO OPEN .ZIP ON PHONE / LAPTOP */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-3">
+          <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+            <FileSpreadsheet className="w-4.5 h-4.5 text-emerald-600" />
+            <span>How to Unzip &amp; Open in Microsoft Excel</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-700">
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong className="text-slate-900 block mb-1">1. Android Phone</strong>
+              <span>Open your <strong>Files</strong> app &rarr; Downloads &rarr; tap the <code>.zip</code> &rarr; tap <strong>Extract</strong>, then open the <code>.xlsx</code> file in the free Microsoft Excel app.</span>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong className="text-slate-900 block mb-1">2. iPhone / iPad</strong>
+              <span>Open the <strong>Files</strong> app &rarr; tap the <code>.zip</code> once to unzip automatically &rarr; open the folder and tap <code>Construction_Calculator_Pro.xlsx</code>.</span>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong className="text-slate-900 block mb-1">3. Windows / Mac</strong>
+              <span>Right-click the downloaded <code>.zip</code> &rarr; <strong>Extract All</strong> (or double-click on Mac), then open the <code>.xlsx</code> file in Microsoft Excel.</span>
+            </div>
+          </div>
+        </div>
 
         {/* HELPFUL TIPS CARD */}
         <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
