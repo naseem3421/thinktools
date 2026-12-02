@@ -3,22 +3,16 @@
 import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  FileSpreadsheet,
-  Zap,
   Play,
   Search,
   CheckCircle2,
-  Layers,
-  FileText,
   Star,
   Building2,
   Home,
-  Check,
 } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { BUYERS_COUNT, GATEWAY_ROLE_STORAGE_KEY } from "@/config/landingConfig";
@@ -84,7 +78,7 @@ function GatewayContent() {
       {/* Top Launch Offer Ribbon */}
       <div className="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 py-1.5 px-3 text-center text-[11px] sm:text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-xs">
         <Sparkles className="w-3.5 h-3.5 fill-current shrink-0" />
-        <span>SPECIAL LAUNCH OFFER: ₹299/- • 44 MASTER CONNECTED EXCEL SHEETS • MADE FOR HOME OWNERS AND BUILDERS</span>
+        <span>SPECIAL LAUNCH: ₹299/- • 44 EXCEL SHEETS • HOME OWNERS &amp; BUILDERS</span>
       </div>
 
       <main className="flex-1 pt-2.5 pb-20 sm:pt-6 sm:pb-24 px-3 sm:px-6">
@@ -219,40 +213,15 @@ function GatewayContent() {
 
           </div>
 
-          {/* NOT SURE? QUICK HELPER STRIP */}
-          <div className="mb-5 sm:mb-7 text-center text-[11px] sm:text-xs text-slate-600 px-2">
-            <span>Not sure which one to pick? </span>
-            <Link
-              href="/p/construction-calculator-pro/homeowner"
-              onClick={() => handleRoleSelect("homeowner")}
-              className="font-bold text-amber-800 underline hover:text-amber-600"
-            >
-              Building for yourself &rarr; Tap Homeowner
-            </Link>
-            <span className="mx-1.5 text-slate-400">|</span>
-            <Link
-              href="/p/construction-calculator-pro/contractor"
-              onClick={() => handleRoleSelect("contractor")}
-              className="font-bold text-slate-900 underline hover:text-amber-600"
-            >
-              Building for clients &rarr; Tap Contractor
-            </Link>
-          </div>
-
-          {/* HIGHLIGHTED 2-LINE EASE-OF-USE REASSURANCE + MINI VISUAL */}
-          <div className="mb-6 sm:mb-8 rounded-2xl bg-emerald-50 border-2 border-emerald-400 p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+          {/* EASE-OF-USE REASSURANCE + MINI VISUAL */}
+          <div className="mt-4 sm:mt-6 mb-5 sm:mb-7 rounded-2xl bg-emerald-50 border-2 border-emerald-400 p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
                 <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <div className="text-xs sm:text-sm leading-snug">
-                <p className="font-extrabold text-emerald-950">
-                  No Excel Skills Needed — Just Type Numbers in the Yellow Boxes.
-                </p>
-                <p className="text-emerald-900/90 mt-0.5 text-[11px] sm:text-xs">
-                  All formulas stay safely locked in green so nothing can break, and <strong>4 Ready House Plans + Step-by-Step Guides</strong> help you at every step.
-                </p>
-              </div>
+              <p className="text-xs sm:text-sm font-extrabold text-emerald-950 leading-snug">
+                No Excel skills needed — type in yellow boxes; green formulas stay locked.
+              </p>
             </div>
 
             {/* Mini Visual Yellow -> Green Demo */}
@@ -311,121 +280,17 @@ function GatewayContent() {
             </div>
           </div>
 
-          {/* THE 4 PILLARS OF THE TOOLKIT */}
-          <div className="mb-12">
-            <div className="text-center mb-6">
-              <span className="text-[10px] sm:text-xs uppercase font-extrabold tracking-wider text-amber-800 bg-amber-100/70 border border-amber-200 px-3 py-1 rounded-full">
-                Everything You Get for ₹299
-              </span>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-950 mt-2">
-                What Is Inside This ₹299 Pack
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-center">
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="w-10 h-10 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2.5">
-                  <Layers className="w-5 h-5" />
-                </div>
-                <div className="text-xl sm:text-2xl font-black text-slate-950">44 Easy Sheets</div>
-                <div className="text-xs text-slate-600 mt-1">Covers everything from digging to final paint</div>
-              </div>
-
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="w-10 h-10 mx-auto rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2.5">
-                  <Zap className="w-5 h-5" />
-                </div>
-                <div className="text-xl sm:text-2xl font-black text-slate-950">4 Ready Plans</div>
-                <div className="text-xs text-slate-600 mt-1">2BHK, 3BHK, Villa &amp; Remodel in 1 minute</div>
-              </div>
-
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="w-10 h-10 mx-auto rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-2.5">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <div className="text-xl sm:text-2xl font-black text-slate-950">13 PDF Guides</div>
-                <div className="text-xs text-slate-600 mt-1">Simple step-by-step manuals &amp; checklists</div>
-              </div>
-
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="w-10 h-10 mx-auto rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-2.5">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <div className="text-xl sm:text-2xl font-black text-slate-950">7 Free Bonuses</div>
-                <div className="text-xs text-slate-600 mt-1">Bill check guide, handover &amp; scripts</div>
-              </div>
-            </div>
-          </div>
-
-          {/* VISUAL DASHBOARD PREVIEW CARD */}
-          <div className="mb-12 rounded-3xl bg-slate-900 border border-slate-800 p-5 sm:p-8 text-white shadow-xl overflow-hidden relative">
-            <div className="max-w-2xl mx-auto text-center mb-6">
-              <span className="text-[10px] sm:text-xs uppercase font-extrabold tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
-                Works in Microsoft Excel
-              </span>
-              <h3 className="text-lg sm:text-2xl font-black text-white mt-2">
-                See Your Full Construction Estimate &amp; Material Counts Clearly
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                One clean Excel workbook for homeowners and builders.
-              </p>
-            </div>
-
-            <div className="relative rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 shadow-2xl max-w-4xl mx-auto">
-              <Image
-                src="/screenshots/all_sheets/01_Home.png?v=4"
-                alt="Construction Calculator Pro Microsoft Excel Workbook"
-                width={1710}
-                height={1158}
-                priority
-                className="w-full h-auto object-cover"
-              />
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300">
-              <div className="flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[3]" />
-                <span>Works on Laptop &amp; Phone Excel</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[3]" />
-                <span>Switch Easily: Feet/Inches &amp; Metres</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[3]" />
-                <span>No Macros • Instant Download</span>
-              </div>
-            </div>
-          </div>
-
-          {/* SOCIAL PROOF & TRUST GUARANTEES */}
+          {/* SOCIAL PROOF */}
           <div className="text-center pt-4 border-t border-slate-200">
-            <div className="flex items-center justify-center gap-1 mb-2">
+            <div className="flex items-center justify-center gap-1 mb-1.5">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
               ))}
               <span className="text-xs font-black text-slate-900 ml-1.5">4.9 / 5 Rating</span>
             </div>
-            <p className="text-xs text-slate-600 mb-4">
+            <p className="text-xs text-slate-600">
               Trusted by {BUYERS_COUNT} Homeowners &amp; Builders Across India · Made for Home Owners and Builders
             </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-600">
-              <div className="flex items-center gap-1 font-semibold text-slate-800">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Instant Email Download</span>
-              </div>
-              <span>•</span>
-              <div className="flex items-center gap-1 font-semibold text-slate-800">
-                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>100% Unlocked Excel File</span>
-              </div>
-              <span>•</span>
-              <div className="flex items-center gap-1 font-semibold text-slate-800">
-                <Zap className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <span>Pay Once, Use Forever</span>
-              </div>
-            </div>
           </div>
 
         </div>
