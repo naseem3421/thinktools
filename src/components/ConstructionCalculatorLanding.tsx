@@ -14,8 +14,6 @@ import {
   Mail,
   Check,
   Plus,
-  Clock,
-  HelpCircle,
   Star,
   BadgeCheck,
   Sparkles,
@@ -30,9 +28,6 @@ import {
 } from "@/data/products";
 import {
   BUYERS_COUNT,
-  PRICE_RISE_ENABLED,
-  PRICE_RISE_DATE,
-  NEW_PRICE,
   SHOW_AGGREGATE_STATS,
   SHOW_TESTIMONIALS,
 } from "@/config/landingConfig";
@@ -739,90 +734,137 @@ export default function ConstructionCalculatorLanding({
         </section>
 
         {/* 2. SIDE-BY-SIDE COMPARISON: FREE TEMPLATES VS ENGINEER BUILT */}
-        <section className="py-7 sm:py-10 bg-slate-50/60 border-y border-slate-200">
-          <div className="max-w-5xl mx-auto px-3.5 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-7">
-              <span className="text-[10px] sm:text-xs uppercase font-extrabold tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+        <section className="py-5 sm:py-7 bg-slate-50/60 border-y border-slate-200">
+          <div className="max-w-4xl mx-auto px-3 sm:px-6">
+            <div className="text-center max-w-2xl mx-auto mb-3.5 sm:mb-5">
+              <span className="text-[10px] sm:text-xs uppercase font-extrabold tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-0.5 rounded-full">
                 Side-By-Side Comparison
               </span>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-950 mt-1.5 tracking-tight">
+              <h2 className="text-lg sm:text-2xl font-extrabold text-slate-950 mt-1 tracking-tight">
                 {role === "homeowner"
                   ? "Free Online Sheets vs. Engineer-Built Toolkit"
                   : "Handwritten Diary Notes vs. Engineer-Built Toolkit"}
               </h2>
             </div>
 
-            <div className="bg-white border-2 border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border-collapse min-w-[540px]">
-                  <thead>
-                    <tr className="border-b border-slate-200">
-                      <th className="py-3 px-3 sm:px-4 text-slate-500 font-semibold w-1/3">What You Get</th>
-                      <th className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/60 font-bold w-1/3 rounded-t-xl">
-                        Free / Rough Sheets
-                      </th>
-                      <th className="py-3 px-3 sm:px-4 text-emerald-800 bg-emerald-50/80 font-black w-1/3 rounded-t-xl border-2 border-emerald-400 border-b-0">
-                        Construction Calculator Pro (Engineer Built)
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    <tr>
-                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Indian Building Rules</td>
-                      <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30">
-                        ❌ Rough guesswork; often wrong for Indian houses
-                      </td>
-                      <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
-                        ✅ Follows standard Indian building rules (IS &amp; CPWD)
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Feet &amp; Metres Switch</td>
-                      <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30">
-                        ❌ Fixed to one unit; formulas break if you mix them
-                      </td>
-                      <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
-                        ✅ 1-Click switch between Feet/Inches &amp; Metres
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Wastage Included</td>
-                      <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30">
-                        ❌ Counts 0% waste; causes material shortages mid-work
-                      </td>
-                      <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
-                        ✅ Includes 3–5% steel cutting &amp; 5–8% mortar/tile waste
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">
-                        {role === "homeowner" ? "Check Contractor Bills" : "Client Quotes & Site Check"}
-                      </td>
-                      <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30">
-                        {role === "homeowner"
-                          ? "❌ Only gives rough totals; cannot check contractor bills"
-                          : "❌ Estimate only; misses cutting waste & site checks"}
-                      </td>
-                      <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-x-2 border-emerald-400">
-                        {role === "homeowner"
-                          ? "✅ Dedicated Contractor Bill Check & Material Tracker"
-                          : "✅ Client Quote Summary, Wage Register & Multi-Site Tracker"}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-3 sm:px-4 font-semibold text-slate-900">Excel Compatibility</td>
-                      <td className="py-3 px-3 sm:px-4 text-rose-700 bg-rose-50/30 rounded-b-xl">
-                        ❌ May rely on complex macros or password-locked cells
-                      </td>
-                      <td className="py-3 px-3 sm:px-4 text-emerald-900 bg-emerald-50/40 font-semibold border-2 border-emerald-400 border-t-0 rounded-b-xl">
-                        ✅ Built for Microsoft Excel (Windows and Mac). No macros.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+            <div className="bg-white border-2 border-slate-200 rounded-2xl p-2.5 sm:p-4 shadow-xs">
+              {(() => {
+                const comparisonRows = [
+                  {
+                    label: "Indian Building Rules",
+                    free: "Rough guesswork; often wrong for Indian houses",
+                    pro: "Follows standard Indian building rules (IS & CPWD)",
+                  },
+                  {
+                    label: "Feet & Metres Switch",
+                    free: "Fixed to one unit; formulas break if you mix them",
+                    pro: "1-Click switch between Feet/Inches & Metres",
+                  },
+                  {
+                    label: "Wastage Included",
+                    free: "Counts 0% waste; causes material shortages mid-work",
+                    pro: "Includes 3–5% steel cutting & 5–8% mortar/tile waste",
+                  },
+                  {
+                    label: role === "homeowner" ? "Check Contractor Bills" : "Client Quotes & Site Check",
+                    free:
+                      role === "homeowner"
+                        ? "Only gives rough totals; cannot check contractor bills"
+                        : "Estimate only; misses cutting waste & site checks",
+                    pro:
+                      role === "homeowner"
+                        ? "Dedicated Contractor Bill Check & Material Tracker"
+                        : "Client Quote Summary, Wage Register & Multi-Site Tracker",
+                  },
+                  {
+                    label: "Excel Compatibility",
+                    free: "May rely on complex macros or password-locked cells",
+                    pro: "Built for Microsoft Excel (Windows and Mac). No macros.",
+                  },
+                ];
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                return (
+                  <>
+                    {/* Mobile Fixed View (Compact, Zero Horizontal Scroll) */}
+                    <div className="sm:hidden space-y-1.5">
+                      <div className="grid grid-cols-2 gap-1.5 text-center text-[10.5px] font-black">
+                        <div className="py-1.5 px-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-800">
+                          {role === "homeowner" ? "Free / Rough Sheets" : "Diary Notes"}
+                        </div>
+                        <div className="py-1.5 px-2 rounded-lg bg-emerald-50 border-2 border-emerald-400 text-emerald-900">
+                          Calculator Pro
+                        </div>
+                      </div>
+
+                      {comparisonRows.map((row) => (
+                        <div
+                          key={row.label}
+                          className="rounded-lg border border-slate-200 overflow-hidden bg-slate-50/50"
+                        >
+                          <div className="px-2.5 py-1 bg-slate-100 border-b border-slate-200 text-[10.5px] font-extrabold text-slate-900">
+                            {row.label}
+                          </div>
+                          <div className="grid grid-cols-2 divide-x divide-slate-200 text-[10.5px] leading-tight">
+                            <div className="p-2 bg-rose-50/40 text-rose-800">
+                              <span className="font-bold mr-1">❌</span>
+                              {row.free}
+                            </div>
+                            <div className="p-2 bg-emerald-50/50 text-emerald-950 font-semibold">
+                              <span className="font-bold mr-1">✅</span>
+                              {row.pro}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Desktop 3-Column Table (Compact Rows) */}
+                    <div className="hidden sm:block">
+                      <table className="w-full text-left text-xs border-collapse">
+                        <thead>
+                          <tr className="border-b border-slate-200">
+                            <th className="py-2 px-3 text-slate-500 font-semibold w-[28%]">What You Get</th>
+                            <th className="py-2 px-3 text-rose-700 bg-rose-50/60 font-bold w-[34%] rounded-t-lg">
+                              {role === "homeowner" ? "Free / Rough Sheets" : "Handwritten Diary Notes"}
+                            </th>
+                            <th className="py-2 px-3 text-emerald-800 bg-emerald-50/80 font-black w-[38%] rounded-t-lg border-2 border-emerald-400 border-b-0">
+                              Construction Calculator Pro (Engineer Built)
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {comparisonRows.map((row, idx) => {
+                            const isLast = idx === comparisonRows.length - 1;
+                            return (
+                              <tr key={row.label}>
+                                <td className="py-2 px-3 font-semibold text-slate-900">{row.label}</td>
+                                <td
+                                  className={`py-2 px-3 text-rose-700 bg-rose-50/30 ${
+                                    isLast ? "rounded-b-lg" : ""
+                                  }`}
+                                >
+                                  ❌ {row.free}
+                                </td>
+                                <td
+                                  className={`py-2 px-3 text-emerald-900 bg-emerald-50/40 font-semibold ${
+                                    isLast
+                                      ? "border-2 border-emerald-400 border-t-0 rounded-b-lg"
+                                      : "border-x-2 border-emerald-400"
+                                  }`}
+                                >
+                                  ✅ {row.pro}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                );
+              })()}
+
+              <div className="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2.5">
                 <span className="text-xs font-bold text-slate-700">
                   ⚡ 44 connected worksheets · 4 starter plans · instant download
                 </span>
@@ -1237,46 +1279,7 @@ export default function ConstructionCalculatorLanding({
           </div>
         </section>
 
-        {/* 5. HONEST FOMO & BUILDERS ASK US */}
-        <section className="py-7 sm:py-9 bg-amber-50 border-b border-amber-200">
-          <div className="max-w-4xl mx-auto px-3.5 sm:px-6 space-y-5">
-            <div className="text-center space-y-2">
-              <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-950 bg-amber-200 px-3 py-1 rounded-full">
-                {BUYERS_COUNT} buyers so far
-              </span>
-              <h2 className="text-lg sm:text-2xl font-black text-slate-950">
-                {role === "homeowner"
-                  ? "A wrong estimate before you start building is far costlier than ₹299."
-                  : "Quotes and wage records done on scraps of paper cost you more than a ₹299 sheet."}
-              </h2>
-              {PRICE_RISE_ENABLED && (
-                <p className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-amber-400 text-xs sm:text-sm font-bold text-slate-900 shadow-2xs">
-                  <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>
-                    Launch price ₹299, going up to ₹{NEW_PRICE} on {PRICE_RISE_DATE}
-                  </span>
-                </p>
-              )}
-            </div>
-
-            <div className="rounded-2xl bg-white border border-amber-200 p-4 sm:p-6 shadow-2xs">
-              <h3 className="text-sm sm:text-base font-black text-slate-950 mb-3 flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>Builders ask us</span>
-              </h3>
-              <div className="space-y-3">
-                {buildersAskUs.map((item, idx) => (
-                  <div key={idx} className="border-t border-slate-100 pt-2.5 first:border-t-0 first:pt-0">
-                    <p className="font-bold text-xs sm:text-sm text-slate-900">{item.q}</p>
-                    <p className="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed">{item.a}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 6. TESTIMONIALS MARQUEE */}
+        {/* 5. TESTIMONIALS MARQUEE */}
         {SHOW_TESTIMONIALS && (
           <section className="py-6 sm:py-8 bg-[#0a0f16] text-white border-y border-slate-800 relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-3.5 sm:px-6 relative z-10 mb-4 sm:mb-6 text-center">
@@ -1360,157 +1363,58 @@ export default function ConstructionCalculatorLanding({
           </section>
         )}
 
-        {/* 7. HOW IT WORKS IN 3 STEPS */}
-        <section className="py-7 sm:py-9 bg-white border-b border-slate-200">
+        {/* 6. HOW IT WORKS IN 3 STEPS (COMPACT) */}
+        <section className="py-5 sm:py-7 bg-white border-b border-slate-200">
           <div className="max-w-4xl mx-auto px-3.5 sm:px-6">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-950 text-center mb-5">
+            <h2 className="text-lg sm:text-2xl font-black text-slate-950 text-center mb-3.5 sm:mb-5">
               How It Works in 3 Steps
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] font-mono font-bold text-amber-800 uppercase">Step 1</span>
-                <h3 className="text-sm sm:text-base font-black text-slate-950 mt-1">Pay Once</h3>
-                <p className="text-xs text-slate-600 mt-1">
-                  Pay ₹299 (or ₹499 bundle) via UPI, Card, or NetBanking on Razorpay.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] font-mono font-bold text-amber-800 uppercase">Step 2</span>
-                <h3 className="text-sm sm:text-base font-black text-slate-950 mt-1">Receive Files by Email</h3>
-                <p className="text-xs text-slate-600 mt-1">
-                  Download immediately on screen and get a backup link sent to your email.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] font-mono font-bold text-amber-800 uppercase">Step 3</span>
-                <h3 className="text-sm sm:text-base font-black text-slate-950 mt-1">Open in Microsoft Excel</h3>
-                <p className="text-xs text-slate-600 mt-1">
-                  Enter dimensions in yellow cells; locked green cells calculate totals.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 8. PRICING & OFFER CARD (DYNAMIC & COMPACT — HEAD STYLE) */}
-        <section className="py-6 sm:py-8 max-w-2xl mx-auto px-3.5 sm:px-6">
-          <div className="rounded-2xl bg-white border-2 border-amber-400 p-4 sm:p-5 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-amber-500 text-slate-950 font-black text-[9px] sm:text-[10px] uppercase px-2.5 py-0.5 rounded-bl-xl">
-              {isBundleApplied ? "4-in-1 Bundle Offer" : "Special Launch Offer"}
-            </div>
-
-            <div className="text-center pb-3 border-b border-slate-100">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 block">
-                Instant Download • Zero Subscriptions • Lifetime Access
-              </span>
-              <h3 className="text-lg sm:text-xl font-black text-slate-950 mt-0.5">
-                {isBundleApplied
-                  ? role === "contractor"
-                    ? "Construction Calculator Pro + Contractor 4-in-1 Bundle"
-                    : "Construction Calculator Pro + Homeowner 4-in-1 Bundle"
-                  : selectedAddonIds.length > 0
-                  ? `Construction Calculator Pro + ${selectedAddonIds.length} Companion Tool${selectedAddonIds.length > 1 ? "s" : ""}`
-                  : "Construction Calculator Pro Package"}
-              </h3>
-
-              <div className="mt-2 flex items-center justify-center gap-2.5">
-                <span className="text-2xl sm:text-3xl font-black text-slate-950 font-mono">
-                  ₹{orderTotal}/-
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3.5">
+              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 flex sm:block items-start gap-2.5">
+                <span className="text-[10px] font-mono font-bold text-amber-900 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded uppercase shrink-0">
+                  Step 1
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] sm:text-xs uppercase tracking-wide">
-                  One-Time Payment
-                </span>
-              </div>
-            </div>
-
-            {/* 1-Click 4-in-1 Bundle Toggle */}
-            <button
-              type="button"
-              onClick={toggleBundle}
-              className={`w-full mt-3 mb-3 p-3 rounded-xl border-2 text-left transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
-                isBundleApplied
-                  ? "bg-amber-50 border-amber-500 ring-2 ring-amber-400/30"
-                  : "bg-slate-50 hover:bg-amber-50/40 border-dashed border-amber-400"
-              }`}
-            >
-              <div className="flex items-start gap-2.5 min-w-0">
-                <div
-                  className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                    isBundleApplied
-                      ? "bg-amber-500 border-amber-600 text-slate-950"
-                      : "bg-white border-slate-400"
-                  }`}
-                >
-                  {isBundleApplied && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                </div>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[9px] font-black uppercase">
-                      🔥 Best Value
-                    </span>
-                    <span className="text-xs font-extrabold text-slate-950">
-                      Upgrade to 4-in-1 Bundle (+₹200)
-                    </span>
-                  </div>
-                  <p className="text-[10px] sm:text-[11px] text-slate-600 mt-0.5 leading-snug">
-                    {role === "contractor"
-                      ? "Includes all 3 Contractor Site Trackers (Petty Cash, Wage Register & Running Bills)"
-                      : "Includes all 3 Homeowner Trackers (Budget Tracker, Payment Milestones & Snag Checklist)"}
+                <div>
+                  <h3 className="text-xs sm:text-base font-black text-slate-950 sm:mt-1.5">Pay Once</h3>
+                  <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                    Pay ₹299 (or ₹499 bundle) via UPI, Card, or NetBanking.
                   </p>
                 </div>
               </div>
-              <span className="font-mono font-black text-xs sm:text-sm text-emerald-700 shrink-0">
-                ₹499
-              </span>
-            </button>
-
-            <button
-              id="btn-pricing-cta"
-              type="button"
-              onClick={() => handleBuyClick("final_cta")}
-              className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs min-[360px]:text-sm sm:text-base shadow-md shadow-amber-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-normal sm:whitespace-nowrap text-center leading-snug"
-            >
-              <Download className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-              <span>
-                {isBundleApplied
-                  ? `Get 4-in-1 Bundle (₹${orderTotal})`
-                  : `Get the Package (₹${orderTotal})`}
-              </span>
-            </button>
-
-            {isBundleApplied && (
-              <div className="mt-2 text-center">
-                <button
-                  type="button"
-                  onClick={() => setSelectedAddonIds([])}
-                  className="text-[11px] text-slate-500 hover:text-slate-800 underline transition-colors cursor-pointer"
-                >
-                  Or get the standalone calculator package only (₹299)
-                </button>
+              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 flex sm:block items-start gap-2.5">
+                <span className="text-[10px] font-mono font-bold text-amber-900 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded uppercase shrink-0">
+                  Step 2
+                </span>
+                <div>
+                  <h3 className="text-xs sm:text-base font-black text-slate-950 sm:mt-1.5">Instant Email &amp; Download</h3>
+                  <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                    Download on screen immediately + backup link by email.
+                  </p>
+                </div>
               </div>
-            )}
-
-            <div className="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] text-slate-500 text-center">
-              <span className="flex items-center gap-1 font-semibold text-slate-700">
-                <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
-                Instant UPI &amp; Cards (GPay, PhonePe, Paytm)
-              </span>
-              <span>•</span>
-              <span className="text-slate-600 font-medium">
-                Works only in Microsoft Excel · Sales are final
-              </span>
+              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 flex sm:block items-start gap-2.5">
+                <span className="text-[10px] font-mono font-bold text-amber-900 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded uppercase shrink-0">
+                  Step 3
+                </span>
+                <div>
+                  <h3 className="text-xs sm:text-base font-black text-slate-950 sm:mt-1.5">Open in Microsoft Excel</h3>
+                  <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                    Type in yellow cells; green formula cells calculate totals.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 9. FREQUENTLY ASKED QUESTIONS */}
-        <section className="py-7 sm:py-10 max-w-3xl mx-auto px-3.5 sm:px-6">
-          <div className="text-center max-w-xl mx-auto mb-5 sm:mb-6">
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-950">Frequently Asked Questions</h2>
+        {/* 7. FREQUENTLY ASKED QUESTIONS (MERGED WITH BUILDERS ASK US) */}
+        <section className="py-6 sm:py-9 max-w-3xl mx-auto px-3.5 sm:px-6">
+          <div className="text-center max-w-xl mx-auto mb-4 sm:mb-5">
+            <h2 className="text-lg sm:text-2xl font-bold text-slate-950">Frequently Asked Questions</h2>
           </div>
 
-          <div className="space-y-2.5">
-            {faqs.map((faq, idx) => (
+          <div className="space-y-2">
+            {[...buildersAskUs, ...faqs].map((faq, idx) => (
               <div
                 key={idx}
                 className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs"
@@ -1518,22 +1422,39 @@ export default function ConstructionCalculatorLanding({
                 <button
                   type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="w-full min-h-[48px] p-4 text-left font-bold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-3 cursor-pointer"
+                  className="w-full min-h-[48px] p-3.5 sm:p-4 text-left font-bold text-xs sm:text-sm text-slate-900 flex items-center justify-between gap-3 cursor-pointer"
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-slate-500 transition-transform shrink-0 ${
+                    className={`w-4 h-4 sm:w-5 sm:h-5 text-slate-500 transition-transform shrink-0 ${
                       openFaq === idx ? "rotate-180 text-amber-600" : ""
                     }`}
                   />
                 </button>
                 {openFaq === idx && (
-                  <div className="px-4 pb-4 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3 bg-slate-50/70">
+                  <div className="px-3.5 sm:px-4 pb-3.5 sm:pb-4 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-2.5 bg-slate-50/70">
                     {faq.a}
                   </div>
                 )}
               </div>
             ))}
+          </div>
+
+          {/* Compact Final CTA Strip */}
+          <div className="mt-6 text-center">
+            <button
+              id="btn-pricing-cta"
+              type="button"
+              onClick={() => handleBuyClick("final_cta")}
+              className="w-full sm:w-auto min-h-[48px] py-3 px-7 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base shadow-md shadow-amber-500/20 inline-flex items-center justify-center gap-2 cursor-pointer transition-all"
+            >
+              <Download className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <span>
+                {isBundleApplied
+                  ? `Get 4-in-1 Bundle (₹${orderTotal})`
+                  : `Get Construction Calculator Pro (₹${orderTotal})`}
+              </span>
+            </button>
           </div>
         </section>
       </main>
