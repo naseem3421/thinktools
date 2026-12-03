@@ -368,20 +368,20 @@ export default function CheckoutModal({
         </button>
 
         {/* Modal Top Header */}
-        <div className="pt-3.5 sm:pt-5 pb-1 sm:pb-2 text-center px-4 shrink-0">
+        <div className="pt-3 sm:pt-4 pb-1 sm:pb-2 text-center px-4 shrink-0">
           <span className="text-amber-400 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase inline-flex items-center gap-1.5">
             <span className="w-2.5 sm:w-4 h-0.5 bg-amber-400 inline-block" />
             SECURE INSTANT CHECKOUT
             <span className="w-2.5 sm:w-4 h-0.5 bg-amber-400 inline-block" />
           </span>
-          <h2 className="text-lg sm:text-2xl font-black text-white mt-0.5 tracking-tight">
+          <h2 className="text-base sm:text-2xl font-black text-white mt-0.5 tracking-tight">
             Pay once. Download instantly.
           </h2>
 
           {/* Highlighted Role Switcher across all Checkout flows */}
           {allowRoleSwitch && (
-            <div className="mt-3 pt-3 border-t border-slate-800/80 flex flex-col items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
+            <div className="mt-2 pt-2 border-t border-slate-800/80 flex flex-col items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
                 <span>Compare Editions: Switch Checkout Below</span>
               </span>
               <div className="w-full max-w-md grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-inner">
@@ -441,13 +441,12 @@ export default function CheckoutModal({
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-0.5">
-                      40 connected sheets (.xlsx) · 4 Starter Plans · 2 Examples · 13 PDF guides
+                      44 connected sheets (.xlsx) · 4 Starter Plans · 2 Examples · 13 PDF guides
                     </p>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
                   <span className="font-mono font-bold text-amber-400 text-xs sm:text-sm">₹{product.price}</span>
-                  <span className="block text-[10px] text-slate-500 line-through">₹999</span>
                 </div>
               </div>
 
@@ -537,7 +536,6 @@ export default function CheckoutModal({
                           <span className="font-mono font-bold text-xs text-amber-400">
                             +₹{addon.price}
                           </span>
-                          <span className="block text-[9px] text-slate-500 line-through">₹299</span>
                         </div>
                       </div>
                     );
@@ -551,7 +549,7 @@ export default function CheckoutModal({
                       <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       {activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle Active!
                     </span>
-                    <span className="font-mono font-extrabold text-[11px] sm:text-xs">-₹97 OFF (Save ₹1,397)</span>
+                    <span className="font-mono font-extrabold text-[11px] sm:text-xs">-₹97 OFF (Bundle Savings)</span>
                   </div>
                 ) : (
                   <button
@@ -563,7 +561,7 @@ export default function CheckoutModal({
                       <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span>Upgrade to {activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle for ₹499</span>
                     </span>
-                    <span className="text-amber-400 font-extrabold text-xs whitespace-nowrap">Save ₹1,397 &rarr;</span>
+                    <span className="text-amber-400 font-extrabold text-xs whitespace-nowrap">Save ₹97 &rarr;</span>
                   </button>
                 )}
               </div>
