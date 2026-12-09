@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Mail, CheckCircle2, ArrowRight } from "lucide-react";
+import { X, Mail, CheckCircle2, ArrowRight, Copy, Check, ExternalLink } from "lucide-react";
 
 interface ProjectDiscussionModalProps {
   isOpen: boolean;
@@ -21,20 +21,65 @@ export default function ProjectDiscussionModal({
   const [intendedUsers, setIntendedUsers] = useState<string>("");
   const [problemToSolve, setProblemToSolve] = useState<string>("");
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [isSending, setIsSending] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string>("");
+  const [copied, setCopied] = useState<boolean>(false);
 
   if (!isOpen) return null;
 
-  const mailtoSubject = encodeURIComponent(
-    `Custom Solution Enquiry: ${topic || "Project Discussion"}`
-  );
-  const mailtoBody = encodeURIComponent(
-    `Name: ${name || "[Your Name]"}\nEmail: ${email || "[Your Email]"}\n\nProject / Solution Needed: ${topic}\n\nProblem to Solve:\n${problemToSolve || "[Describe the problem]"}\n\nIntended Users:\n${intendedUsers || "[Who will use it]"}\n\nRequirement Details:\n${description || "[Additional details]"}`
-  );
+  const plainBody = `Name: ${name || "[Your Name]"}\nEmail: ${email || "[Your Email]"}\n\nProject / Solution Needed: ${topic}\n\nProblem to Solve:\n${problemToSolve || "[Describe the problem]"}\n\nIntended Users:\n${intendedUsers || "[Who will use it]"}\n\nRequirement Details:\n${description || "[Additional details]"}`;
+  const subjectText = `Custom Solution Enquiry: ${topic || "Project Discussion"}`;
+  const mailtoSubject = encodeURIComponent(subjectText);
+  const mailtoBody = encodeURIComponent(plainBody);
   const mailtoLink = `mailto:support@thinktools.in?subject=${mailtoSubject}&body=${mailtoBody}`;
+  const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=support@thinktools.in&su=${mailtoSubject}&body=${mailtoBody}`;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleClose = () => {
+    setIsSubmitted(false);
+    setSubmitError("");
+    setCopied(false);
+    onClose();
+  };
+
+  const handleCopyBrief = async () => {
+    try {
+      await navigator.clipboard.writeText(`To: support@thinktools.in\nSubject: ${subjectText}\n\n${plainBody}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    setIsSending(true);
+    setSubmitError("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "custom-solution",
+          name: name.trim(),
+          email: email.trim(),
+          subject: subjectText,
+          message: plainBody,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || "Could not send enquiry automatically.");
+      }
+      setIsSubmitted(true);
+    } catch (err: unknown) {
+      const errorObj = err as { message?: string };
+      setSubmitError(errorObj?.message || "Could not send automatically. Please use Open in Gmail or Copy Brief below.");
+      setIsSubmitted(true);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -54,7 +99,7 @@ export default function ProjectDiscussionModal({
             </p>
           </div>
           <button
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="Close"
             className="p-1.5 rounded-xl bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors shrink-0 cursor-pointer"
           >
@@ -70,23 +115,56 @@ export default function ProjectDiscussionModal({
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <h4 className="text-lg font-bold text-slate-900">
-                Enquiry Drafted Successfully
+                {submitError ? "Enquiry Drafted Successfully" : "Enquiry Sent Successfully"}
               </h4>
               <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
-                Thank you! You can now send this project brief directly to{" "}
-                <strong className="text-slate-900">support@thinktools.in</strong>. We assess every project individually and respond with feasibility, estimated scope, and timeline.
+                {submitError ? (
+                  submitError
+                ) : (
+                  <>
+                    Thank you! Your project brief has been sent directly to{" "}
+                    <strong className="text-slate-900">support@thinktools.in</strong>. We assess every project individually and respond with feasibility, estimated scope, and timeline.
+                  </>
+                )}
               </p>
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
                 <a
-                  href={mailtoLink}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#172033] hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all"
+                  href={gmailLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#172033] hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all"
                 >
-                  <Mail className="w-4 h-4 text-[#B9F36B]" />
-                  <span>Open in Email App</span>
+                  <ExternalLink className="w-4 h-4 text-[#B9F36B]" />
+                  <span>Open in Gmail</span>
                 </a>
                 <button
-                  onClick={onClose}
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors cursor-pointer"
+                  type="button"
+                  onClick={handleCopyBrief}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs transition-colors cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-600" />
+                      <span>Copied Brief!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 text-slate-600" />
+                      <span>Copy Brief</span>
+                    </>
+                  )}
+                </button>
+                <a
+                  href={mailtoLink}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Default Mail App</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors cursor-pointer"
                 >
                   Close
                 </button>
@@ -179,18 +257,21 @@ export default function ProjectDiscussionModal({
 
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-slate-100">
                 <a
-                  href={mailtoLink}
+                  href={gmailLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-slate-600" />
-                  <span>Email Directly</span>
+                  <span>Email via Gmail</span>
                 </a>
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#172033] hover:bg-slate-800 text-white font-bold transition-all shadow-xs cursor-pointer"
+                  disabled={isSending}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#172033] hover:bg-slate-800 disabled:opacity-60 text-white font-bold transition-all shadow-xs cursor-pointer"
                 >
-                  <span>Submit Brief</span>
+                  <span>{isSending ? "Sending Brief..." : "Submit Brief"}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#B9F36B]" />
                 </button>
               </div>

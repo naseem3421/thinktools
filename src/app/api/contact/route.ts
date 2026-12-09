@@ -4,11 +4,11 @@ import nodemailer from "nodemailer";
 export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => ({}));
-    const { name, email, phone, orderId, subject, message } = body;
+    const { name, email, phone, orderId, subject, message, source } = body;
 
-    if (!name || !email || !phone || !message) {
+    if (!name || !email || (!phone && source !== "custom-solution") || !message) {
       return NextResponse.json(
-        { error: "Name, email, WhatsApp number, and message are required." },
+        { error: "Name, email, and message are required." },
         { status: 400 }
       );
     }
