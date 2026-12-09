@@ -62,9 +62,10 @@ export async function POST(request: Request) {
       0
     );
 
-    // Bundle Offer Logic: If 3 or more add-ons are selected, bundle price is ₹499 (saves ₹97)
+    // Bundle Offer Logic: 3-5 add-ons => ₹97 OFF (4-in-1 = ₹499); all 6 add-ons => ₹194 OFF (Complete 7-in-1 = ₹699)
+    const isCompleteBundle = validAddonIds.length >= 6;
     const isBundleApplied = validAddonIds.length >= 3;
-    const bundleDiscountPaise = isBundleApplied ? 97 * 100 : 0;
+    const bundleDiscountPaise = isCompleteBundle ? 194 * 100 : isBundleApplied ? 97 * 100 : 0;
 
     const orderAmount = baseAmountPaise + addonsPaise - bundleDiscountPaise;
 

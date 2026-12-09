@@ -92,3 +92,23 @@
 .animate-blink-glow {
   animation: blink-glow 1.6s infinite ease-in-out;
 }
+
+/* Minimal Two-Color Blink for Complete Package Button */
+@keyframes two-color-blink {
+  0%, 100% {
+    background-color: #059669;
+    border-color: #34d399;
+    color: #ffffff;
+    box-shadow: 0 3px 0 #064e3b, 0 4px 12px rgba(16, 185, 129, 0.28);
+  }
+  50% {
+    background-color: #d97706;
+    border-color: #fbbf24;
+    color: #ffffff;
+    box-shadow: 0 3px 0 #78350f, 0 4px 12px rgba(245, 158, 11, 0.28);
+  }
+}
+
+.animate-two-color-blink {
+  animation: two-color-blink 1.8s ease-in-out infinite;
+}

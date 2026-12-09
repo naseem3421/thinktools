@@ -122,7 +122,7 @@ function DownloadContent() {
   const rawAmount = parseFloat(amountParam);
   const calculatedBase = 299;
   const calculatedAddons = purchasedAddons.reduce((sum, a) => sum + a.price, 0);
-  const calculatedDiscount = purchasedAddons.length === 3 ? 97 : 0;
+  const calculatedDiscount = purchasedAddons.length >= 6 ? 194 : purchasedAddons.length >= 3 ? 97 : 0;
   const defaultAmount = calculatedBase + calculatedAddons - calculatedDiscount;
   const purchaseValue = !isNaN(rawAmount) && rawAmount > 0 ? rawAmount : defaultAmount;
 

@@ -93,7 +93,7 @@ export default function CheckoutModal({
   allowRoleSwitch = true,
 }: CheckoutModalProps) {
   const router = useRouter();
-  const [activeRole, setActiveRole] = useState<"homeowner" | "contractor">(targetAudience);
+  const [activeRole, setActiveRole] = useState<"homeowner" | "contractor" | "all">(targetAudience);
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
@@ -101,13 +101,19 @@ export default function CheckoutModal({
   const [validationError, setValidationError] = useState<string>("");
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
 
+  const ALL_ADDON_IDS = Array.from(new Set([...HOMEOWNER_ADDON_IDS, ...CONTRACTOR_ADDON_IDS]));
+
   useEffect(() => {
     setActiveRole(targetAudience);
   }, [targetAudience, isOpen]);
 
-  // Filter addons according to the selected persona
+  // Filter addons according to the selected persona or complete 6-addon package
   const relevantAddonIds =
-    activeRole === "contractor" ? CONTRACTOR_ADDON_IDS : HOMEOWNER_ADDON_IDS;
+    activeRole === "all"
+      ? ALL_ADDON_IDS
+      : activeRole === "contractor"
+      ? CONTRACTOR_ADDON_IDS
+      : HOMEOWNER_ADDON_IDS;
   const availableAddons: AddonProduct[] = relevantAddonIds
     .map((id) => ADDON_PRODUCTS[id])
     .filter(Boolean);
@@ -142,8 +148,13 @@ export default function CheckoutModal({
     }
   };
 
-  const handleSwitchRole = (nextRole: "homeowner" | "contractor") => {
+  const handleSwitchRole = (nextRole: "homeowner" | "contractor" | "all") => {
     if (nextRole === activeRole) return;
+    if (nextRole === "all") {
+      setActiveRole("all");
+      setInternalAddonIds(ALL_ADDON_IDS);
+      return;
+    }
     const wasBundle = activeAddonIds.length >= 3;
     const nextRoleAddons =
       nextRole === "contractor" ? CONTRACTOR_ADDON_IDS : HOMEOWNER_ADDON_IDS;
@@ -156,8 +167,9 @@ export default function CheckoutModal({
     .map((id) => ADDON_PRODUCTS[id])
     .filter(Boolean);
   const addonsSubtotal = selectedAddons.reduce((sum, item) => sum + item.price, 0);
+  const isCompleteBundle = (activeAddonIds || []).length >= 6;
   const isBundleApplied = (activeAddonIds || []).length >= 3;
-  const bundleDiscount = isBundleApplied ? 97 : 0;
+  const bundleDiscount = isCompleteBundle ? 194 : isBundleApplied ? 97 : 0;
   const grandTotal = product.price + addonsSubtotal - bundleDiscount;
   const amountInPaise = Math.round(grandTotal * 100);
 
@@ -410,6 +422,27 @@ export default function CheckoutModal({
                   <span>Contractors Checkout</span>
                 </button>
               </div>
+
+              {/* Complete 7-in-1 Package Button (Pro + All 6 Add-ons = ₹699) */}
+              <button
+                type="button"
+                onClick={() => handleSwitchRole("all")}
+                className={`w-full max-w-md min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center justify-center gap-2 border-2 active:translate-y-0.5 ${
+                  activeRole === "all"
+                    ? "bg-emerald-500 text-slate-950 border-emerald-300 shadow-[0_3px_0_#065f46,0_6px_16px_rgba(16,185,129,0.35)] ring-2 ring-emerald-300/60"
+                    : "animate-two-color-blink hover:brightness-110"
+                }`}
+              >
+                {activeRole === "all" ? (
+                  <Check className="w-4 h-4 shrink-0 stroke-[3]" />
+                ) : (
+                  <Sparkles className="w-4 h-4 shrink-0" />
+                )}
+                <span>Complete Package: Pro + All 6 Add-ons</span>
+                <span className="font-mono font-black px-2 py-0.5 rounded-md bg-slate-950/30 text-white shrink-0">
+                  ₹699
+                </span>
+              </button>
             </div>
           )}
         </div>
@@ -462,7 +495,13 @@ export default function CheckoutModal({
                     onClick={handleToggleBundle}
                     className="text-[10px] sm:text-[11px] font-bold text-amber-400 hover:text-amber-300 transition-colors cursor-pointer"
                   >
-                    {isBundleApplied ? "Clear Add-ons" : "Select All 3 (₹499)"}
+                    {isCompleteBundle
+                      ? "Clear All 6"
+                      : isBundleApplied
+                      ? "Clear Add-ons"
+                      : activeRole === "all"
+                      ? "Select All 6 (₹699)"
+                      : "Select All 3 (₹499)"}
                   </button>
                 </div>
 
@@ -547,9 +586,13 @@ export default function CheckoutModal({
                   <div className="mt-2.5 p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between text-xs text-emerald-400">
                     <span className="flex items-center gap-1.5 font-bold text-[11px] sm:text-xs">
                       <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      {activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle Active!
+                      {isCompleteBundle
+                        ? "7-in-1 Complete Package Active!"
+                        : `${activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle Active!`}
                     </span>
-                    <span className="font-mono font-extrabold text-[11px] sm:text-xs">-₹97 OFF (Bundle Savings)</span>
+                    <span className="font-mono font-extrabold text-[11px] sm:text-xs">
+                      -₹{bundleDiscount} OFF (Bundle Savings)
+                    </span>
                   </div>
                 ) : (
                   <button
@@ -559,9 +602,15 @@ export default function CheckoutModal({
                   >
                     <span className="flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span>Upgrade to {activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle for ₹499</span>
+                      <span>
+                        {activeRole === "all"
+                          ? "Upgrade to Complete Package (Pro + 6 Add-ons) for ₹699"
+                          : `Upgrade to ${activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle for ₹499`}
+                      </span>
                     </span>
-                    <span className="text-amber-400 font-extrabold text-xs whitespace-nowrap">Save ₹97 &rarr;</span>
+                    <span className="text-amber-400 font-extrabold text-xs whitespace-nowrap">
+                      Save {activeRole === "all" ? "₹194" : "₹97"} &rarr;
+                    </span>
                   </button>
                 )}
               </div>
