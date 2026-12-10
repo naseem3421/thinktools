@@ -1,70 +1,34 @@
-# ThinkTools — Full Agent Context & Product Knowledge Base
+# ThinkTools — Complete Product & Answer Reference (GEO / AEO)
 
-## Overview
-ThinkTools (https://thinktools.in) is an engineering and digital product publishing company headquartered in Chennai, Tamil Nadu, India. The company builds specialized offline calculation engines and custom software for civil engineers, general building contractors, project managers, and independent homeowners.
+## Summary
+ThinkTools (https://thinktools.in) publishes offline Microsoft Excel (.xlsx) estimation workbooks for Indian residential construction, built from 10+ years building homes. No SaaS subscriptions, no macros required. Formula cells are protected by default while yellow input cells stay unlocked for editing (no password).
 
-### Philosophy & Business Model
-- **No Recurring Subscriptions:** Products are sold as permanent lifetime licenses (one-time payment).
-- **100% Offline Capability:** All primary tools are engineered in native Microsoft Excel (.xlsx) with pre-linked formulas, macros-free reliability, and mobile compatibility across WPS Office, Google Sheets, and Excel for Android/iOS.
-- **Indian Standard Validation:** Material coefficients, structural constants, and unit weight tables follow IS 456 (Plain and Reinforced Concrete), IS 1200 (Method of Measurement of Building and Civil Engineering Works), and CPWD Schedule of Rates (DSR).
+## Pricing Structure (One-Time Payment in INR)
+- Construction Calculator Pro (44 Connected Excel Sheets): ₹299
+- Individual Companion Add-ons (Homeowner or Contractor): ₹99 each
+- 4-in-1 Homeowner Bundle (Pro + 3 Homeowner Add-ons): ₹499
+- 4-in-1 Contractor Bundle (Pro + 3 Contractor Add-ons): ₹499
+- Complete 7-in-1 Package (Pro + All 6 Add-ons): ₹699
 
----
+## Editions & Pages
+1. Choice Gateway: https://thinktools.in/p/construction-calculator-pro
+2. Homeowner Edition: https://thinktools.in/p/construction-calculator-pro/homeowner
+   - Focus: Check material quantities (cement bags, steel kg, sand, bricks, paint, tiles) and verify contractor running bills.
+   - Companion Add-ons: House Budget & Expense Tracker, Stage-wise Payment Planner, Stage-wise Quality Checklist.
+3. Contractor Edition: https://thinktools.in/p/construction-calculator-pro/contractor
+   - Focus: Prepare client quotes and BOQs in Excel with 9-city sample rates, wastage factors, and Feet/Metres toggle.
+   - Companion Add-ons: Site Expense & Profit Tracker, Labour Attendance & Weekly Wage Sheet, Payment Collection Tracker.
 
-## Detailed Product Catalog
+## 44-Sheet Workbook Architecture
+- Part 1 — Setup & Orientation: Home, Start Here, Quick Start, Quick Estimate, Setup (1-cell Feet/Metres toggle)
+- Part 2 — Quantity Takeoffs: Room Area, Earthwork, Paint & Tiles, Exterior & Roof, Concrete (IS 456), Bricks & Blocks, Plaster, Steel (IS 1786 by bar diameter 8mm–25mm), Services (Electrical & Plumbing), Doors & Windows, Additional Works (Sump, Septic Tank, Compound Wall)
+- Part 3 — Budget & Costing: Material Compare, Cost Estimate, My Extra Works, Room Costs, Stage Budget, What If
+- Part 4 — Execution & Site Control: Cash Flow, Stage Checklist, Order List, Material Received, Task Tracker, Permits
+- Part 5 — Rates & Starter Plans: Rates, Rate Sets, Rate Quotes, Assumptions, Terms & Disclaimer, Starter Plans (2BHK, 3BHK, Villa, Renovation)
+- Part 6 — Reports & Contractor Workflows: Dashboard, Client Report, Bill Check, Projects, Bids, Payments, Contacts & Vendors, Timeline, Quotation, Rate Library
 
-### 1. Construction Calculator Pro (Flagship)
-- **Slug:** `construction-calculator-pro`
-- **Pricing:**
-  - Base Package: ₹299 (Master 31-sheet calculation system + PDF guides + 7 Anti-Fear bonus templates)
-  - 4-in-1 VIP Bundle: ₹499 (Master package + all 3 Business Add-On Tools)
-- **Included Modules:**
-  1. Built-up Area & Stage-wise Cost Estimator (₹/sq.ft. budgeting)
-  2. Concrete Volume & Mix Design (M15, M20, M25, M30 cement bags, sand cft, aggregate cft, water requirement)
-  3. Steel Bar Bending Schedule (BBS) Calculator (8mm, 10mm, 12mm, 16mm, 20mm, 25mm weights and wastage factor)
-  4. Brickwork & AAC Block Estimator (Standard red bricks, fly-ash bricks, mortar ratios 1:4 and 1:6)
-  5. Plastering Estimator (Internal 12mm, External 20mm, ceiling 6mm plaster mortar quantity)
-  6. Flooring & Tiling Calculator (Vitrified tiles, ceramic, granite, marble area, skirting, adhesive/cement mortar)
-  7. Painting & Putty Estimator (Primer coats, wall putty, emulsion coats, exterior weather-coat paint)
-  8. Electrical & Plumbing Rough-in Material Estimator
-  9. Excavation & Earthwork Calculator
-  10. Contractor Rate Analysis & BOQ Generator
-
-### 2. Site Expense & Profit Tracker
-- Real-time petty cash tracking for site supervisors
-- Material purchase ledger and vendor payment status
-- Projected vs actual margin tracking
-
-### 3. Labour Attendance & Weekly Wage Sheet
-- Daily muster roll for masons, helpers, barbenders, and carpenters
-- Automated weekly wage computation including overtime hours and advance deductions
-- Exportable, printable wage receipts
-
-### 4. Payment Collection Tracker
-- Outstanding client billing tracker
-- Stage-wise milestone billing reminders
-- Pre-drafted WhatsApp reminder scripts for overdue construction payments
-
----
-
-## Technical Integration for Agents
-
-### WebMCP Tools
-ThinkTools pages register WebMCP tools via `navigator.modelContext.registerTool()`:
-- `calculate_construction_materials`: Instant material estimation given built-up area and number of floors.
-- `get_product_pricing`: Returns current SKU pricing, bundle options, and checkout URLs.
-
-### Machine-Readable Endpoints
-- **LLM Summary:** https://thinktools.in/llms.txt
-- **LLM Full Context:** https://thinktools.in/llms-full.txt
-- **MCP Server Card:** https://thinktools.in/.well-known/mcp/server-card.json
-- **Markdown Alternate:** Pass `Accept: text/markdown` to https://thinktools.in/
-- **Sitemap:** https://thinktools.in/sitemap.xml
-- **Robots Directives:** https://thinktools.in/robots.txt (Content-Signal: search=yes, ai-train=no)
-
----
-
-## Contact & Governance
-- **Publisher:** ThinkTools (Thinktools.in)
-- **Email:** support@thinktools.in / orders@thinktools.in
-- **Address:** Anna Nagar, Chennai, Tamil Nadu 600040, India
-
+## Frequently Asked Questions
+- **What software is required?** Microsoft Excel 2016 or later / Microsoft 365 (Windows or Mac). Pure .xlsx formulas, zero macros.
+- **How are files delivered?** Instant on-screen download hub + automated email delivery (.zip bundle) immediately after Razorpay payment (UPI, Cards, NetBanking).
+- **Disclaimer:** Estimation and budgeting aids only; consult a licensed structural engineer for structural design and site-specific approvals.
+- **Support:** support@thinktools.in | WhatsApp: +91 88387 42062 | Location: Chennai, India

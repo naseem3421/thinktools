@@ -5,8 +5,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Shipping & Delivery Policy — Thinktools.in",
-  description: "Instant digital shipping and delivery policy for software files, spreadsheets, and guides on Thinktools.in.",
+  title: "Shipping & Delivery Policy",
+  description: "Instant digital shipping and delivery policy for Excel workbooks and guides on ThinkTools.",
+  alternates: {
+    canonical: "/shipping-policy",
+  },
 };
 
 export default function ShippingPolicyPage() {

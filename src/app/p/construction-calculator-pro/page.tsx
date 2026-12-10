@@ -91,9 +91,15 @@ function GatewayContent() {
           {/* 2. Headline & Sub line */}
           <div className="text-center mb-4 sm:mb-6">
             <h1 className="text-[24px] min-[375px]:text-[26px] sm:text-[32px] font-black text-slate-950 leading-[1.18] tracking-tight break-words">
-              {isBundleMode
-                ? "4-in-1 Bundle: ₹499 one-time"
-                : "Know your construction cost in Excel"}
+              {isBundleMode ? (
+                "4-in-1 Bundle: ₹499 one-time"
+              ) : (
+                <>
+                  Before You Spend ₹1 on Site
+                  <br />
+                  Know Your Exact Cost in Excel.
+                </>
+              )}
             </h1>
             <p className="text-sm sm:text-base text-slate-600 mt-1.5 font-medium">
               Tap the one that fits you
@@ -166,7 +172,7 @@ function GatewayContent() {
           {/* Simple Yellow-to-Green Reassurance Strip */}
           <div className="mt-3 sm:mt-4 rounded-xl bg-emerald-50 border border-emerald-300 px-3 py-2 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center sm:text-left">
             <p className="text-[11px] sm:text-xs font-bold text-emerald-950 leading-snug">
-              No Excel skills needed — type in yellow; green stays locked
+              No Excel skills needed — type in yellow, you get the result
             </p>
             <div className="inline-flex items-center gap-1 text-[10px] font-mono shrink-0">
               <span className="px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 text-slate-950 font-bold">

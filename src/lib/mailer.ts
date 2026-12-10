@@ -146,14 +146,14 @@ export async function sendOrderDeliveryEmail({
                 ⬇️ Download Master Calculator Bundle (2.1 MB)
               </a>
               <div style="font-size: 11px; color: #64748b; margin-top: 8px;">
-                Direct offline master package (.zip) • Includes 40 sheets &amp; PDF guides
+                Direct offline master package (.zip) • Includes 44 sheets &amp; PDF guides
               </div>
             </div>
 
             <div class="package-list">
               <h4>Included in your Master Package (2.1 MB):</h4>
               <ul>
-                <li><strong>Complete 40-Sheet System (.xlsx)</strong> with all 40 calculation tabs pre-linked.</li>
+                <li><strong>Complete 44-Sheet System (.xlsx)</strong> with all 44 calculation tabs pre-linked.</li>
                 <li><strong>Master Guide (PDF)</strong> with fast-track setup and IS 456 formula rules.</li>
                 <li><strong>7 Anti-Fear Bonuses &amp; Audit Kits</strong> (Tolerance audits, milestone schedule, snag checklist).</li>
                 <li><strong>Contractor Hiring Kit &amp; Negotiation Scripts</strong> for phone, email, and WhatsApp.</li>

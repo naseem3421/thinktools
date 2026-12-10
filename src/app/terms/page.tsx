@@ -5,8 +5,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Terms of Service — Thinktools.in",
-  description: "Terms of Service governing the purchase and license of digital toolkits and spreadsheets on Thinktools.in.",
+  title: "Terms of Service",
+  description: "Terms of Service governing the purchase and license of digital toolkits and spreadsheets on ThinkTools.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {

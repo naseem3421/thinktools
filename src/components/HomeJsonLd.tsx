@@ -17,17 +17,14 @@ export default function HomeJsonLd() {
         "image": `${siteUrl}/logo-square.png`,
         "sameAs": ["https://www.instagram.com/thinktools.in"],
         "description":
-          "Publisher of practical digital products, construction calculators, and custom software and workflow solutions for Indian engineers and builders.",
+          "Publisher of practical digital products, construction calculators, and custom software and workflow solutions for Indian homeowners and builders.",
         "email": "support@thinktools.in",
-        "priceRange": "₹299 - ₹499",
+        "priceRange": "₹299 - ₹699",
         "currenciesAccepted": "INR",
         "paymentAccepted": "UPI, NetBanking, Credit Card, Debit Card",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Anna Nagar",
           "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600040",
           "addressCountry": "IN"
         },
         "foundingLocation": {
@@ -67,19 +64,21 @@ export default function HomeJsonLd() {
       {
         "@type": "Product",
         "@id": `${siteUrl}#construction-calculator-pro`,
-        "name": "Construction Calculator Pro",
+        "name": "Construction Calculator Pro (44 Connected Excel Sheets)",
         "description":
-          "An Excel-based toolkit for construction quantity estimation, cost planning, and related calculations.",
+          "44-sheet Microsoft Excel workbook for Indian residential construction quantity estimation, cost planning, contractor bill checks, and client BOQs.",
         "url": `${siteUrl}/p/construction-calculator-pro`,
-        "image": `${siteUrl}/screenshots/01_cost_estimate.png`,
+        "image": `${siteUrl}/screenshots/all_sheets/18_Cost_Estimate.png`,
         "brand": {
           "@type": "Brand",
           "name": "ThinkTools",
         },
         "offers": {
-          "@type": "Offer",
+          "@type": "AggregateOffer",
           "priceCurrency": "INR",
-          "price": "499",
+          "lowPrice": "299",
+          "highPrice": "699",
+          "offerCount": "4",
           "availability": "https://schema.org/InStock",
           "url": `${siteUrl}/p/construction-calculator-pro`,
         },

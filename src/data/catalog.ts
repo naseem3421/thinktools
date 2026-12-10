@@ -69,15 +69,15 @@ export const CATALOG_TOOLS: CatalogTool[] = [
     imageSrc: "/screenshots/01_cost_estimate.png",
     imageAlt: "Construction Calculator Pro Cost Estimate Sheet showing bill of quantities and stage budget",
     workbooksCount: 3,
-    tabsCount: 40,
+    tabsCount: 44,
     guideCount: 13,
     fileTypes: [".xlsx (Requires Microsoft Excel 2016 or later)", "13 PDF Guides & Worksheets", "7 Bonus Manuals"],
     keyFeatures: [
-      "40 Connected Worksheets: 4 Starter Plans, Room areas, concrete, steel, masonry, plaster, paint, tiles, services, Doors & Windows, and Additional Works (sump, septic, compound wall, borewell)",
+      "44 Connected Worksheets: 4 Starter Plans, Room areas, concrete, steel, masonry, plaster, paint, tiles, services, Doors & Windows, and Additional Works (sump, septic, compound wall, borewell)",
       "5-Minute Video Walkthrough: Comprehensive 300s live feature demonstration",
       "Dynamic Central Rate Master: Pre-filled sample rates for 9 Indian cities, 90-day staleness warning, and one-rate global updates",
       "Subcontractor Bill Verification Ledger: Cross-check contractor claims against drawing measurements with a 5% variance flag",
-      "Includes 40 Connected Sheets: Clean Master Template with Beginner/Pro mode, New House 30x50 Example, and Flat Renovation Example",
+      "Includes 44 Connected Sheets: Clean Master Template with Beginner/Pro mode, New House 30x50 Example, and Flat Renovation Example",
       "Dual Measurement Units: Toggle between Feet & Inches and Metric (Metres) across all sheets on a single cell"
     ],
     solvedProblems: [
@@ -198,7 +198,7 @@ export const COMPARISON_POINTS = [
 export const FAQS = [
   {
     question: "What is included in Construction Calculator Pro?",
-    answer: "You receive 40 connected Microsoft Excel (.xlsx) sheets across complete master templates and practical examples: (1) Blank Project Calculator Engine with 4 instant Starter Plans (2BHK, 3BHK, Villa, Renovation) and Beginner/Pro mode, (2) New House 30x50 Example with real-world calculations and rates, and (3) Flat Renovation Example for interior remodeling. You also receive 13 PDF implementation guides, worksheets, checklists, and 7 specialized bonus reference manuals delivered in a single compressed .zip bundle."
+    answer: "You receive 44 connected Microsoft Excel (.xlsx) sheets across complete master templates and practical examples: (1) Blank Project Calculator Engine with 4 instant Starter Plans (2BHK, 3BHK, Villa, Renovation) and Beginner/Pro mode, (2) New House 30x50 Example with real-world calculations and rates, and (3) Flat Renovation Example for interior remodeling. You also receive 13 PDF implementation guides, worksheets, checklists, and 7 specialized bonus reference manuals delivered in a single compressed .zip bundle."
   },
   {
     question: "Who is this calculator designed for?",

@@ -5,8 +5,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Privacy Policy — Thinktools.in",
-  description: "Privacy policy explaining how Thinktools.in collects, processes, and protects customer data.",
+  title: "Privacy Policy",
+  description: "Privacy policy explaining how ThinkTools collects, processes, and protects customer data.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

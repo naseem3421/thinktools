@@ -6,12 +6,12 @@ const HOMEPAGE_MARKDOWN = `# ThinkTools — Work Smarter
 > Practical engineering calculation engines, Excel construction toolkits, and custom software solutions for Indian builders, civil engineers, contractors, and creators.
 
 ## Flagship Toolkit
-### Construction Calculator Pro (40 Sheets)
-Complete civil estimation system aligned with Indian Standards (IS 456, IS 1200, CPWD).
-- **Base License:** ₹299 (Master 40-sheet calculation workbook + 4 Starter Plans + PDF quick-start guide + 7 contractor audit checklists)
-- **VIP Complete Bundle:** ₹499 (Master toolkit + Site Expense & Profit Tracker + Labour Attendance Sheet + Payment Collection Tracker)
+### Construction Calculator Pro (44 Sheets)
+Complete estimation system aligned with Indian Standards (IS 456, IS 1200, CPWD).
+- **Base License:** ₹299 (Master 44-sheet calculation workbook + 4 Starter Plans + PDF quick-start guide + 7 contractor checklists)
+- **4-in-1 Bundle:** ₹499 (Master toolkit + 3 Homeowner or 3 Contractor companion trackers; ₹699 for all 6)
 - **Product Details & Checkout:** https://thinktools.in/p/construction-calculator-pro
-- **Format:** Unlocked Microsoft Excel (.xlsx), 100% offline, zero monthly subscriptions.
+- **Format:** Microsoft Excel (.xlsx) with protected formula cells & editable yellow inputs (no password), 100% offline, zero subscriptions.
 
 ## Modules Included
 1. Stage-wise built-up area cost estimator (₹/sq.ft. budgeting)
@@ -33,7 +33,7 @@ Complete civil estimation system aligned with Indian Standards (IS 456, IS 1200,
 
 ## Company Information
 - **Publisher:** ThinkTools (Thinktools.in)
-- **Location:** Anna Nagar, Chennai, Tamil Nadu 600040, India
+- **Location:** Chennai
 - **Email:** support@thinktools.in / orders@thinktools.in
 - **About:** https://thinktools.in/about
 - **Contact:** https://thinktools.in/contact

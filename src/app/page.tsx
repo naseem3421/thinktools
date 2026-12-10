@@ -39,6 +39,7 @@ const CheckoutModal = dynamic(() => import("@/components/CheckoutModal"), {
   ssr: false,
 });
 import { PRODUCTS, HOMEOWNER_ADDON_IDS } from "@/data/products";
+import { SHOW_AGGREGATE_STATS } from "@/config/landingConfig";
 import {
   DIGITAL_PRODUCTS,
   CUSTOM_SERVICES,
@@ -180,18 +181,22 @@ export default function HomePage() {
 
             {/* Trust & Social Proof Ribbon */}
             <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-slate-600 font-medium">
-              <span className="flex items-center gap-1.5 font-bold text-slate-800">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-                <span>4.9 / 5 Rating</span>
-              </span>
-              <span className="text-slate-300 hidden sm:inline">•</span>
-              <span className="flex items-center gap-1.5 font-bold text-slate-800">
-                <span>👷 250+ Builders &amp; Homeowners Across India</span>
-              </span>
-              <span className="text-slate-300 hidden sm:inline">•</span>
+              {SHOW_AGGREGATE_STATS && (
+                <>
+                  <span className="flex items-center gap-1.5 font-bold text-slate-800">
+                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                    <span>4.9 / 5 Rating</span>
+                  </span>
+                  <span className="text-slate-300 hidden sm:inline">•</span>
+                  <span className="flex items-center gap-1.5 font-bold text-slate-800">
+                    <span>👷 250+ Builders &amp; Homeowners Across India</span>
+                  </span>
+                  <span className="text-slate-300 hidden sm:inline">•</span>
+                </>
+              )}
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>100% Unlocked Excel (Zero Macros)</span>
+                <span>Editable Yellow Inputs (Zero Macros)</span>
               </span>
             </div>
           </div>
@@ -228,7 +233,7 @@ export default function HomePage() {
                       Civil & Construction Toolkit
                     </span>
                     <span className="text-xs font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
-                      👷 Built by a Civil Engineer, 10+ Years
+                      10+ Years Building Homes
                     </span>
                     <span className="text-xs text-slate-500 font-medium font-mono">
                       v2.4 Live · Excel (.XLSX) + 13 PDFs
@@ -438,12 +443,11 @@ export default function HomePage() {
                           <span>Get Construction Pro</span>
                         </span>
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-[10px] text-amber-900/70 line-through font-mono">₹999</span>
                           <span className="font-mono font-black text-sm sm:text-base">₹299</span>
                         </div>
                       </div>
                       <p className="text-[10px] text-amber-950/80 mt-0.5 leading-tight flex items-center justify-between">
-                        <span>40-Sheet Master Suite + 13 PDFs</span>
+                        <span>44-Sheet Master Suite + 13 PDFs</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </p>
                     </button>
@@ -458,7 +462,7 @@ export default function HomePage() {
                       className="w-full p-3 rounded-xl bg-[#172033] hover:bg-slate-800 text-white shadow-md transition-all cursor-pointer block group text-left border border-slate-700 relative overflow-hidden"
                     >
                       <div className="absolute top-0 right-0 bg-[#B9F36B] text-slate-950 font-black text-[9px] uppercase px-2 py-0.5 rounded-bl-lg">
-                        BEST VALUE · SAVE ₹1,397
+                        4-IN-1 BUNDLE
                       </div>
                       <div className="flex items-center justify-between pt-1">
                         <span className="font-extrabold text-xs sm:text-sm flex items-center gap-1.5 text-white">
@@ -466,7 +470,6 @@ export default function HomePage() {
                           <span>Get 4-in-1 Bundle</span>
                         </span>
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-[10px] text-slate-400 line-through font-mono">₹1,896</span>
                           <span className="font-mono font-black text-sm sm:text-base text-[#B9F36B]">₹499</span>
                         </div>
                       </div>

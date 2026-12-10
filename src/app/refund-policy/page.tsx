@@ -5,8 +5,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Cancellation & Refund Policy — Thinktools.in",
-  description: "Digital product delivery and cancellation policy for Thinktools.in. We offer comprehensive customer and technical support to ensure your files work seamlessly.",
+  title: "Cancellation & Refund Policy",
+  description: "Digital product delivery and cancellation policy for ThinkTools. We offer customer and technical support to ensure your files work smoothly.",
+  alternates: {
+    canonical: "/refund-policy",
+  },
 };
 
 export default function RefundPolicyPage() {
@@ -79,7 +82,7 @@ export default function RefundPolicyPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
               <li>Inspect real, uncropped screenshots in our interactive <strong>Calculator Gallery</strong>.</li>
-              <li>Review the complete index of 31 worksheets, PDF implementation guides, and bonus resources.</li>
+              <li>Review the complete index of 44 worksheets, PDF implementation guides, and bonus resources.</li>
               <li>Check the detailed FAQ section addressing common questions regarding measurements and Excel compatibility.</li>
               <li>
                 If you have any questions prior to ordering, our team is happy to help via the{" "}

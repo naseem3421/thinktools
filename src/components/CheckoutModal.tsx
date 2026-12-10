@@ -415,9 +415,6 @@ export default function CheckoutModal({
             const queryParams: Record<string, string> = {
               order_id: response.razorpay_order_id,
               payment_id: response.razorpay_payment_id,
-              name: encodeURIComponent(name),
-              email: encodeURIComponent(email),
-              phone: encodeURIComponent(phone),
               amount: String(finalTotal),
               role: finalRole,
             };

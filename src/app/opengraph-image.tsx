@@ -85,7 +85,7 @@ export default async function Image() {
               lineHeight: 1.4,
             }}
           >
-            Engineered Excel suites, quantity estimators, and contractor audit kits. 100% offline, zero formulas to learn.
+            Microsoft Excel suites, quantity estimators, and site trackers. 100% offline, editable yellow inputs.
           </div>
         </div>
 
@@ -102,7 +102,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", marginRight: "32px" }}>
-            <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> 40-Tab Connected Civil Suite
+            <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> 44-Tab Connected Suite
           </div>
           <div style={{ display: "flex", alignItems: "center", marginRight: "32px" }}>
             <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> Instant Digital Delivery
@@ -111,7 +111,7 @@ export default async function Image() {
             <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> IS 456 & CPWD Compliant
           </div>
           <div style={{ display: "flex", alignItems: "center" }}>
-            <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> INR 499 One-Time
+            <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> From INR 299 One-Time
           </div>
         </div>
       </div>

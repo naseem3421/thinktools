@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
-export const alt = "Construction Calculator Pro — 40-Tab Master Civil Suite (₹299)";
+export const alt = "Construction Calculator Pro — 44-Tab Master Civil Suite (₹299)";
 export const size = {
   width: 1200,
   height: 630,
@@ -96,7 +96,7 @@ export default async function Image() {
               marginBottom: "12px",
             }}
           >
-            Flagship Engineering Suite · 100% Offline Excel
+            10+ Years Building Homes · 100% Offline Excel
           </div>
           <div
             style={{
@@ -118,7 +118,7 @@ export default async function Image() {
               lineHeight: 1.4,
             }}
           >
-            40 interconnected sheets for cement, steel, bricks, paint, tiles, foundation and contractor bill audits. 40 connected sheets + 43-page guide + 7 bonuses.
+            44 interconnected sheets for cement, steel, bricks, paint, tiles, foundation and contractor bill checks. 44 connected sheets + 43-page guide + 7 bonuses.
           </div>
         </div>
 
@@ -135,7 +135,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", marginRight: "32px" }}>
-            <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> 40 Connected Tabs
+            <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> 44 Connected Tabs
           </div>
           <div style={{ display: "flex", alignItems: "center", marginRight: "32px" }}>
             <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> IS 456 and CPWD Norms

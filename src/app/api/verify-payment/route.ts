@@ -6,7 +6,13 @@ import { PRODUCTS, ADDON_PRODUCTS } from "@/data/products";
 import { extractMetaCookies } from "@/lib/metaCapi";
 import { generateDownloadToken } from "@/lib/downloadToken";
 import { logCheckoutLead } from "@/lib/leadLog";
-import { dispatchCapiPurchaseWithIdempotency, claimEmailDelivery, claimSheetSync } from "@/lib/orderStore";
+import {
+  dispatchCapiPurchaseWithIdempotency,
+  claimEmailDelivery,
+  markEmailSent,
+  releaseEmailClaim,
+  claimSheetSync,
+} from "@/lib/orderStore";
 
 // In-memory cache of processed payment IDs to prevent duplicate fulfillment on rapid retries within the same node process
 const processedPayments = new Set<string>();
@@ -199,6 +205,7 @@ export async function POST(request: Request) {
 
     // Automatically dispatch instant digital delivery email with download links
     if (recipientEmail && shouldSendEmail) {
+      const emailKey = razorpay_order_id || razorpay_payment_id;
       sendOrderDeliveryEmail({
         toEmail: recipientEmail,
         customerName: body.customer_name || body.name || "Valued Builder",
@@ -206,9 +213,12 @@ export async function POST(request: Request) {
         paymentId: razorpay_payment_id,
         productTitle: fullOrderTitle,
         addonIds: validAddonIds,
-      }).catch((emailErr) => {
-        console.error("Async email delivery error:", emailErr);
-      });
+      })
+        .then((res) => (res.success ? markEmailSent(emailKey) : releaseEmailClaim(emailKey)))
+        .catch((emailErr) => {
+          console.error("Async email delivery error:", emailErr);
+          void releaseEmailClaim(emailKey);
+        });
     }
 
     // Single authoritative CAPI Purchase dispatch with persistent atomic idempotency

@@ -981,12 +981,12 @@ export default function CalculatorGallery({ onUnlockClick, className, price = 29
       </div>
 
       {/* Bottom Caption Bar */}
-      <div className="px-3 sm:px-3.5 py-2 sm:py-2.5 bg-slate-900/90 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
-        <div className="min-w-0">
-          <span className="text-white font-bold text-xs leading-snug block sm:inline">{currentItem.headline}</span>
+      <div className="px-3 sm:px-3.5 py-2 sm:py-2.5 bg-slate-900/90 border-t border-slate-800 flex flex-col gap-1.5 text-xs">
+        <div className="w-full min-w-0">
+          <span className="text-white font-bold text-xs leading-snug">{currentItem.headline}</span>
           <span className="text-slate-400 ml-2 hidden sm:inline text-[11px]">{currentItem.subtitle}</span>
         </div>
-        <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 min-w-0">
+        <div className="flex items-center justify-between gap-2 min-w-0">
           <span className="text-emerald-400 font-mono text-[10px] sm:text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 whitespace-normal break-words leading-snug">
             {currentItem.keyMetric}
           </span>

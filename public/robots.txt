@@ -10,6 +10,7 @@ Disallow: /p/construction-calculator-pro/download
 Content-Signal: search=yes, ai-train=no
 
 # Explicitly welcome AI Answer & Generative Search Engines (AIO / AEO / GEO)
+User-Agent: OAI-SearchBot
 User-Agent: GPTBot
 User-Agent: ChatGPT-User
 User-Agent: ClaudeBot

@@ -184,7 +184,7 @@ export const PRODUCTS: Record<string, Product> = {
     originalPrice: 999,
     currency: "INR",
     currencySymbol: "₹",
-    badge: "40 Connected Sheets · 5-Min Demo · 2 Finished Examples · 13 PDF Guides · 7 Bonuses",
+    badge: "44 Connected Sheets · 5-Min Demo · 2 Finished Examples · 13 PDF Guides · 7 Bonuses",
     unitsSupported: [
       "Feet & Inches (Indian Construction Practice)",
       "Metres & Millimetres (Metric Units)"
@@ -851,7 +851,7 @@ export const PRODUCTS: Record<string, Product> = {
     faqs: [
       {
         question: "What is included in the package?",
-        answer: "You receive 40 connected Excel sheets across master templates and finished examples (Blank Project Engine with 4 Starter Plans, New House 30x50 Example, and Flat Renovation Example), plus 13 PDF implementation guides, worksheets, checklists, negotiation scripts, and 7 specialized bonus kits."
+        answer: "You receive 44 connected Excel sheets across master templates and finished examples (Blank Project Engine with 4 Starter Plans, New House 30x50 Example, and Flat Renovation Example), plus 13 PDF implementation guides, worksheets, checklists, negotiation scripts, and 7 specialized bonus kits."
       },
       {
         question: "Can I use this for flat, apartment, or room renovations?",
@@ -863,7 +863,7 @@ export const PRODUCTS: Record<string, Product> = {
       },
       {
         question: "Can I enter my local city rates for cement, steel and sand?",
-        answer: "Yes, absolutely! Sheet #26 is the 'Rates' tab. You can select pre-filled sample rates for 9 major Indian cities to get started, or overwrite with your own supplier quotes. All 40 sheets, cost estimate, cash flow, and client reports update in real time. It even includes a 90-day rate staleness warning."
+        answer: "Yes! Sheet #29 is the 'Rates' tab. You can select pre-filled sample rates for 9 major Indian cities to get started, or overwrite with your own supplier quotes. All 44 sheets, cost estimate, cash flow, and client reports update in real time. It even includes a 90-day rate staleness warning."
       },
       {
         question: "How does the 'Bill Check' tab help review contractor claims?",
@@ -871,7 +871,7 @@ export const PRODUCTS: Record<string, Product> = {
       },
       {
         question: "How does the digital delivery work?",
-        answer: "This is an instant digital product. Immediately after completing checkout, you will receive on-screen download links for all 40 Excel sheets and all 13 PDF guides, along with an automated email backup confirmation."
+        answer: "This is an instant digital product. Immediately after completing checkout, you will receive on-screen download links for all 44 Excel sheets and all 13 PDF guides, along with an automated email backup confirmation."
       },
       {
         question: "Are there any recurring monthly charges?",
@@ -1013,7 +1013,7 @@ export const PRODUCTS: Record<string, Product> = {
       {
         stepNumber: 1,
         action: "Inspect the Finished Example",
-        details: "Open the new-build example file (30x50 House Example) to see how a completed project looks with all 40 tabs linked.",
+        details: "Open the new-build example file (30x50 House Example) to see how a completed project looks with all 44 tabs linked.",
         fileOrGuide: "Construction_Calculator_Pro_EXAMPLE_filled.xlsx"
       },
       {

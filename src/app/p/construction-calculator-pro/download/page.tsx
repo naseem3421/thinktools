@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useRef } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -24,17 +24,55 @@ import { ADDON_PRODUCTS, AddonProduct } from "@/data/products";
 function DownloadContent() {
   const searchParams = useSearchParams();
   const rawOrderId = searchParams.get("order_id");
-  const orderId = rawOrderId || "";
-  const name = searchParams.get("name") || "";
-  const email = searchParams.get("email") || "";
+  const urlOrderId = rawOrderId || "";
   const addonsParam = searchParams.get("addons") || "";
   const token = searchParams.get("token") || "";
   const amountParam = searchParams.get("amount") || "";
-  const decodedEmail = email ? decodeURIComponent(email) : "";
-  const decodedName = name ? decodeURIComponent(name) : "";
 
-  // Strictly require a signed download token (no order_id-only bypass)
-  const isAuthorized = Boolean(token);
+  const [verifyState, setVerifyState] = useState<"checking" | "verified" | "invalid">(
+    token ? "checking" : "invalid"
+  );
+  const [verifiedOrderId, setVerifiedOrderId] = useState<string>(urlOrderId);
+  const [verifiedAddonIds, setVerifiedAddonIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!token) {
+      setVerifyState("invalid");
+      return;
+    }
+    let cancelled = false;
+    fetch(`/api/verify-token?token=${encodeURIComponent(token)}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (cancelled) return;
+        if (data?.valid) {
+          setVerifiedOrderId(String(data.order_id || urlOrderId || ""));
+          setVerifiedAddonIds(Array.isArray(data.addon_ids) ? data.addon_ids : []);
+          setVerifyState("verified");
+        } else {
+          setVerifyState("invalid");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setVerifyState("invalid");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [token, urlOrderId]);
+
+  const orderId = verifiedOrderId || urlOrderId;
+
+  // Strictly require server-verified download token before showing downloads or firing Purchase
+  const isAuthorized = verifyState === "verified";
+
+  if (verifyState === "checking") {
+    return (
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center text-slate-600 text-sm">
+        Verifying your purchase...
+      </div>
+    );
+  }
 
   // If unauthorized, render the verification-required block immediately
   if (!isAuthorized) {
@@ -104,12 +142,15 @@ function DownloadContent() {
   // Authorized path: Construct download URLs with signed token
   const mainDownloadUrl = `/api/download?file=main&token=${encodeURIComponent(token)}${orderId ? `&order_id=${encodeURIComponent(orderId)}` : ""}`;
 
-  const purchasedAddons: AddonProduct[] = addonsParam
-    ? addonsParam
-        .split(",")
-        .map((id) => ADDON_PRODUCTS[id.trim()])
-        .filter(Boolean)
+  const effectiveAddonIds = verifiedAddonIds.length > 0
+    ? verifiedAddonIds
+    : addonsParam
+    ? addonsParam.split(",").map((id) => id.trim()).filter(Boolean)
     : [];
+
+  const purchasedAddons: AddonProduct[] = effectiveAddonIds
+    .map((id) => ADDON_PRODUCTS[id])
+    .filter(Boolean);
 
   // Compute authoritative order value
   const rawAmount = parseFloat(amountParam);
@@ -120,11 +161,11 @@ function DownloadContent() {
   const purchaseValue = !isNaN(rawAmount) && rawAmount > 0 ? rawAmount : defaultAmount;
 
   // Exactly ONE browser-side Purchase event with matching eventID = "purchase_" + orderId
-  // Protected against reloads and back-navigation with sessionStorage + localStorage guards
+  // Fired ONLY when server-verified token is confirmed; protected against reloads
   const purchaseFiredRef = useRef(false);
 
   useEffect(() => {
-    // Only fire for real orders, not fallback placeholders
+    if (verifyState !== "verified") return;
     if (!orderId || orderId === "TT-839201") return;
     if (purchaseFiredRef.current) return;
 
@@ -187,12 +228,11 @@ function DownloadContent() {
         ],
       });
     }
-  }, [orderId, purchaseValue, addonsParam]);
+  }, [verifyState, orderId, purchaseValue, addonsParam]);
 
-  const displayGreeting = decodedName || "Valued Builder";
-  const displayEmail = decodedEmail || "your registered email address";
-  const isGmail = displayEmail.toLowerCase().includes("@gmail.com");
-  const emailClientUrl = isGmail ? "https://mail.google.com/mail/u/0/#search/thinktools" : `mailto:`;
+  const displayGreeting = "Valued Builder";
+  const displayEmail = "your registered email address";
+  const emailClientUrl = "mailto:";
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
@@ -286,7 +326,7 @@ function DownloadContent() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/20 transition-all cursor-pointer"
               >
                 <Mail className="w-4 h-4 text-amber-400" />
-                <span>{isGmail ? "Open Gmail" : "Open Email"}</span>
+                <span>Open Email</span>
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
               </a>
             </div>

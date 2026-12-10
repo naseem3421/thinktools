@@ -17,6 +17,7 @@ export interface OrderRecord {
   capi_sent_at?: number;
   email_sent?: boolean;
   email_sent_at?: number;
+  email_sending_until?: number;
   sheet_synced?: boolean;
   sheet_synced_at?: number;
   created_at: number;
@@ -295,12 +296,12 @@ export async function claimEmailDelivery(
       });
     }
 
-    if (order.email_sent) {
-      return false; // Already sent by another thread/webhook
+    if (order.email_sent || (order.email_sending_until && Date.now() < order.email_sending_until)) {
+      return false; // Already sent or currently being sent by another thread/webhook
     }
 
-    order.email_sent = true;
-    order.email_sent_at = Date.now();
+    // Hold a 2-minute in-flight claim lock; email_sent is marked true only after send succeeds
+    order.email_sending_until = Date.now() + 120000;
     order.status = "paid";
     if (details?.paymentId) order.payment_id = details.paymentId;
     if (details?.email) order.recipient_email = details.email;
@@ -313,6 +314,48 @@ export async function claimEmailDelivery(
     return true; // Claimed successfully
   } finally {
     releaseLock(safeId);
+  }
+}
+
+export async function markEmailSent(orderId: string): Promise<void> {
+  const safeId = orderId ? orderId.replace(/[^a-zA-Z0-9_-]/g, "") : "";
+  if (!safeId) return;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    if (acquireLock(safeId)) {
+      try {
+        const order = getOrder(safeId);
+        if (order) {
+          order.email_sent = true;
+          order.email_sent_at = Date.now();
+          order.email_sending_until = undefined;
+          saveOrder(order);
+        }
+      } finally {
+        releaseLock(safeId);
+      }
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 80 * (attempt + 1)));
+  }
+}
+
+export async function releaseEmailClaim(orderId: string): Promise<void> {
+  const safeId = orderId ? orderId.replace(/[^a-zA-Z0-9_-]/g, "") : "";
+  if (!safeId) return;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    if (acquireLock(safeId)) {
+      try {
+        const order = getOrder(safeId);
+        if (order && !order.email_sent) {
+          order.email_sending_until = undefined;
+          saveOrder(order);
+        }
+      } finally {
+        releaseLock(safeId);
+      }
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 80 * (attempt + 1)));
   }
 }
 

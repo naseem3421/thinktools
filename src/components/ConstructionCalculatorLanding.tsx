@@ -467,7 +467,7 @@ export default function ConstructionCalculatorLanding({
           },
           {
             q: "I don't know Excel formulas — will I break anything?",
-            a: "No. All formulas stay locked in green cells. You only type dimensions and local rates into the yellow input cells, or pick one of the 4 Starter Plans (2BHK, 3BHK, Villa, Renovation).",
+            a: "No. All formula cells are protected by default in green cells (with no password if you ever want to unprotect them). You only type dimensions and local rates into the yellow input cells, or pick one of the 4 Starter Plans (2BHK, 3BHK, Villa, Renovation).",
           },
           {
             q: "Does this cover flat renovation, tiles, and painting too?",
@@ -512,7 +512,7 @@ export default function ConstructionCalculatorLanding({
     },
     {
       q: "Is it a one-time payment or a monthly subscription?",
-      a: "One-time payment of ₹299 (or ₹499 for the 4-in-1 bundle). Zero monthly or yearly fees — you own the unlocked Excel files forever.",
+      a: "One-time payment of ₹299 (or ₹499 for the 4-in-1 bundle). Zero monthly or yearly fees — formula cells stay protected while yellow input cells stay unlocked (no password, so you can unprotect any sheet in Excel if needed).",
     },
   ];
 
@@ -545,7 +545,7 @@ export default function ConstructionCalculatorLanding({
                 <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-amber-400/10 to-amber-500/20 border-2 border-amber-500/70 text-xs text-slate-900 shadow-xs">
                   <span className="flex items-center gap-1.5 font-black text-amber-950 uppercase tracking-wide text-[11px] sm:text-xs">
                     <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse inline-block" />
-                    👷 Built by a Senior Civil Engineer • 10+ Years On-Site Experience
+                    10+ Years Building Homes • Practical Site Estimator
                   </span>
                   <span className="text-amber-400 font-bold hidden sm:inline">•</span>
                   <span className="font-bold text-slate-800 text-[11px] sm:text-xs">
@@ -600,14 +600,14 @@ export default function ConstructionCalculatorLanding({
                   <h1 className="text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-950 tracking-tight leading-[1.15]">
                     Building Your Own House?{" "}
                     <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 bg-clip-text text-transparent block mt-1 text-lg min-[380px]:text-xl sm:text-2xl lg:text-3xl">
-                      Know Exact Material Costs, Check Contractor Bills &amp; Stop Overcharging.
+                      Check Material Quantities and Contractor Bills in Excel.
                     </span>
                   </h1>
                 ) : (
                   <h1 className="text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-950 tracking-tight leading-[1.15]">
                     Civil Contractor or Builder?{" "}
                     <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 bg-clip-text text-transparent block mt-1 text-lg min-[380px]:text-xl sm:text-2xl lg:text-3xl">
-                      Make Neat Client Quotes &amp; BOQs in 15 Minutes Without Losing Profit.
+                      Make Client Quotes and BOQs in Excel.
                     </span>
                   </h1>
                 )}
@@ -688,7 +688,7 @@ export default function ConstructionCalculatorLanding({
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                   <p className="text-xs text-slate-600 leading-snug">
-                    One-time payment · Works only in <strong>Microsoft Excel</strong> · {BUYERS_COUNT} buyers · Sales are final
+                    One-time payment · Works only in <strong>Microsoft Excel</strong>{SHOW_AGGREGATE_STATS ? ` · ${BUYERS_COUNT} buyers` : ""} · Sales are final
                   </p>
                 </div>
 
@@ -712,7 +712,7 @@ export default function ConstructionCalculatorLanding({
                   <div className="mb-2.5 flex items-center justify-between text-xs px-1">
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[11px] shadow-sm">
                       <BadgeCheck className="w-4 h-4 stroke-[2.5]" />
-                      <span>BUILT BY A CIVIL ENGINEER • UNLOCKED EXCEL</span>
+                      <span>10+ YEARS BUILDING HOMES • EDITABLE INPUTS</span>
                     </div>
                     <span className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5 text-amber-600" />

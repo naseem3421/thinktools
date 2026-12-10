@@ -6,6 +6,8 @@ import { PRODUCTS, ADDON_PRODUCTS } from "@/data/products";
 import { logCheckoutLead } from "@/lib/leadLog";
 import {
   claimEmailDelivery,
+  markEmailSent,
+  releaseEmailClaim,
   claimSheetSync,
   dispatchCapiPurchaseWithIdempotency,
 } from "@/lib/orderStore";
@@ -211,7 +213,7 @@ export async function POST(request: Request) {
     if (shouldSendEmail && customerEmail) {
       console.log(`[Razorpay Webhook] Dispathing automated delivery email to: ${customerEmail} (Order: ${primaryKey})`);
       try {
-        await sendOrderDeliveryEmail({
+        const emailResult = await sendOrderDeliveryEmail({
           toEmail: customerEmail,
           customerName,
           orderId: primaryKey,
@@ -219,8 +221,15 @@ export async function POST(request: Request) {
           productTitle: fullOrderTitle,
           addonIds: validAddonIds,
         });
-        console.log(`[Razorpay Webhook] Delivery email sent successfully to ${customerEmail}`);
+        if (emailResult.success) {
+          await markEmailSent(primaryKey);
+          console.log(`[Razorpay Webhook] Delivery email sent successfully to ${customerEmail}`);
+        } else {
+          await releaseEmailClaim(primaryKey);
+          console.error(`[Razorpay Webhook] Email dispatch failed for ${customerEmail}:`, emailResult.message);
+        }
       } catch (emailErr) {
+        await releaseEmailClaim(primaryKey);
         console.error(`[Razorpay Webhook] Email dispatch error for ${customerEmail}:`, emailErr);
       }
     } else {
