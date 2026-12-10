@@ -40,49 +40,40 @@ export default function CookieBanner() {
     <div
       role="region"
       aria-label="Cookie consent banner"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-40 p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white border border-slate-700/80 shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 font-sans"
+      className="fixed bottom-2 left-2 right-2 sm:bottom-4 sm:left-auto sm:right-6 sm:max-w-md z-40 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-900/95 backdrop-blur-md text-white border border-slate-700/80 shadow-xl animate-in fade-in slide-in-from-bottom-2 duration-300 font-sans"
     >
-      <div className="flex items-start gap-3">
-        <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-          <Cookie className="w-4 h-4" />
-        </div>
-
-        <div className="flex-1 space-y-2">
-          <p className="text-xs text-slate-200 leading-relaxed">
-            We use essential cookies and anonymous analytics to ensure secure checkout, fast digital file delivery, and reliable performance. Learn more in our{" "}
+      <div className="flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <Cookie className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <p className="text-[11px] sm:text-xs text-slate-200 truncate sm:whitespace-normal">
+            We use cookies for checkout &amp; analytics.{" "}
             <Link
               href="/privacy-policy"
               className="text-amber-400 underline underline-offset-2 hover:text-amber-300 font-semibold"
             >
-              Privacy Policy
+              Policy
             </Link>
-            .
           </p>
-
-          <div className="flex items-center gap-2 pt-1">
-            <button
-              onClick={handleAccept}
-              className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
-            >
-              <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span>Got it</span>
-            </button>
-            <button
-              onClick={handleDismiss}
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs cursor-pointer transition-colors"
-            >
-              Close
-            </button>
-          </div>
         </div>
 
-        <button
-          onClick={handleDismiss}
-          aria-label="Close cookie banner"
-          className="text-slate-400 hover:text-white transition-colors cursor-pointer p-1 rounded-lg hover:bg-slate-800"
-        >
-          <X className="w-4 h-4" />
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleAccept}
+            className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] flex items-center gap-1 cursor-pointer transition-colors"
+          >
+            <Check className="w-3 h-3 stroke-[2.5]" />
+            <span>OK</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleDismiss}
+            aria-label="Close cookie banner"
+            className="text-slate-400 hover:text-white transition-colors cursor-pointer p-1 rounded-lg hover:bg-slate-800"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     </div>
   );

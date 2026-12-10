@@ -445,6 +445,18 @@ export default function ConstructionCalculatorLanding({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Pre-select that side's 3 add-ons and open checkout (total ₹499) when ?bundle=true
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("bundle") === "true") {
+      setSelectedAddonIds(
+        role === "contractor" ? CONTRACTOR_ADDON_IDS : HOMEOWNER_ADDON_IDS
+      );
+      setIsCheckoutOpen(true);
+    }
+  }, [role]);
+
   const buildersAskUs =
     role === "homeowner"
       ? [

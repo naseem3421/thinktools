@@ -34,6 +34,10 @@ import { CALCULATOR_SCREENSHOTS } from "@/components/CalculatorGallery";
 const ReelPreviewModal = dynamic(() => import("@/components/ReelPreviewModal"), {
   ssr: false,
 });
+const CheckoutModal = dynamic(() => import("@/components/CheckoutModal"), {
+  ssr: false,
+});
+import { PRODUCTS, HOMEOWNER_ADDON_IDS } from "@/data/products";
 import {
   DIGITAL_PRODUCTS,
   CUSTOM_SERVICES,
@@ -46,6 +50,8 @@ export default function HomePage() {
   const [isDiscussionOpen, setIsDiscussionOpen] = useState<boolean>(false);
   const [discussionTopic, setDiscussionTopic] = useState<string>("Custom Calculator Development");
   const [isChecklistOpen, setIsChecklistOpen] = useState<boolean>(false);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState<boolean>(false);
+  const [checkoutAddons, setCheckoutAddons] = useState<string[]>([]);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [isReelModalOpen, setIsReelModalOpen] = useState<boolean>(false);
@@ -405,8 +411,12 @@ export default function HomePage() {
                   {/* Choice Buttons for ₹299 vs ₹499 */}
                   <div className="space-y-2.5">
                     {/* Primary Option: 40-Sheet Calculator Pro (₹299) */}
-                    <Link
-                      href="/p/construction-calculator-pro"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCheckoutAddons([]);
+                        setIsCheckoutOpen(true);
+                      }}
                       className="w-full p-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all cursor-pointer block group text-left border border-amber-400"
                     >
                       <div className="flex items-center justify-between">
@@ -422,11 +432,15 @@ export default function HomePage() {
                         <span>40-Sheet Master Suite + 13 PDFs</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </p>
-                    </Link>
+                    </button>
 
                     {/* Best Value Option: 4-in-1 Complete Bundle (₹499) */}
-                    <Link
-                      href="/p/construction-calculator-pro?bundle=true"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCheckoutAddons(HOMEOWNER_ADDON_IDS);
+                        setIsCheckoutOpen(true);
+                      }}
                       className="w-full p-3 rounded-xl bg-[#172033] hover:bg-slate-800 text-white shadow-md transition-all cursor-pointer block group text-left border border-slate-700 relative overflow-hidden"
                     >
                       <div className="absolute top-0 right-0 bg-[#B9F36B] text-slate-950 font-black text-[9px] uppercase px-2 py-0.5 rounded-bl-lg">
@@ -446,7 +460,7 @@ export default function HomePage() {
                         <span>Includes Main Suite + 3 Site Trackers</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#B9F36B] group-hover:translate-x-0.5 transition-transform" />
                       </p>
-                    </Link>
+                    </button>
 
                     {/* Watch 5-Minute Demo Button */}
                     <button
@@ -466,7 +480,7 @@ export default function HomePage() {
 
                     {/* Preview Gallery Link */}
                     <Link
-                      href="/p/construction-calculator-pro#calculator-gallery"
+                      href="/p/construction-calculator-pro/homeowner#calculator-gallery"
                       className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium text-[11px] transition-colors whitespace-nowrap"
                     >
                       <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -996,7 +1010,23 @@ export default function HomePage() {
         selectedAddonIds={[]}
         onToggleAddon={() => {}}
         onOpenCheckout={() => {
-          window.location.href = "/p/construction-calculator-pro";
+          setIsReelModalOpen(false);
+          setCheckoutAddons([]);
+          setIsCheckoutOpen(true);
+        }}
+      />
+
+      {/* Direct 2-Step Checkout Modal */}
+      <CheckoutModal
+        product={PRODUCTS["construction-calculator-pro"]}
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        selectedAddonIds={checkoutAddons}
+        targetAudience="neutral"
+        allowRoleSwitch={true}
+        onWatchDemo={(addonId) => {
+          setIsCheckoutOpen(false);
+          openReel(addonId);
         }}
       />
     </div>

@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { X, Lock, Check, AlertCircle, ShieldCheck, Sparkles, Play } from "lucide-react";
+import { X, Lock, Check, AlertCircle, ShieldCheck, Sparkles, Play, ArrowLeft, ArrowRight } from "lucide-react";
 import { Product, ADDON_PRODUCTS, AddonProduct, HOMEOWNER_ADDON_IDS, CONTRACTOR_ADDON_IDS, REEL_VIDEOS } from "@/data/products";
 import { trackEvent } from "@/components/TrackingScripts";
 import { rememberCustomer } from "@/lib/visitorIdentity";
@@ -17,7 +17,7 @@ interface CheckoutModalProps {
   onToggleAddon?: (id: string) => void;
   onToggleBundle?: () => void;
   onWatchDemo?: (addonId: string) => void;
-  targetAudience?: "homeowner" | "contractor";
+  targetAudience?: "homeowner" | "contractor" | "neutral";
   allowRoleSwitch?: boolean;
 }
 
@@ -93,73 +93,97 @@ export default function CheckoutModal({
   allowRoleSwitch = true,
 }: CheckoutModalProps) {
   const router = useRouter();
-  const [activeRole, setActiveRole] = useState<"homeowner" | "contractor" | "all">(targetAudience);
+  const [step, setStep] = useState<1 | 2>(1);
+  const [activeRole, setActiveRole] = useState<"homeowner" | "contractor" | "all" | "neutral">(targetAudience);
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
   const [agreeTerms, setAgreeTerms] = useState<boolean>(true);
   const [validationError, setValidationError] = useState<string>("");
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
+  const pushedStep2Ref = useRef<boolean>(false);
+  const leadIdRef = useRef<string>("");
 
   const ALL_ADDON_IDS = Array.from(new Set([...HOMEOWNER_ADDON_IDS, ...CONTRACTOR_ADDON_IDS]));
 
   useEffect(() => {
-    setActiveRole(targetAudience);
+    if (isOpen) {
+      setStep(1);
+      setValidationError("");
+      setActiveRole(targetAudience);
+      pushedStep2Ref.current = false;
+      leadIdRef.current = `lead_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      void loadRazorpayScript();
+    }
   }, [targetAudience, isOpen]);
 
-  // Filter addons according to the selected persona or complete 6-addon package
+  useEffect(() => {
+    if (!isOpen || step !== 2) return;
+    const handlePopState = () => {
+      pushedStep2Ref.current = false;
+      setValidationError("");
+      setStep(1);
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [isOpen, step]);
+
+  // Filter addons according to the selected tab (Homeowner, Contractor, or All 6)
   const relevantAddonIds =
     activeRole === "all"
       ? ALL_ADDON_IDS
       : activeRole === "contractor"
       ? CONTRACTOR_ADDON_IDS
-      : HOMEOWNER_ADDON_IDS;
+      : activeRole === "homeowner"
+      ? HOMEOWNER_ADDON_IDS
+      : [];
   const availableAddons: AddonProduct[] = relevantAddonIds
     .map((id) => ADDON_PRODUCTS[id])
     .filter(Boolean);
 
-  // Local state synced with props to allow interactive toggling inside the modal
+  // Modal checkout cart synced from parent selectedAddonIds whenever modal opens
   const [internalAddonIds, setInternalAddonIds] = useState<string[]>(selectedAddonIds);
 
   useEffect(() => {
-    setInternalAddonIds(selectedAddonIds);
-  }, [selectedAddonIds, isOpen]);
+    if (isOpen) {
+      if (selectedAddonIds.length > 0) {
+        setInternalAddonIds(selectedAddonIds);
+      } else if (targetAudience === "homeowner") {
+        setInternalAddonIds(HOMEOWNER_ADDON_IDS);
+      } else if (targetAudience === "contractor") {
+        setInternalAddonIds(CONTRACTOR_ADDON_IDS);
+      } else {
+        setInternalAddonIds([]);
+      }
+    }
+  }, [selectedAddonIds, targetAudience, isOpen]);
 
-  const isSwitchedRole = activeRole !== targetAudience;
-  const activeAddonIds = !isSwitchedRole && onToggleAddon ? selectedAddonIds : internalAddonIds;
+  const activeAddonIds = internalAddonIds;
 
   const handleToggleAddon = (id: string) => {
-    if (!isSwitchedRole && onToggleAddon) {
-      onToggleAddon(id);
-    } else {
-      setInternalAddonIds((prev) =>
-        prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-      );
-    }
+    setInternalAddonIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
   };
 
-  const handleToggleBundle = () => {
-    if (!isSwitchedRole && onToggleBundle) {
-      onToggleBundle();
+  const handleToggleTabBundle = () => {
+    const allTabSelected = relevantAddonIds.every((id) => activeAddonIds.includes(id));
+    if (allTabSelected) {
+      setInternalAddonIds((prev) => prev.filter((id) => !relevantAddonIds.includes(id)));
     } else {
-      setInternalAddonIds((prev) =>
-        prev.length >= relevantAddonIds.length ? [] : relevantAddonIds
-      );
+      setInternalAddonIds((prev) => Array.from(new Set([...prev, ...relevantAddonIds])));
     }
   };
 
   const handleSwitchRole = (nextRole: "homeowner" | "contractor" | "all") => {
-    if (nextRole === activeRole) return;
-    if (nextRole === "all") {
-      setActiveRole("all");
-      setInternalAddonIds(ALL_ADDON_IDS);
-      return;
-    }
-    const wasBundle = activeAddonIds.length >= 3;
-    const nextRoleAddons =
-      nextRole === "contractor" ? CONTRACTOR_ADDON_IDS : HOMEOWNER_ADDON_IDS;
     setActiveRole(nextRole);
-    setInternalAddonIds(wasBundle ? nextRoleAddons : []);
+    if (nextRole === "all") {
+      setInternalAddonIds(ALL_ADDON_IDS);
+    } else if (nextRole === "contractor") {
+      setInternalAddonIds(CONTRACTOR_ADDON_IDS);
+    } else {
+      setInternalAddonIds(HOMEOWNER_ADDON_IDS);
+    }
   };
 
   // Authoritatively compute total with selected add-ons and bundle discount
@@ -171,11 +195,27 @@ export default function CheckoutModal({
   const isBundleApplied = (activeAddonIds || []).length >= 3;
   const bundleDiscount = isCompleteBundle ? 194 : isBundleApplied ? 97 : 0;
   const grandTotal = product.price + addonsSubtotal - bundleDiscount;
-  const amountInPaise = Math.round(grandTotal * 100);
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleBackToStep1 = () => {
+    setValidationError("");
+    if (pushedStep2Ref.current && typeof window !== "undefined") {
+      window.history.back();
+    } else {
+      setStep(1);
+    }
+  };
+
+  const handleCloseModal = () => {
+    if (pushedStep2Ref.current && typeof window !== "undefined") {
+      pushedStep2Ref.current = false;
+      window.history.back();
+    }
+    onClose();
+  };
+
+  const handleNextStep = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
       setValidationError("Please enter your full name.");
@@ -189,6 +229,66 @@ export default function CheckoutModal({
       setValidationError("Please accept the terms and refund policy to proceed.");
       return;
     }
+
+    setValidationError("");
+    void rememberCustomer({ email, phone, name });
+
+    // Save lead to Google Sheet immediately on Proceed so Step-2 drop-offs can be followed up
+    if (leadIdRef.current) {
+      void fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          leadId: leadIdRef.current,
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          product: product.title,
+          amountInr: grandTotal,
+          note: "Step 1 Proceed",
+        }),
+      }).catch(() => {});
+    }
+
+    if (!pushedStep2Ref.current && typeof window !== "undefined") {
+      window.history.pushState({ thinktoolsCheckoutStep: 2 }, "");
+      pushedStep2Ref.current = true;
+    }
+    setStep(2);
+  };
+
+  const startPayment = async (addonIdsOverride?: string[]) => {
+    const finalAddonIds = addonIdsOverride ?? activeAddonIds;
+    if (addonIdsOverride) {
+      setInternalAddonIds(addonIdsOverride);
+    }
+
+    if (!name.trim()) {
+      setStep(1);
+      setValidationError("Please enter your full name.");
+      return;
+    }
+    if (!email.trim() || !email.includes("@")) {
+      setStep(1);
+      setValidationError("Please enter a valid email address.");
+      return;
+    }
+    if (!agreeTerms) {
+      setStep(1);
+      setValidationError("Please accept the terms and refund policy to proceed.");
+      return;
+    }
+
+    const finalAddons: AddonProduct[] = finalAddonIds
+      .map((id) => ADDON_PRODUCTS[id])
+      .filter(Boolean);
+    const finalSubtotal = finalAddons.reduce((sum, item) => sum + item.price, 0);
+    const finalDiscount =
+      finalAddonIds.length >= 6 ? 194 : finalAddonIds.length >= 3 ? 97 : 0;
+    const finalTotal = product.price + finalSubtotal - finalDiscount;
+    const finalAmountInPaise = Math.round(finalTotal * 100);
+    const finalRole =
+      finalAddonIds.length >= 6 ? "all" : activeRole;
 
     setValidationError("");
     setIsProcessing(true);
@@ -208,21 +308,21 @@ export default function CheckoutModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          amount: amountInPaise,
+          amount: finalAmountInPaise,
           currency: "INR",
           receipt: `rcpt_${product.slug.slice(0, 20)}_${Date.now()}`,
           product_slug: product.slug,
-          addon_ids: activeAddonIds,
+          addon_ids: finalAddonIds,
           notes: {
             product_id: product.id,
             product_slug: product.slug,
             product_title: product.title,
-            addon_ids: activeAddonIds.join(","),
+            addon_ids: finalAddonIds.join(","),
             customer_name: name.trim(),
             customer_email: email.trim(),
             customer_phone: phone.trim(),
-            role: activeRole,
-            target_audience: activeRole,
+            role: finalRole,
+            target_audience: finalRole,
           },
         }),
       });
@@ -233,17 +333,17 @@ export default function CheckoutModal({
       }
 
       // Track InitiateCheckout with matching CAPI deduplication key (order.id)
-      const fullOrderTitle = selectedAddons.length
-        ? `${product.title} + ${selectedAddons.length} Add-on${selectedAddons.length > 1 ? "s" : ""}`
+      const fullOrderTitle = finalAddons.length
+        ? `${product.title} + ${finalAddons.length} Add-on${finalAddons.length > 1 ? "s" : ""}`
         : product.title;
 
       trackEvent(
         "InitiateCheckout",
         {
           content_name: fullOrderTitle,
-          content_ids: [product.id, ...activeAddonIds],
+          content_ids: [product.id, ...finalAddonIds],
           content_type: "product",
-          value: grandTotal,
+          value: finalTotal,
           currency: "INR",
         },
         { eventID: orderData.order_id }
@@ -296,9 +396,9 @@ export default function CheckoutModal({
                 product_id: product.id,
                 product_slug: product.slug,
                 product_title: product.title,
-                addon_ids: activeAddonIds,
-                amount: amountInPaise,
-                role: activeRole,
+                addon_ids: finalAddonIds,
+                amount: finalAmountInPaise,
+                role: finalRole,
               }),
             });
 
@@ -318,14 +418,14 @@ export default function CheckoutModal({
               name: encodeURIComponent(name),
               email: encodeURIComponent(email),
               phone: encodeURIComponent(phone),
-              amount: String(grandTotal),
-              role: activeRole,
+              amount: String(finalTotal),
+              role: finalRole,
             };
             if (verifyData.download_token) {
               queryParams.token = verifyData.download_token;
             }
-            if (activeAddonIds.length > 0) {
-              queryParams.addons = activeAddonIds.join(",");
+            if (finalAddonIds.length > 0) {
+              queryParams.addons = finalAddonIds.join(",");
             }
             const query = new URLSearchParams(queryParams);
             const downloadPath = product.slug.includes("diwali")
@@ -368,386 +468,365 @@ export default function CheckoutModal({
     }
   };
 
+  const allTabSelected = relevantAddonIds.every((id) => activeAddonIds.includes(id));
+
   return (
-    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-4 md:p-6 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-[#0b0f14] border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-2 sm:my-auto max-h-[96vh] flex flex-col text-slate-100 font-sans">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#0b0f14] border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-2 sm:my-auto max-h-[96vh] flex flex-col text-slate-100 font-sans">
         {/* Close Button */}
         <button
-          onClick={onClose}
-          className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
+          type="button"
+          onClick={handleCloseModal}
+          aria-label="Close checkout"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Modal Top Header */}
-        <div className="pt-3 sm:pt-4 pb-1 sm:pb-2 text-center px-4 shrink-0">
-          <span className="text-amber-400 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase inline-flex items-center gap-1.5">
-            <span className="w-2.5 sm:w-4 h-0.5 bg-amber-400 inline-block" />
-            SECURE INSTANT CHECKOUT
-            <span className="w-2.5 sm:w-4 h-0.5 bg-amber-400 inline-block" />
+        <div className="pt-4 pb-3 px-4 sm:px-6 text-center border-b border-slate-800/80 shrink-0">
+          <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full">
+            <span>Step {step} of 2</span>
+            <span>•</span>
+            <span>{step === 1 ? "Your Details" : "Popular Add-ons (Optional)"}</span>
           </span>
-          <h2 className="text-base sm:text-2xl font-black text-white mt-0.5 tracking-tight">
-            Pay once. Download instantly.
+          <h2 className="text-lg sm:text-xl font-black text-white mt-1.5 tracking-tight">
+            {step === 1 ? "Pay once. Download instantly." : "Most Buyers Add These"}
           </h2>
-
-          {/* Highlighted Role Switcher across all Checkout flows */}
-          {allowRoleSwitch && (
-            <div className="mt-2 pt-2 border-t border-slate-800/80 flex flex-col items-center gap-1.5">
-              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
-                <span>Compare Editions: Switch Checkout Below</span>
-              </span>
-              <div className="w-full max-w-md grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-inner">
-                <button
-                  type="button"
-                  onClick={() => handleSwitchRole("homeowner")}
-                  className={`min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                    activeRole === "homeowner"
-                      ? "bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/30 ring-2 ring-amber-300"
-                      : "bg-slate-800/70 hover:bg-slate-800 text-slate-200 border border-amber-500/40"
-                  }`}
-                >
-                  <span>🏡</span>
-                  <span>Homeowners Checkout</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSwitchRole("contractor")}
-                  className={`min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                    activeRole === "contractor"
-                      ? "bg-blue-600 text-white shadow-lg shadow-blue-500/30 ring-2 ring-blue-300"
-                      : "bg-slate-800/70 hover:bg-slate-800 text-slate-200 border border-blue-500/40"
-                  }`}
-                >
-                  <span>👷</span>
-                  <span>Contractors Checkout</span>
-                </button>
-              </div>
-
-              {/* Complete 7-in-1 Package Button (Pro + All 6 Add-ons = ₹699) */}
-              <button
-                type="button"
-                onClick={() => handleSwitchRole("all")}
-                className={`w-full max-w-md min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center justify-center gap-2 border-2 active:translate-y-0.5 ${
-                  activeRole === "all"
-                    ? "bg-emerald-500 text-slate-950 border-emerald-300 shadow-[0_3px_0_#065f46,0_6px_16px_rgba(16,185,129,0.35)] ring-2 ring-emerald-300/60"
-                    : "animate-two-color-blink hover:brightness-110"
-                }`}
-              >
-                {activeRole === "all" ? (
-                  <Check className="w-4 h-4 shrink-0 stroke-[3]" />
-                ) : (
-                  <Sparkles className="w-4 h-4 shrink-0" />
-                )}
-                <span>Complete Package: Pro + All 6 Add-ons</span>
-                <span className="font-mono font-black px-2 py-0.5 rounded-md bg-slate-950/30 text-white shrink-0">
-                  ₹699
-                </span>
-              </button>
-            </div>
-          )}
         </div>
 
-        {/* Main 2-Column Split Content */}
-        <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 p-2.5 sm:p-5 md:p-6 pt-1">
-          {/* Order 1 on Mobile / Left Column on Desktop: Order Items & Add-on Ticks */}
-          <div className="order-1 lg:col-span-6 bg-[#121820] border border-slate-800/80 rounded-xl sm:rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between">
-            <div>
-              {/* Included Base Product */}
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider">
-                  Your Package
-                </span>
-                <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">
-                  ✓ Included
-                </span>
-              </div>
-
-              <div className="p-3 rounded-xl bg-[#0b0f14] border border-amber-500/30 flex items-start justify-between gap-3">
+        {/* Scrollable Step Body */}
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+          {step === 1 ? (
+            <form onSubmit={handleNextStep} className="space-y-4">
+              {/* Clean Base Product Card (₹299 only) */}
+              <div className="p-3.5 rounded-xl bg-[#121820] border border-amber-500/35 flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5 min-w-0">
                   <div className="w-5 h-5 rounded-md bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5 stroke-[3]" />
                   </div>
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-white text-xs sm:text-sm truncate">
-                        {product.title}
-                      </span>
-                    </div>
+                    <p className="font-bold text-white text-sm leading-snug">
+                      {product.title}
+                    </p>
                     <p className="text-[11px] text-slate-400 mt-0.5">
                       44 connected sheets (.xlsx) · 4 Starter Plans · 2 Examples · 13 PDF guides
                     </p>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="font-mono font-bold text-amber-400 text-xs sm:text-sm">₹{product.price}</span>
+                  <span className="font-mono font-black text-amber-400 text-base">₹{product.price}</span>
+                  <span className="block text-[10px] text-emerald-400 font-semibold">Lifetime</span>
                 </div>
               </div>
 
-              {/* Companion Add-ons Tick Selection */}
-              <div className="mt-3.5">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                    <span>Add Companion Tools</span>
-                    <span className="text-[10px] text-amber-400 font-normal lowercase">(optional · ₹99 each)</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleToggleBundle}
-                    className="text-[10px] sm:text-[11px] font-bold text-amber-400 hover:text-amber-300 transition-colors cursor-pointer"
-                  >
-                    {isCompleteBundle
-                      ? "Clear All 6"
-                      : isBundleApplied
-                      ? "Clear Add-ons"
-                      : activeRole === "all"
-                      ? "Select All 6 (₹699)"
-                      : "Select All 3 (₹499)"}
-                  </button>
-                </div>
-
-                <div className="space-y-1.5">
-                  {availableAddons.map((addon) => {
-                    const isChecked = activeAddonIds.includes(addon.id);
-                    return (
-                      <div
-                        key={addon.id}
-                        role="checkbox"
-                        aria-checked={isChecked}
-                        tabIndex={0}
-                        onClick={() => handleToggleAddon(addon.id)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            handleToggleAddon(addon.id);
-                          }
-                        }}
-                        className={`p-2.5 rounded-xl border transition-all cursor-pointer select-none flex items-start justify-between gap-2.5 ${
-                          isChecked
-                            ? "bg-amber-500/10 border-amber-400 shadow-2xs"
-                            : "bg-[#0b0f14] hover:bg-slate-900 border-slate-800 hover:border-slate-700"
-                        }`}
-                      >
-                        <div className="flex items-start gap-2.5 min-w-0">
-                          <div
-                            className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                              isChecked
-                                ? "bg-amber-500 border-amber-400 text-slate-950 font-black"
-                                : "border-slate-600 bg-slate-900 text-transparent"
-                            }`}
-                          >
-                            <Check className="w-3 h-3 stroke-[3]" />
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <p className="font-semibold text-xs text-white">
-                                {addon.shortTitle || addon.title}
-                              </p>
-                              {onWatchDemo && REEL_VIDEOS[addon.id] && (
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    onWatchDemo(addon.id);
-                                  }}
-                                  className="animate-blink-glow inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-300 text-[10px] font-black transition-all cursor-pointer shrink-0 shadow-xs shadow-amber-500/25"
-                                  title={`Watch 60-Second Demo for ${addon.title}`}
-                                >
-                                  <Play className="w-2.5 h-2.5 fill-slate-950 text-slate-950" />
-                                  <span>Watch 60-Second Demo</span>
-                                  <span className="relative flex h-2 w-2 shrink-0 ml-0.5">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
-                                  </span>
-                                </button>
-                              )}
-                            </div>
-                            <p className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">
-                              {addon.id === "site-expense-profit-tracker" && "Petty cash, vendor invoices & actual site profit"}
-                              {addon.id === "labour-attendance-weekly-wage-sheet" && "Daily mistri/coolie registers & weekly wage slips"}
-                              {addon.id === "payment-collection-tracker" && "Milestone invoices, GST & payment reminders"}
-                              {addon.id === "house-budget-expense-tracker" && "22-category budget, 500-entry log & 24 hidden costs"}
-                              {addon.id === "stage-payment-planner" && "10 milestones, safety balance bar & extra work ledger"}
-                              {addon.id === "stage-quality-checklist" && "70 checks across 11 stages in plain English before concrete/plaster"}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <span className="font-mono font-bold text-xs text-amber-400">
-                            +₹{addon.price}
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* 4-in-1 Bundle Savings / Upsell Bar */}
-                {isBundleApplied ? (
-                  <div className="mt-2.5 p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between text-xs text-emerald-400">
-                    <span className="flex items-center gap-1.5 font-bold text-[11px] sm:text-xs">
-                      <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      {isCompleteBundle
-                        ? "7-in-1 Complete Package Active!"
-                        : `${activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle Active!`}
-                    </span>
-                    <span className="font-mono font-extrabold text-[11px] sm:text-xs">
-                      -₹{bundleDiscount} OFF (Bundle Savings)
-                    </span>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleToggleBundle}
-                    className="mt-2 w-full p-2 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[11px] font-bold flex items-center justify-between transition-colors cursor-pointer text-left"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span>
-                        {activeRole === "all"
-                          ? "Upgrade to Complete Package (Pro + 6 Add-ons) for ₹699"
-                          : `Upgrade to ${activeRole === "contractor" ? "Contractor" : "Homeowner"} 4-in-1 Bundle for ₹499`}
-                      </span>
-                    </span>
-                    <span className="text-amber-400 font-extrabold text-xs whitespace-nowrap">
-                      Save {activeRole === "all" ? "₹194" : "₹97"} &rarr;
-                    </span>
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Price Summary Breakdown */}
-            <div className="mt-4 pt-3 border-t border-slate-800 space-y-1.5 text-xs">
-              <div className="flex justify-between text-slate-400 text-[11px]">
-                <span>Base Package:</span>
-                <span className="font-mono text-slate-200">₹{product.price}</span>
-              </div>
-              {addonsSubtotal > 0 && (
-                <div className="flex justify-between text-slate-400 text-[11px]">
-                  <span>Companion Tools ({activeAddonIds.length}):</span>
-                  <span className="font-mono text-amber-400">+₹{addonsSubtotal}</span>
+              {validationError && (
+                <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs flex items-center gap-2 animate-in fade-in">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+                  <span>{validationError}</span>
                 </div>
               )}
-              {bundleDiscount > 0 && (
-                <div className="flex justify-between text-emerald-400 text-[11px] font-semibold">
-                  <span>⚡ 4-in-1 Bundle Discount:</span>
-                  <span className="font-mono">-₹{bundleDiscount}</span>
-                </div>
-              )}
-              <div className="flex items-baseline justify-between pt-2 border-t border-slate-800">
-                <div>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Total Due</span>
-                  <span className="text-[11px] text-emerald-400 font-bold">Lifetime Access</span>
-                </div>
-                <div className="text-right">
-                  <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider block">
-                    One-Time Payment
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-black text-white font-mono">
-                    ₹{grandTotal}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          {/* Order 2 on Mobile / Right Column on Desktop: Contact Form & Pay Button */}
-          <div className="order-2 lg:col-span-6 bg-[#121820] border border-slate-800/80 rounded-xl sm:rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between">
-            <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-3.5 flex flex-col h-full justify-between">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between pb-1 border-b border-slate-800">
-                  <h3 className="text-sm sm:text-base font-bold text-white">Your details</h3>
-                  <span className="text-xs font-mono font-bold text-amber-400">Total: ₹{grandTotal}</span>
-                </div>
-
-                {validationError && (
-                  <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs flex items-center gap-2 animate-in fade-in">
-                    <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
-                    <span>{validationError}</span>
-                  </div>
-                )}
-
-                {/* Input: Full Name */}
-                <div>
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-300 block mb-1">
-                    Full name <span className="text-amber-400">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Your name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-[#0b0f14] border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors"
-                  />
-                </div>
-
-                {/* Input: Email */}
-                <div>
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-300 block mb-1">
-                    Email (for instant file delivery) <span className="text-amber-400">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-[#0b0f14] border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors"
-                  />
-                </div>
-
-                {/* Input: Mobile number */}
-                <div>
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-300 block mb-1">
-                    Mobile number <span className="text-slate-500 font-normal">(Optional — for WhatsApp receipt)</span>
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="10-digit mobile number"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-[#0b0f14] border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors"
-                  />
-                </div>
-
-                {/* Mandatory Policy Checkbox */}
-                <label className="flex items-start gap-2 cursor-pointer text-[11px] text-slate-400 leading-snug pt-1">
-                  <input
-                    type="checkbox"
-                    checked={agreeTerms}
-                    onChange={(e) => setAgreeTerms(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-700 text-amber-500 focus:ring-0 cursor-pointer"
-                  />
-                  <span>
-                    I understand this is an instant digital product. I agree to the{" "}
-                    <Link href="/terms" target="_blank" className="text-amber-400 underline hover:text-amber-300">
-                      terms
-                    </Link>
-                    ,{" "}
-                    <Link href="/privacy-policy" target="_blank" className="text-amber-400 underline hover:text-amber-300">
-                      privacy
-                    </Link>{" "}
-                    and{" "}
-                    <Link href="/refund-policy" target="_blank" className="text-amber-400 underline hover:text-amber-300">
-                      refund policy
-                    </Link>
-                    .
-                  </span>
+              {/* Input: Full Name */}
+              <div>
+                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                  Full name <span className="text-amber-400">*</span>
                 </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Your name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full bg-[#121820] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors"
+                />
               </div>
 
-              <div className="pt-2">
-                {/* Gold/Amber Secure Pay Button */}
+              {/* Input: Email */}
+              <div>
+                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                  Email (for instant file delivery) <span className="text-amber-400">*</span>
+                </label>
+                <input
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-[#121820] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors"
+                />
+              </div>
+
+              {/* Input: Mobile number */}
+              <div>
+                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                  Mobile number <span className="text-slate-500 font-normal">(Optional — for WhatsApp receipt)</span>
+                </label>
+                <input
+                  type="tel"
+                  placeholder="10-digit mobile number"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full bg-[#121820] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors"
+                />
+              </div>
+
+              {/* Mandatory Policy Checkbox */}
+              <label className="flex items-start gap-2 cursor-pointer text-[11px] text-slate-400 leading-snug pt-0.5">
+                <input
+                  type="checkbox"
+                  checked={agreeTerms}
+                  onChange={(e) => setAgreeTerms(e.target.checked)}
+                  className="mt-0.5 rounded border-slate-700 text-amber-500 focus:ring-0 cursor-pointer"
+                />
+                <span>
+                  I understand this is an instant digital product. I agree to the{" "}
+                  <Link href="/terms" target="_blank" className="text-amber-400 underline hover:text-amber-300">
+                    terms
+                  </Link>
+                  ,{" "}
+                  <Link href="/privacy-policy" target="_blank" className="text-amber-400 underline hover:text-amber-300">
+                    privacy
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/refund-policy" target="_blank" className="text-amber-400 underline hover:text-amber-300">
+                    refund policy
+                  </Link>
+                  .
+                </span>
+              </label>
+
+              {/* Step 1 Proceed CTA */}
+              <div className="pt-1">
                 <button
                   type="submit"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#e5a83b] hover:bg-[#d4972e] text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Proceed</span>
+                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                </button>
+
+                <div className="pt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-400 text-center">
+                  <span className="flex items-center gap-1 font-semibold text-emerald-400">
+                    <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                    Instant Download + Email Backup
+                  </span>
+                  <span>•</span>
+                  <span>🔒 UPI, GPay, Cards &amp; NetBanking</span>
+                </div>
+              </div>
+            </form>
+          ) : (
+            <div className="space-y-3.5">
+              {/* Back / Edit Details Bar */}
+              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80 text-xs">
+                <button
+                  type="button"
+                  onClick={handleBackToStep1}
+                  className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-bold cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Edit Details</span>
+                </button>
+                <span className="text-slate-400 truncate max-w-[230px]" title={email}>
+                  {email}
+                </span>
+              </div>
+
+              {validationError && (
+                <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs flex items-center gap-2 animate-in fade-in">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+                  <span>{validationError}</span>
+                </div>
+              )}
+
+              {/* 3-Tab Audience Selector: Homeowner | Contractor | All 6 */}
+              {allowRoleSwitch && (
+                <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#121820] border border-slate-800">
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchRole("homeowner")}
+                    className={`py-2 px-2 rounded-lg text-[11px] sm:text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
+                      activeRole === "homeowner"
+                        ? "bg-amber-500 text-slate-950 shadow-sm"
+                        : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+                    }`}
+                  >
+                    <span>🏡</span>
+                    <span>Homeowner</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchRole("contractor")}
+                    className={`py-2 px-2 rounded-lg text-[11px] sm:text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
+                      activeRole === "contractor"
+                        ? "bg-blue-600 text-white shadow-sm"
+                        : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+                    }`}
+                  >
+                    <span>👷</span>
+                    <span>Contractor</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchRole("all")}
+                    className={`py-2 px-2 rounded-lg text-[11px] sm:text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
+                      activeRole === "all"
+                        ? "bg-emerald-500 text-slate-950 shadow-sm"
+                        : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+                    }`}
+                  >
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                    <span>All 6</span>
+                  </button>
+                </div>
+              )}
+
+              {/* Add-on Checkboxes for Active Tab (3 for Homeowner/Contractor, 6 for All 6) */}
+              {activeRole === "neutral" ? (
+                <div className="p-3 rounded-xl bg-[#121820] border border-slate-800 text-center text-xs text-slate-300">
+                  Tap <strong className="text-amber-400">Homeowner</strong>,{" "}
+                  <strong className="text-blue-400">Contractor</strong>, or{" "}
+                  <strong className="text-emerald-400">All 6</strong> above to view companion tools.
+                </div>
+              ) : (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[11px] px-0.5">
+                    <span className="text-slate-400 font-semibold">
+                      {activeRole === "all"
+                        ? "All 6 Tools (Homeowner + Contractor)"
+                        : activeRole === "contractor"
+                        ? "Contractor Tools (₹99 each)"
+                        : "Homeowner Tools (₹99 each)"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleToggleTabBundle}
+                      className="font-bold text-amber-400 hover:text-amber-300 cursor-pointer"
+                    >
+                      {activeRole === "all"
+                        ? allTabSelected
+                          ? "Clear all 6"
+                          : "Add all 6 (₹699 · Save ₹194)"
+                        : allTabSelected
+                        ? "Clear these 3"
+                        : "Add all 3 (Save ₹97)"}
+                    </button>
+                  </div>
+
+                {availableAddons.map((addon) => {
+                  const isChecked = activeAddonIds.includes(addon.id);
+                  return (
+                    <div
+                      key={addon.id}
+                      role="checkbox"
+                      aria-checked={isChecked}
+                      tabIndex={0}
+                      onClick={() => handleToggleAddon(addon.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          handleToggleAddon(addon.id);
+                        }
+                      }}
+                      className={`p-2.5 rounded-xl border transition-all cursor-pointer select-none flex items-start justify-between gap-2.5 ${
+                        isChecked
+                          ? "bg-amber-500/10 border-amber-400 shadow-2xs"
+                          : "bg-[#121820] hover:bg-slate-900 border-slate-800 hover:border-slate-700"
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <div
+                          className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                            isChecked
+                              ? "bg-amber-500 border-amber-400 text-slate-950 font-black"
+                              : "border-slate-600 bg-slate-900 text-transparent"
+                          }`}
+                        >
+                          <Check className="w-3 h-3 stroke-[3]" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <p className="font-semibold text-xs text-white">
+                              {addon.shortTitle || addon.title}
+                            </p>
+                            {onWatchDemo && REEL_VIDEOS[addon.id] && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onWatchDemo(addon.id);
+                                }}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-300 text-[10px] font-black transition-colors cursor-pointer shrink-0 shadow-xs shadow-amber-500/25"
+                                title={`Watch Demo for ${addon.title}`}
+                              >
+                                <Play className="w-2.5 h-2.5 fill-slate-950 text-slate-950" />
+                                <span>Watch Demo</span>
+                              </button>
+                            )}
+                          </div>
+                          <p className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">
+                            {addon.id === "site-expense-profit-tracker" && "Petty cash, vendor invoices & actual site profit"}
+                            {addon.id === "labour-attendance-weekly-wage-sheet" && "Daily mistri/coolie registers & weekly wage slips"}
+                            {addon.id === "payment-collection-tracker" && "Milestone invoices, GST & payment reminders"}
+                            {addon.id === "house-budget-expense-tracker" && "22-category budget, 500-entry log & 24 hidden costs"}
+                            {addon.id === "stage-payment-planner" && "10 milestones, safety balance bar & extra work ledger"}
+                            {addon.id === "stage-quality-checklist" && "70 checks across 11 stages in plain English before concrete/plaster"}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="font-mono font-bold text-xs text-amber-400">
+                          +₹{addon.price}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+                </div>
+              )}
+
+              {/* Compact Order Summary */}
+              <div className="p-3 rounded-xl bg-[#121820] border border-slate-800 space-y-1 text-xs">
+                <div className="flex justify-between text-slate-300 text-[11px]">
+                  <span>{product.title}</span>
+                  <span className="font-mono">₹{product.price}</span>
+                </div>
+                {addonsSubtotal > 0 && (
+                  <div className="flex justify-between text-slate-300 text-[11px]">
+                    <span>Selected Add-ons ({activeAddonIds.length})</span>
+                    <span className="font-mono text-amber-400">+₹{addonsSubtotal}</span>
+                  </div>
+                )}
+                {bundleDiscount > 0 && (
+                  <div className="flex justify-between text-emerald-400 text-[11px] font-bold">
+                    <span>⚡ {isCompleteBundle ? "7-in-1" : "4-in-1"} Bundle Savings</span>
+                    <span className="font-mono">-₹{bundleDiscount}</span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between pt-1.5 border-t border-slate-800">
+                  <span className="text-xs font-bold text-white">Total Due</span>
+                  <span className="text-xl font-black text-white font-mono">₹{grandTotal}</span>
+                </div>
+              </div>
+
+              {/* Step 2 Payment Actions */}
+              <div className="space-y-2 pt-0.5">
+                <button
+                  type="button"
                   disabled={isProcessing}
+                  onClick={() => startPayment()}
                   className="w-full py-3.5 px-4 rounded-xl bg-[#e5a83b] hover:bg-[#d4972e] text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isProcessing ? (
                     <span className="flex items-center gap-2">
                       <span className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
                       Opening Secure Checkout...
+                    </span>
+                  ) : activeAddonIds.length === 0 ? (
+                    <span className="flex items-center gap-2">
+                      <Lock className="w-4 h-4" />
+                      <span>Skip Add-ons &amp; Pay ₹{product.price}</span>
                     </span>
                   ) : (
                     <span className="flex items-center gap-2">
@@ -757,20 +836,19 @@ export default function CheckoutModal({
                   )}
                 </button>
 
-                {/* Clean Trust line */}
-                <div className="pt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-400 text-center">
-                  <span className="flex items-center gap-1 font-semibold text-emerald-400">
-                    <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                    Instant Download + Email Backup
-                  </span>
-                  <span>•</span>
-                  <span>
-                    🔒 UPI, GPay, Cards &amp; NetBanking
-                  </span>
-                </div>
+                {activeAddonIds.length > 0 && !isProcessing && (
+                  <button
+                    type="button"
+                    onClick={() => startPayment([])}
+                    className="w-full py-3 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Skip Add-ons &amp; Pay ₹{product.price} Only</span>
+                    <ArrowRight className="w-4 h-4 text-slate-300" />
+                  </button>
+                )}
               </div>
-            </form>
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
