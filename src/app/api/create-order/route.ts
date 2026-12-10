@@ -20,33 +20,21 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => ({}));
     const { currency = "INR", receipt, notes = {}, addon_ids = [] } = body;
 
-    // Support both catalog products and direct amounts
-    const productSlug = notes?.product_slug || body.product_slug;
+    // Authoritative product lookup: reject unknown products and ignore any browser-supplied amount
+    const productSlug = String(notes?.product_slug || body.product_slug || "").trim();
     const catalogProduct = productSlug ? PRODUCTS[productSlug] : undefined;
 
-    let baseAmountPaise: number;
-    let productTitle = "Construction Calculator Pro";
-    let productId = "construction-calculator-pro";
-    let actualSlug = "construction-calculator-pro";
-
-    if (catalogProduct) {
-      baseAmountPaise = Math.round(catalogProduct.price * 100);
-      productTitle = catalogProduct.title;
-      productId = catalogProduct.id;
-      actualSlug = catalogProduct.slug;
-    } else if (body.amount !== undefined && !body.product_slug) {
-      baseAmountPaise = Math.round(Number(body.amount));
-      if (body.product_title) productTitle = body.product_title;
-    } else {
-      // Default to construction-calculator-pro
-      const defaultProduct = PRODUCTS["construction-calculator-pro"];
-      baseAmountPaise = defaultProduct ? Math.round(defaultProduct.price * 100) : 29900;
-      if (defaultProduct) {
-        productTitle = defaultProduct.title;
-        productId = defaultProduct.id;
-        actualSlug = defaultProduct.slug;
-      }
+    if (!catalogProduct) {
+      return NextResponse.json(
+        { error: "Invalid or unknown product selected." },
+        { status: 400 }
+      );
     }
+
+    const baseAmountPaise = Math.round(catalogProduct.price * 100);
+    const productTitle = catalogProduct.title;
+    const productId = catalogProduct.id;
+    const actualSlug = catalogProduct.slug;
 
     // Authoritative Addon Validation & Server-Side Price Calculation
     // Never trust client amounts: validate IDs against authoritative ADDON_PRODUCTS dictionary
@@ -68,19 +56,6 @@ export async function POST(request: Request) {
     const bundleDiscountPaise = isCompleteBundle ? 194 * 100 : isBundleApplied ? 97 * 100 : 0;
 
     const orderAmount = baseAmountPaise + addonsPaise - bundleDiscountPaise;
-
-    // Validate client-sent amount if provided against authoritative server total
-    if (body.amount !== undefined) {
-      const clientAmount = Math.round(Number(body.amount));
-      if (clientAmount !== orderAmount) {
-        return NextResponse.json(
-          {
-            error: `Price mismatch: Client requested ₹${clientAmount / 100}, but authoritative price is ₹${orderAmount / 100}.`,
-          },
-          { status: 400 }
-        );
-      }
-    }
 
     // Minimum amount validation: Razorpay requires at least 100 paise (₹1)
     if (orderAmount < 100) {

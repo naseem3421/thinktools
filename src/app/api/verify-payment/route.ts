@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
+import Razorpay from "razorpay";
 import { sendOrderDeliveryEmail } from "@/lib/mailer";
 import { PRODUCTS, ADDON_PRODUCTS } from "@/data/products";
 import { extractMetaCookies } from "@/lib/metaCapi";
@@ -12,9 +13,10 @@ const processedPayments = new Set<string>();
 
 export async function POST(request: Request) {
   try {
+    const keyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
 
-    if (!keySecret) {
+    if (!keyId || !keySecret) {
       return NextResponse.json(
         { success: false, message: "Razorpay secret key is not configured on the server." },
         { status: 401 }
@@ -59,17 +61,42 @@ export async function POST(request: Request) {
       );
     }
 
-    // Authoritative calculation of product + addon total
-    const rawAddonIds = Array.isArray(body.addon_ids)
-      ? body.addon_ids
-      : (typeof body.addon_ids === "string" && body.addon_ids ? body.addon_ids.split(",") : []);
+    // Fetch authoritative order from Razorpay server (never trust browser addon_ids or product_slug)
+    const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
+    let rzpOrder: { amount?: number | string; notes?: Record<string, unknown> };
+    try {
+      rzpOrder = (await razorpay.orders.fetch(razorpay_order_id)) as {
+        amount?: number | string;
+        notes?: Record<string, unknown>;
+      };
+    } catch (fetchErr) {
+      console.error("[VerifyPayment] Failed to fetch Razorpay order:", fetchErr);
+      return NextResponse.json(
+        { success: false, message: "Unable to verify order details with Razorpay." },
+        { status: 502 }
+      );
+    }
+
+    const orderNotes = (rzpOrder?.notes || {}) as Record<string, unknown>;
+    const rawOrderAddons = orderNotes.addon_ids;
+    const rawAddonIds = Array.isArray(rawOrderAddons)
+      ? rawOrderAddons
+      : typeof rawOrderAddons === "string" && rawOrderAddons
+      ? rawOrderAddons.split(",")
+      : [];
 
     const idStrings: string[] = Array.from(new Set((rawAddonIds as unknown[]).map((id) => String(id).trim())));
     const validAddonIds: string[] = idStrings.filter((id) => Boolean(ADDON_PRODUCTS[id]));
 
-    const productSlug = body.product_slug || "construction-calculator-pro";
+    const productSlug = String(orderNotes.product_slug || "construction-calculator-pro");
     const productObj = PRODUCTS[productSlug];
-    const basePrice = productObj ? productObj.price : 299;
+    if (!productObj) {
+      return NextResponse.json(
+        { success: false, message: "Unknown product in Razorpay order." },
+        { status: 400 }
+      );
+    }
+    const basePrice = productObj.price;
     const addonsTotal = validAddonIds.reduce((sum: number, id: string) => sum + ADDON_PRODUCTS[id].price, 0);
     const isCompleteBundle = validAddonIds.length >= 6;
     const isBundleApplied = validAddonIds.length >= 3;
@@ -77,7 +104,7 @@ export async function POST(request: Request) {
     const totalPriceInRupees = basePrice + addonsTotal - bundleDiscount;
     const totalAmountPaise = Math.round(totalPriceInRupees * 100);
 
-    const productTitle = productObj?.title || "Construction Calculator Pro";
+    const productTitle = productObj.title;
     const fullOrderTitle = validAddonIds.length
       ? `${productTitle} + ${validAddonIds.length} Add-on${validAddonIds.length > 1 ? "s" : ""}`
       : productTitle;
@@ -121,6 +148,7 @@ export async function POST(request: Request) {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
+            secret: process.env.GOOGLE_SHEETS_LEADS_SECRET || "",
             event: "payment.captured",
             payload: {
               payment: {

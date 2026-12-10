@@ -33,6 +33,7 @@ import {
 } from "@/config/landingConfig";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { trackEvent } from "@/components/TrackingScripts";
 import dynamic from "next/dynamic";
 import CalculatorGallery from "@/components/CalculatorGallery";
@@ -1453,7 +1454,7 @@ export default function ConstructionCalculatorLanding({
           </div>
 
           {/* Compact Final CTA Strip */}
-          <div className="mt-6 text-center">
+          <div className="mt-6 text-center space-y-3">
             <button
               id="btn-pricing-cta"
               type="button"
@@ -1467,6 +1468,19 @@ export default function ConstructionCalculatorLanding({
                   : `Get Construction Calculator Pro (₹${orderTotal})`}
               </span>
             </button>
+
+            <div>
+              <a
+                href={`https://wa.me/918838742062?text=${encodeURIComponent(
+                  `Hi Thinktools! I have a question about Construction Calculator Pro (${role === "contractor" ? "Contractor" : "Homeowner"} Edition) before purchasing.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/40 text-emerald-900 font-bold text-xs transition-colors"
+              >
+                <span>Still have a question? Chat on WhatsApp</span>
+              </a>
+            </div>
           </div>
         </section>
       </main>
@@ -1496,6 +1510,11 @@ export default function ConstructionCalculatorLanding({
       )}
 
       <Footer />
+
+      <WhatsAppButton
+        hasBottomBar={showStickyBar}
+        message={`Hi Thinktools! I have a question about Construction Calculator Pro (${role === "contractor" ? "Contractor" : "Homeowner"} Edition) before purchasing.`}
+      />
 
       {/* Checkout Drawer / Modal */}
       <CheckoutModal

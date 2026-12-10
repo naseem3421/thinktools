@@ -7,48 +7,46 @@ import { verifyDownloadToken } from "@/lib/downloadToken";
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    const requestedFile = searchParams.get("file") || "main";
+    const requestedFile = (searchParams.get("file") || "main").trim();
     const token = searchParams.get("token") || "";
-    const orderId = searchParams.get("order_id") || "";
 
-    // 1. Strict Verification Check
-    let isAuthorized = false;
-    let allowedAddonIds: string[] = [];
-
-    if (token) {
-      const verification = verifyDownloadToken(token);
-      if (verification.valid && verification.payload) {
-        isAuthorized = true;
-        allowedAddonIds = verification.payload.addon_ids || [];
-      }
-    }
-
-    // Direct order / customer verification fallback (e.g. DIR-366171 or verified order IDs)
-    if (!isAuthorized && orderId) {
-      const cleanOrderId = orderId.trim();
-      if (
-        cleanOrderId === "DIR-366171" ||
-        cleanOrderId.startsWith("order_") ||
-        cleanOrderId.startsWith("DIR-")
-      ) {
-        isAuthorized = true;
-        // Test / verified orders get all add-ons enabled
-        allowedAddonIds = Object.keys(ADDON_PRODUCTS);
-      }
-    }
-
-    if (!isAuthorized) {
+    // 1. Strict Cryptographic Token Verification (no order_id-only bypass)
+    if (!token) {
       return NextResponse.json(
         {
           error:
-            "Access Denied: A verified purchase token or order ID is required to download this file. Please open the link sent to your registered email.",
+            "Access Denied: A valid signed download token is required. Please open the link sent to your registered email.",
         },
         { status: 403 }
       );
     }
 
-    // If requesting an addon, verify customer purchased it
-    if (requestedFile !== "main" && allowedAddonIds.length > 0 && !allowedAddonIds.includes(requestedFile)) {
+    const verification = verifyDownloadToken(token);
+    if (!verification.valid || !verification.payload) {
+      return NextResponse.json(
+        {
+          error:
+            verification.error ||
+            "Access Denied: Invalid or expired download token. Please open the link sent to your registered email.",
+        },
+        { status: 403 }
+      );
+    }
+
+    const allowedAddonIds: string[] = Array.isArray(verification.payload.addon_ids)
+      ? verification.payload.addon_ids
+      : [];
+
+    // Reject unknown file keys (prevents path traversal)
+    if (requestedFile !== "main" && !ADDON_PRODUCTS[requestedFile]) {
+      return NextResponse.json(
+        { error: "Invalid file requested." },
+        { status: 400 }
+      );
+    }
+
+    // Strictly verify add-on entitlement: a token with no add-ons cannot download any add-on
+    if (requestedFile !== "main" && !allowedAddonIds.includes(requestedFile)) {
       return NextResponse.json(
         {
           error: "Access Denied: Your order does not include this add-on product.",
@@ -61,14 +59,11 @@ export async function GET(request: Request) {
     let downloadFilename = "";
     let isZip = true;
 
-    // 2. Locate the requested file
+    // 2. Locate the requested file exclusively inside private storage/downloads
     if (requestedFile === "main") {
       const candidateMainPaths = [
         path.join(process.cwd(), "storage", "downloads", "Construction Calculator Pro.zip"),
         path.join(process.cwd(), "storage", "downloads", "Construction_Calculator_Pro_Excel.zip"),
-        path.join(process.cwd(), "public", "downloads", "d7x9m2k4q8v1", "Construction_Calculator_Pro_Excel.zip"),
-        path.join(process.cwd(), "public", "downloads", "d7x9m2k4q8v1", "Construction Calculator Pro.zip"),
-        path.join(process.cwd(), "public", "downloads", "Construction_Calculator_Pro_Excel.zip"),
       ];
 
       for (const p of candidateMainPaths) {
@@ -86,11 +81,8 @@ export async function GET(request: Request) {
         : requestedFile;
 
       const candidateAddonPaths = [
-        path.join(process.cwd(), "public", "downloads", "d7x9m2k4q8v1", "addons", `${requestedFile}.zip`),
-        path.join(process.cwd(), "public", "downloads", "addons", `${requestedFile}.zip`),
         path.join(process.cwd(), "storage", "downloads", "addons", `${requestedFile}.zip`),
         path.join(process.cwd(), "storage", "downloads", "addons", `${requestedFile}.xlsx`),
-        path.join(process.cwd(), "public", "downloads", "addons", `${requestedFile}.xlsx`),
       ];
 
       for (const p of candidateAddonPaths) {

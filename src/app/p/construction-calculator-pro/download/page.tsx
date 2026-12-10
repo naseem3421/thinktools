@@ -33,13 +33,8 @@ function DownloadContent() {
   const decodedEmail = email ? decodeURIComponent(email) : "";
   const decodedName = name ? decodeURIComponent(name) : "";
 
-  // Strictly verify authorization:
-  // 1) Cryptographic signed token from email or checkout redirect
-  // 2) OR a recognized, non-empty order ID (e.g. order_xxxx from Razorpay, or DIR-xxxx direct order)
-  const isAuthorized = Boolean(
-    token ||
-    (orderId && orderId !== "TT-839201" && (orderId.startsWith("order_") || orderId.startsWith("DIR-")))
-  );
+  // Strictly require a signed download token (no order_id-only bypass)
+  const isAuthorized = Boolean(token);
 
   // If unauthorized, render the verification-required block immediately
   if (!isAuthorized) {
@@ -106,17 +101,15 @@ function DownloadContent() {
     );
   }
 
-  // Authorized path: Construct download URLs with token/order_id verification
-  const mainDownloadUrl = token
-    ? `/api/download?file=main&token=${encodeURIComponent(token)}&order_id=${encodeURIComponent(orderId)}`
-    : `/api/download?file=main&order_id=${encodeURIComponent(orderId)}`;
+  // Authorized path: Construct download URLs with signed token
+  const mainDownloadUrl = `/api/download?file=main&token=${encodeURIComponent(token)}${orderId ? `&order_id=${encodeURIComponent(orderId)}` : ""}`;
 
   const purchasedAddons: AddonProduct[] = addonsParam
     ? addonsParam
         .split(",")
         .map((id) => ADDON_PRODUCTS[id.trim()])
         .filter(Boolean)
-    : (orderId === "DIR-366171" ? Object.values(ADDON_PRODUCTS) : []);
+    : [];
 
   // Compute authoritative order value
   const rawAmount = parseFloat(amountParam);
@@ -391,6 +384,18 @@ function DownloadContent() {
               Need immediate help or manual re-dispatch? Reply or email us anytime at <a href="mailto:support@thinktools.in" className="text-amber-700 underline font-semibold">support@thinktools.in</a> with your Order ID <strong className="text-slate-800">#{orderId}</strong>.
             </li>
           </ul>
+          <div className="pt-2">
+            <a
+              href={`https://wa.me/918838742062?text=${encodeURIComponent(
+                `Hi Thinktools! I need help opening my Construction Calculator Pro files (Order ID: ${orderId || "N/A"}).`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs shadow-xs transition-colors"
+            >
+              <span>Need help opening the file? Message on WhatsApp</span>
+            </a>
+          </div>
         </div>
 
         {/* Back Link */}

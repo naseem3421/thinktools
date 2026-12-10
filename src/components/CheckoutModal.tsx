@@ -846,6 +846,19 @@ export default function CheckoutModal({
                     <ArrowRight className="w-4 h-4 text-slate-300" />
                   </button>
                 )}
+
+                <div className="pt-1 text-center">
+                  <a
+                    href={`https://wa.me/918838742062?text=${encodeURIComponent(
+                      "Hi Thinktools! I need help completing my Construction Calculator Pro payment."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
+                  >
+                    Need payment help? Chat on WhatsApp
+                  </a>
+                </div>
               </div>
             </div>
           )}

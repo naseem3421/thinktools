@@ -97,14 +97,24 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-2">
+            <div className="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-2.5">
               <div className="flex items-center gap-2 text-blue-900 font-bold text-sm">
                 <Mail className="w-4 h-4 text-blue-600" />
-                <span>Direct Support Email</span>
+                <span>Direct Support Email &amp; WhatsApp</span>
               </div>
               <p className="text-xs text-blue-950/80 leading-relaxed">
                 Prefer direct email? Write to <a href="mailto:support@thinktools.in" className="font-semibold underline text-blue-800">support@thinktools.in</a> anytime, or message us on Instagram at <a href="https://www.instagram.com/thinktools.in" target="_blank" rel="noopener noreferrer" className="font-semibold underline text-blue-800">@thinktools.in</a>. Include your Order / Payment ID.
               </p>
+              <a
+                href={`https://wa.me/918838742062?text=${encodeURIComponent(
+                  "Hi Thinktools! I need support with my order or have a question."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs shadow-xs transition-colors"
+              >
+                <span>Chat on WhatsApp (+91 88387 42062)</span>
+              </a>
             </div>
 
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">

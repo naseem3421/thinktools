@@ -4,7 +4,7 @@ import React, { useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Home, HardHat, ArrowRight } from "lucide-react";
+import { Home, HardHat, ArrowRight, Lock } from "lucide-react";
 import { GATEWAY_ROLE_STORAGE_KEY } from "@/config/landingConfig";
 import { trackEvent } from "@/components/TrackingScripts";
 import Footer from "@/components/Footer";
@@ -162,6 +162,27 @@ function GatewayContent() {
               </Link>
             </div>
           )}
+
+          {/* Simple Yellow-to-Green Reassurance Strip */}
+          <div className="mt-3 sm:mt-4 rounded-xl bg-emerald-50 border border-emerald-300 px-3 py-2 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center sm:text-left">
+            <p className="text-[11px] sm:text-xs font-bold text-emerald-950 leading-snug">
+              No Excel skills needed — type in yellow; green stays locked
+            </p>
+            <div className="inline-flex items-center gap-1 text-[10px] font-mono shrink-0">
+              <span className="px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 text-slate-950 font-bold">
+                12 ft
+              </span>
+              <span className="text-slate-500 font-bold">×</span>
+              <span className="px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 text-slate-950 font-bold">
+                10 ft
+              </span>
+              <span className="text-emerald-700 font-black">→</span>
+              <span className="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold inline-flex items-center gap-1">
+                <Lock className="w-2.5 h-2.5" />
+                <span>120 sq.ft</span>
+              </span>
+            </div>
+          </div>
 
           {/* 4. Thin Divider + Price & Experience */}
           <div className="border-t border-slate-200 mt-4 sm:mt-6 pt-3.5 sm:pt-4 text-center space-y-1">

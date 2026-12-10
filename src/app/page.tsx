@@ -26,6 +26,7 @@ import {
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import HomeJsonLd from "@/components/HomeJsonLd";
 import ProjectDiscussionModal from "@/components/ProjectDiscussionModal";
 import ContractorChecklistModal from "@/components/ContractorChecklistModal";
@@ -58,6 +59,29 @@ export default function HomePage() {
   const [activeReelId, setActiveReelId] = useState<string>("main-calculator");
   const [activeSlideIndex, setActiveSlideIndex] = useState<number>(0);
   const [isSlideHovered, setIsSlideHovered] = useState<boolean>(false);
+  const [supportCopied, setSupportCopied] = useState<boolean>(false);
+
+  const handleSupportEmailClick = (e: React.MouseEvent, subject?: string) => {
+    e.preventDefault();
+    try {
+      navigator.clipboard?.writeText("support@thinktools.in").catch(() => {});
+      setSupportCopied(true);
+      setTimeout(() => setSupportCopied(false), 3000);
+    } catch {
+      // Ignore clipboard restrictions
+    }
+    const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
+    const encodedSubject = subject ? encodeURIComponent(subject) : "";
+    if (isMobile) {
+      window.location.href = `mailto:support@thinktools.in${encodedSubject ? `?subject=${encodedSubject}` : ""}`;
+    } else {
+      window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=support@thinktools.in${encodedSubject ? `&su=${encodedSubject}` : ""}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
+  };
 
   React.useEffect(() => {
     if (isSlideHovered || isReelModalOpen) return;
@@ -254,103 +278,93 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Companion Site Operations Tools (Option 1) */}
-                  <div className="pt-2.5 border-t border-slate-100">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 mb-2">
-                      <Boxes className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span>3 Companion Site Tools (₹99 each or in the 4-in-1 Bundle):</span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      {/* Tool 1: Site Expenses */}
-                      <div className="p-2 sm:p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-300 transition-all text-left flex flex-col justify-between">
-                        <Link
-                          href="/p/construction-calculator-pro#business-tools"
-                          className="group block"
-                        >
-                          <div className="text-[11px] font-bold text-slate-900 group-hover:text-amber-950 flex items-center justify-between">
-                            <span>📊 Site Expenses</span>
-                            <span className="text-[9px] font-mono font-bold text-emerald-800 bg-emerald-100 px-1 py-0.5 rounded">₹99</span>
-                          </div>
-                          <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
-                            Daily petty cash, vouchers &amp; vendor spend
-                          </p>
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => openReel("site-expense-profit-tracker")}
-                          className="animate-blink-glow mt-2 w-full py-1.5 px-2 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-300 text-slate-950 text-[10px] font-extrabold flex items-center justify-center gap-1.5 shadow-xs shadow-amber-500/20 transition-all cursor-pointer group hover:scale-[1.01]"
-                        >
-                          <span className="w-3.5 h-3.5 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
-                            <Play className="w-2 h-2 fill-amber-400 ml-0.5" />
-                          </span>
-                          <span>Watch 60-Second Demo</span>
-                          <span className="relative flex h-2 w-2 shrink-0 ml-0.5">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
-                          </span>
-                        </button>
+                  {/* Companion Site Tools: 3 for Homeowners + 3 for Contractors */}
+                  <div className="pt-2.5 border-t border-slate-100 space-y-3">
+                    {[
+                      {
+                        groupLabel: "🏡 For Homeowners — 3 Companion Site Tools (₹99 each or 4-in-1 Bundle):",
+                        href: "/p/construction-calculator-pro/homeowner#business-tools",
+                        tools: [
+                          {
+                            title: "🏠 House Budget Tracker",
+                            desc: "22-category budget, 500-entry log & hidden costs",
+                            reelId: "house-budget-expense-tracker",
+                          },
+                          {
+                            title: "📅 Stage Payment Planner",
+                            desc: "10 milestones, safety balance & extra work ledger",
+                            reelId: "stage-payment-planner",
+                          },
+                          {
+                            title: "✅ Stage Quality Checklist",
+                            desc: "70 checks across 11 stages before concrete/plaster",
+                            reelId: "stage-quality-checklist",
+                          },
+                        ],
+                      },
+                      {
+                        groupLabel: "👷 For Contractors — 3 Companion Site Tools (₹99 each or 4-in-1 Bundle):",
+                        href: "/p/construction-calculator-pro/contractor#business-tools",
+                        tools: [
+                          {
+                            title: "📊 Site Expenses",
+                            desc: "Daily petty cash, vouchers & vendor spend",
+                            reelId: "site-expense-profit-tracker",
+                          },
+                          {
+                            title: "👷 Labour & Wages",
+                            desc: "Daily mistri/coolie registers & wage slips",
+                            reelId: "labour-attendance-weekly-wage-sheet",
+                          },
+                          {
+                            title: "💰 Payments",
+                            desc: "Milestone invoices, GST & aging reminders",
+                            reelId: "payment-collection-tracker",
+                          },
+                        ],
+                      },
+                    ].map((group) => (
+                      <div key={group.groupLabel}>
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 mb-2">
+                          <Boxes className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                          <span>{group.groupLabel}</span>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          {group.tools.map((tool) => (
+                            <div
+                              key={tool.reelId}
+                              className="p-2 sm:p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-300 transition-all text-left flex flex-col justify-between"
+                            >
+                              <Link href={group.href} className="group block">
+                                <div className="text-[11px] font-bold text-slate-900 group-hover:text-amber-950 flex items-center justify-between gap-1">
+                                  <span className="truncate">{tool.title}</span>
+                                  <span className="text-[9px] font-mono font-bold text-emerald-800 bg-emerald-100 px-1 py-0.5 rounded shrink-0">
+                                    ₹99
+                                  </span>
+                                </div>
+                                <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
+                                  {tool.desc}
+                                </p>
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => openReel(tool.reelId)}
+                                className="animate-blink-glow mt-2 w-full py-1.5 px-2 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-300 text-slate-950 text-[10px] font-extrabold flex items-center justify-center gap-1.5 shadow-xs shadow-amber-500/20 transition-all cursor-pointer group hover:scale-[1.01]"
+                              >
+                                <span className="w-3.5 h-3.5 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
+                                  <Play className="w-2 h-2 fill-amber-400 ml-0.5" />
+                                </span>
+                                <span>Watch 60-Second Demo</span>
+                                <span className="relative flex h-2 w-2 shrink-0 ml-0.5">
+                                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
+                                  <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
+                                </span>
+                              </button>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-
-                      {/* Tool 2: Labour & Wages */}
-                      <div className="p-2 sm:p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-300 transition-all text-left flex flex-col justify-between">
-                        <Link
-                          href="/p/construction-calculator-pro#business-tools"
-                          className="group block"
-                        >
-                          <div className="text-[11px] font-bold text-slate-900 group-hover:text-amber-950 flex items-center justify-between">
-                            <span>👷 Labour &amp; Wages</span>
-                            <span className="text-[9px] font-mono font-bold text-emerald-800 bg-emerald-100 px-1 py-0.5 rounded">₹99</span>
-                          </div>
-                          <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
-                            Daily mistri/coolie registers &amp; wage slips
-                          </p>
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => openReel("labour-attendance-weekly-wage-sheet")}
-                          className="animate-blink-glow mt-2 w-full py-1.5 px-2 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-300 text-slate-950 text-[10px] font-extrabold flex items-center justify-center gap-1.5 shadow-xs shadow-amber-500/20 transition-all cursor-pointer group hover:scale-[1.01]"
-                        >
-                          <span className="w-3.5 h-3.5 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
-                            <Play className="w-2 h-2 fill-amber-400 ml-0.5" />
-                          </span>
-                          <span>Watch 60-Second Demo</span>
-                          <span className="relative flex h-2 w-2 shrink-0 ml-0.5">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
-                          </span>
-                        </button>
-                      </div>
-
-                      {/* Tool 3: Payments */}
-                      <div className="p-2 sm:p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-300 transition-all text-left flex flex-col justify-between">
-                        <Link
-                          href="/p/construction-calculator-pro#business-tools"
-                          className="group block"
-                        >
-                          <div className="text-[11px] font-bold text-slate-900 group-hover:text-amber-950 flex items-center justify-between">
-                            <span>💰 Payments</span>
-                            <span className="text-[9px] font-mono font-bold text-emerald-800 bg-emerald-100 px-1 py-0.5 rounded">₹99</span>
-                          </div>
-                          <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
-                            Milestone invoices, GST &amp; aging reminders
-                          </p>
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => openReel("payment-collection-tracker")}
-                          className="animate-blink-glow mt-2 w-full py-1.5 px-2 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-300 text-slate-950 text-[10px] font-extrabold flex items-center justify-center gap-1.5 shadow-xs shadow-amber-500/20 transition-all cursor-pointer group hover:scale-[1.01]"
-                        >
-                          <span className="w-3.5 h-3.5 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
-                            <Play className="w-2 h-2 fill-amber-400 ml-0.5" />
-                          </span>
-                          <span>Watch 60-Second Demo</span>
-                          <span className="relative flex h-2 w-2 shrink-0 ml-0.5">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
-                          </span>
-                        </button>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
 
@@ -518,7 +532,7 @@ export default function HomePage() {
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  Construction &amp; Site (2)
+                  Construction &amp; Site (3)
                 </button>
                 <button
                   type="button"
@@ -534,77 +548,77 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Product Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
-              {DIGITAL_PRODUCTS.filter((product) => {
-                if (activeCategory === "all") return true;
-                if (activeCategory === "construction") {
-                  return product.id === "construction-calculator-pro" || product.id === "site-operations-trackers";
-                }
-                if (activeCategory === "automation") {
-                  return product.id === "whatsapp-automation";
-                }
-                return true;
-              }).map((product) => {
-                const isAvailable = product.isAvailable;
+            {/* Available Construction & Homeowner Toolkit Cards */}
+            {activeCategory !== "automation" && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+                {DIGITAL_PRODUCTS.filter((product) => {
+                  if (activeCategory === "construction" || activeCategory === "all") {
+                    return (
+                      product.id === "construction-calculator-pro" ||
+                      product.id === "site-operations-trackers" ||
+                      product.id === "homeowner-site-trackers"
+                    );
+                  }
+                  return false;
+                }).map((product) => {
+                  const isAvailable = product.isAvailable;
 
-                return (
-                  <div
-                    key={product.id}
-                    className={`flex flex-col rounded-2xl border transition-all duration-200 overflow-hidden bg-white shadow-xs ${
-                      isAvailable
-                        ? "border-slate-300 ring-1 ring-slate-900/5 hover:shadow-md"
-                        : "border-slate-200 bg-white/80"
-                    }`}
-                  >
-                    {/* Card Header & Badge */}
-                    <div className="p-5 sm:p-6 border-b border-slate-100 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between gap-3 mb-3">
-                          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                            {product.category}
-                          </span>
-                          <span
-                            className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide ${
-                              isAvailable
-                                ? "bg-[#172033] text-[#B9F36B]"
-                                : "bg-slate-100 text-slate-600 border border-slate-200"
-                            }`}
-                          >
-                            {product.availability}
-                          </span>
+                  return (
+                    <div
+                      key={product.id}
+                      className={`flex flex-col rounded-2xl border transition-all duration-200 overflow-hidden bg-white shadow-xs ${
+                        isAvailable
+                          ? "border-slate-300 ring-1 ring-slate-900/5 hover:shadow-md"
+                          : "border-slate-200 bg-white/80"
+                      }`}
+                    >
+                      {/* Card Header & Badge */}
+                      <div className="p-5 sm:p-6 border-b border-slate-100 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-3 mb-3">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                              {product.category}
+                            </span>
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide ${
+                                isAvailable
+                                  ? "bg-[#172033] text-[#B9F36B]"
+                                  : "bg-slate-100 text-slate-600 border border-slate-200"
+                              }`}
+                            >
+                              {product.availability}
+                            </span>
+                          </div>
+
+                          <h3 className="text-lg sm:text-xl font-bold text-[#172033] tracking-tight mb-2">
+                            {product.name}
+                          </h3>
+
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            {product.description}
+                          </p>
                         </div>
 
-                        <h3 className="text-lg sm:text-xl font-bold text-[#172033] tracking-tight mb-2">
-                          {product.name}
-                        </h3>
-
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                          {product.description}
-                        </p>
+                        {/* Product Facts */}
+                        <div className="space-y-1.5 pt-2 border-t border-slate-100">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                            {isAvailable ? "Included in Package:" : "Product Overview:"}
+                          </span>
+                          {product.facts.map((fact, idx) => (
+                            <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
+                              <CheckCircle2
+                                className={`w-4 h-4 shrink-0 mt-0.5 ${
+                                  isAvailable ? "text-[#65a30d]" : "text-slate-400"
+                                }`}
+                              />
+                              <span>{fact}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
 
-                      {/* Product Facts */}
-                      <div className="space-y-1.5 pt-2 border-t border-slate-100">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
-                          {isAvailable ? "Included in Package:" : "Product Overview:"}
-                        </span>
-                        {product.facts.map((fact, idx) => (
-                          <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
-                            <CheckCircle2
-                              className={`w-4 h-4 shrink-0 mt-0.5 ${
-                                isAvailable ? "text-[#65a30d]" : "text-slate-400"
-                              }`}
-                            />
-                            <span>{fact}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Card Footer: Pricing & Action */}
-                    <div className="p-4 sm:p-5 bg-slate-50/70 border-t border-slate-100">
-                      {isAvailable ? (
+                      {/* Card Footer: Pricing & Action */}
+                      <div className="p-4 sm:p-5 bg-slate-50/70 border-t border-slate-100">
                         <div className="mb-3">
                           <div className="flex items-baseline gap-2">
                             <span className="text-xl sm:text-2xl font-black text-[#172033]">
@@ -615,15 +629,7 @@ export default function HomePage() {
                             </span>
                           </div>
                         </div>
-                      ) : (
-                        <div className="mb-3">
-                          <span className="text-xs font-medium text-slate-500 italic block">
-                            Availability and pricing announced upon release.
-                          </span>
-                        </div>
-                      )}
 
-                      {isAvailable ? (
                         <Link
                           href={product.ctaHref}
                           className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#172033] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all cursor-pointer"
@@ -631,21 +637,48 @@ export default function HomePage() {
                           <span>{product.ctaText}</span>
                           <ArrowRight className="w-4 h-4 text-[#B9F36B]" />
                         </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleOpenDiscussion(`${product.name} Interest`)}
-                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                        >
-                          <Mail className="w-3.5 h-3.5 text-slate-600" />
-                          <span>{product.ctaText}</span>
-                        </button>
-                      )}
+                      </div>
                     </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Upcoming Release: WhatsApp Automation (Below the 3 Available Toolkits) */}
+            {(activeCategory === "all" || activeCategory === "automation") &&
+              DIGITAL_PRODUCTS.filter((p) => p.id === "whatsapp-automation").map((product) => (
+                <div
+                  key={product.id}
+                  className="mt-5 rounded-2xl border border-slate-200 bg-white/90 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
+                >
+                  <div className="space-y-1.5 max-w-2xl">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        {product.category}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                        {product.availability}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-[#172033] tracking-tight">
+                      {product.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {product.description}
+                    </p>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenDiscussion(`${product.name} Interest`)}
+                      className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-slate-600" />
+                      <span>{product.ctaText}</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
           </div>
         </section>
 
@@ -786,10 +819,22 @@ export default function HomePage() {
 
                   <a
                     href="mailto:support@thinktools.in?subject=Custom%20Solution%20Enquiry"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-semibold transition-colors"
+                    onClick={(e) => handleSupportEmailClick(e, "Custom Solution Enquiry")}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <Mail className="w-4 h-4 text-slate-300" />
-                    <span>Email Us: support@thinktools.in</span>
+                    <span>{supportCopied ? "Copied: support@thinktools.in" : "Email Us: support@thinktools.in"}</span>
+                  </a>
+
+                  <a
+                    href={`https://wa.me/918838742062?text=${encodeURIComponent(
+                      "Hi Thinktools! I'd like to discuss a custom calculator or software requirement."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    <span>WhatsApp Us</span>
                   </a>
                 </div>
               </div>
@@ -967,15 +1012,27 @@ export default function HomePage() {
                 >
                   <span>Discuss a Project</span>
                 </button>
+
+                <a
+                  href={`https://wa.me/918838742062?text=${encodeURIComponent(
+                    "Hi Thinktools! I have a question about Thinktools products or custom solutions."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-sm transition-all"
+                >
+                  <span>WhatsApp Us</span>
+                </a>
               </div>
 
               <p className="mt-4 text-xs text-slate-500">
                 Direct enquiries:{" "}
                 <a
                   href="mailto:support@thinktools.in"
-                  className="font-medium text-[#172033] underline hover:text-slate-800"
+                  onClick={(e) => handleSupportEmailClick(e)}
+                  className="font-medium text-[#172033] underline hover:text-slate-800 cursor-pointer"
                 >
-                  support@thinktools.in
+                  {supportCopied ? "Copied support@thinktools.in!" : "support@thinktools.in"}
                 </a>
               </p>
             </div>
@@ -986,7 +1043,10 @@ export default function HomePage() {
       {/* =========================================================================
           SECTION 9 — FOOTER
          ========================================================================= */}
+      {/* Footer */}
       <Footer />
+
+      <WhatsAppButton message="Hi Thinktools! I have a question about Construction Calculator Pro or custom solutions." />
 
       {/* Project Discussion & Requirement Modal */}
       <ProjectDiscussionModal

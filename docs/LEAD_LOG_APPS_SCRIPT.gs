@@ -17,7 +17,7 @@
  *    Unpaid checkouts only (auto-deleted when paid)
  */
 
-var SECRET = "00f3e9347a92fa6c8fcf406b6f72d8952a46d7315d77d76b";
+// Set SECRET in Apps Script: Project Settings -> Script Properties -> Key: SECRET
 var SALES_GID = 1283655229; // Your main Sales / Transactions tab
 var LEADS_SHEET_NAME = "Checkout Leads";
 
@@ -35,7 +35,8 @@ function doPost(e) {
     lock.waitLock(10000);
     var data = JSON.parse(e.postData.contents);
 
-    var isAuth = (data.secret && data.secret === SECRET) || (data.event === "payment.captured");
+    var expectedSecret = PropertiesService.getScriptProperties().getProperty("SECRET") || "";
+    var isAuth = Boolean(expectedSecret && data.secret && data.secret === expectedSecret);
     if (!isAuth) {
       return json_({ ok: false, error: "unauthorized" });
     }

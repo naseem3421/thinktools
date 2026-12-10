@@ -11,7 +11,7 @@ export default function WhatsAppButton({
   message = "Hi Thinktools! I have a question about Construction Calculator Pro before purchasing.",
   hasBottomBar = false,
 }: WhatsAppButtonProps) {
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919000000000";
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918838742062";
   const encodedMessage = encodeURIComponent(message);
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
 

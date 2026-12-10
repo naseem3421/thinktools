@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
+import Razorpay from "razorpay";
 import { sendOrderDeliveryEmail } from "@/lib/mailer";
 import { PRODUCTS, ADDON_PRODUCTS } from "@/data/products";
 import { logCheckoutLead } from "@/lib/leadLog";
@@ -115,9 +116,27 @@ export async function POST(request: Request) {
     const paymentId = payment.id || "";
     const amountPaise = Number(payment.amount || order.amount || 0);
 
+    // Fetch authoritative order notes from Razorpay server when order_id is present
+    let fetchedOrderNotes: Record<string, unknown> = {};
+    const keyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+    if (orderId && keyId && keySecret) {
+      try {
+        const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
+        const rzpOrder = (await razorpay.orders.fetch(orderId)) as {
+          notes?: Record<string, unknown>;
+        };
+        if (rzpOrder?.notes) {
+          fetchedOrderNotes = rzpOrder.notes;
+        }
+      } catch (fetchErr) {
+        console.warn("[Razorpay Webhook] Could not fetch order from Razorpay, falling back to webhook notes:", fetchErr);
+      }
+    }
+
     const notes = {
       ...(order.notes || {}),
       ...(payment.notes || {}),
+      ...fetchedOrderNotes,
     };
 
     const customerEmail =
@@ -167,8 +186,9 @@ export async function POST(request: Request) {
     const productObj = PRODUCTS[productSlug];
     const basePrice = productObj ? productObj.price : 299;
     const addonsTotal = validAddonIds.reduce((sum: number, id: string) => sum + (ADDON_PRODUCTS[id]?.price || 0), 0);
+    const isCompleteBundle = validAddonIds.length >= 6;
     const isBundleApplied = validAddonIds.length >= 3;
-    const bundleDiscount = isBundleApplied ? 97 : 0;
+    const bundleDiscount = isCompleteBundle ? 194 : isBundleApplied ? 97 : 0;
     const totalPriceInRupees = amountPaise > 0 ? Math.round(amountPaise / 100) : (basePrice + addonsTotal - bundleDiscount);
 
     const productTitle = productObj?.title || "Construction Calculator Pro";
@@ -219,6 +239,7 @@ export async function POST(request: Request) {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
+              secret: process.env.GOOGLE_SHEETS_LEADS_SECRET || "",
               event: "payment.captured",
               payload: {
                 payment: {
