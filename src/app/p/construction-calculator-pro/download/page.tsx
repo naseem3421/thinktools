@@ -66,6 +66,99 @@ function DownloadContent() {
   // Strictly require server-verified download token before showing downloads or firing Purchase
   const isAuthorized = verifyState === "verified";
 
+  const effectiveAddonIds = verifiedAddonIds.length > 0
+    ? verifiedAddonIds
+    : addonsParam
+    ? addonsParam.split(",").map((id) => id.trim()).filter(Boolean)
+    : [];
+
+  const purchasedAddons: AddonProduct[] = effectiveAddonIds
+    .map((id) => ADDON_PRODUCTS[id])
+    .filter(Boolean);
+
+  // Compute authoritative order value
+  const rawAmount = parseFloat(amountParam);
+  const calculatedBase = 299;
+  const calculatedAddons = purchasedAddons.reduce((sum, a) => sum + a.price, 0);
+  const calculatedDiscount = purchasedAddons.length >= 6 ? 194 : purchasedAddons.length >= 3 ? 97 : 0;
+  const defaultAmount = calculatedBase + calculatedAddons - calculatedDiscount;
+  const purchaseValue = !isNaN(rawAmount) && rawAmount > 0 ? rawAmount : defaultAmount;
+
+  // Exactly ONE browser-side Purchase event with matching eventID = "purchase_" + orderId
+  // Fired ONLY when server-verified token is confirmed; protected against reloads
+  const purchaseFiredRef = useRef(false);
+
+  useEffect(() => {
+    if (verifyState !== "verified") return;
+    if (!orderId || orderId === "TT-839201") return;
+    if (purchaseFiredRef.current) return;
+
+    const storageKey = `thinktools_purchased_${orderId}`;
+    try {
+      if (window.sessionStorage?.getItem(storageKey) || window.localStorage?.getItem(storageKey)) {
+        purchaseFiredRef.current = true;
+        return;
+      }
+    } catch {
+      // Ignore storage restrictions in private browsing modes
+    }
+
+    const eventId = `purchase_${String(orderId).trim()}`;
+    const productSlug = "construction-calculator-pro";
+    const contentIds = [productSlug, ...purchasedAddons.map((a) => a.id)];
+    const numItems = 1 + purchasedAddons.length;
+
+    // The Meta Pixel loads lazily, so fbq may not exist yet when this runs.
+    // Only mark the order as tracked once the event has really been sent.
+    const tryFire = (): boolean => {
+      if (typeof window.fbq !== "function") return false;
+      if (purchaseFiredRef.current) return true;
+      purchaseFiredRef.current = true;
+      try {
+        window.sessionStorage?.setItem(storageKey, "1");
+        window.localStorage?.setItem(storageKey, "1");
+      } catch {
+        // Ignore storage restrictions in private browsing modes
+      }
+
+      // 1. Meta Pixel Purchase with the same eventID the server (CAPI) uses, so Meta dedupes
+      window.fbq(
+        "track",
+        "Purchase",
+        {
+          value: purchaseValue,
+          currency: "INR",
+          content_ids: contentIds,
+          content_type: "product",
+          num_items: numItems,
+        },
+        { eventID: eventId }
+      );
+
+      // 2. GA4 purchase for consistency
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "purchase", {
+          transaction_id: String(orderId),
+          value: purchaseValue,
+          currency: "INR",
+          items: [
+            { item_id: productSlug, item_name: "Construction Calculator Pro" },
+            ...purchasedAddons.map((a) => ({ item_id: a.id, item_name: a.title })),
+          ],
+        });
+      }
+      return true;
+    };
+
+    if (tryFire()) return;
+    let attempts = 0;
+    const timer = setInterval(() => {
+      attempts += 1;
+      if (tryFire() || attempts >= 40) clearInterval(timer);
+    }, 500);
+    return () => clearInterval(timer);
+  }, [verifyState, orderId, purchaseValue, addonsParam]);
+
   if (verifyState === "checking") {
     return (
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center text-slate-600 text-sm">
@@ -141,94 +234,6 @@ function DownloadContent() {
 
   // Authorized path: Construct download URLs with signed token
   const mainDownloadUrl = `/api/download?file=main&token=${encodeURIComponent(token)}${orderId ? `&order_id=${encodeURIComponent(orderId)}` : ""}`;
-
-  const effectiveAddonIds = verifiedAddonIds.length > 0
-    ? verifiedAddonIds
-    : addonsParam
-    ? addonsParam.split(",").map((id) => id.trim()).filter(Boolean)
-    : [];
-
-  const purchasedAddons: AddonProduct[] = effectiveAddonIds
-    .map((id) => ADDON_PRODUCTS[id])
-    .filter(Boolean);
-
-  // Compute authoritative order value
-  const rawAmount = parseFloat(amountParam);
-  const calculatedBase = 299;
-  const calculatedAddons = purchasedAddons.reduce((sum, a) => sum + a.price, 0);
-  const calculatedDiscount = purchasedAddons.length >= 6 ? 194 : purchasedAddons.length >= 3 ? 97 : 0;
-  const defaultAmount = calculatedBase + calculatedAddons - calculatedDiscount;
-  const purchaseValue = !isNaN(rawAmount) && rawAmount > 0 ? rawAmount : defaultAmount;
-
-  // Exactly ONE browser-side Purchase event with matching eventID = "purchase_" + orderId
-  // Fired ONLY when server-verified token is confirmed; protected against reloads
-  const purchaseFiredRef = useRef(false);
-
-  useEffect(() => {
-    if (verifyState !== "verified") return;
-    if (!orderId || orderId === "TT-839201") return;
-    if (purchaseFiredRef.current) return;
-
-    const storageKey = `thinktools_purchased_${orderId}`;
-    try {
-      if (typeof window !== "undefined") {
-        const inSession = window.sessionStorage?.getItem(storageKey);
-        const inLocal = window.localStorage?.getItem(storageKey);
-        if (inSession || inLocal) {
-          purchaseFiredRef.current = true;
-          return;
-        }
-        window.sessionStorage?.setItem(storageKey, "1");
-        window.localStorage?.setItem(storageKey, "1");
-      }
-    } catch {
-      // Ignore storage restrictions in private browsing modes
-    }
-
-    purchaseFiredRef.current = true;
-
-    const eventId = `purchase_${String(orderId).trim()}`;
-    const productSlug = "construction-calculator-pro";
-    const contentIds = [productSlug, ...purchasedAddons.map((a) => a.id)];
-    const numItems = 1 + purchasedAddons.length;
-
-    // 1. Meta Pixel Purchase event with matching eventID and deduplication payload
-    if (typeof window !== "undefined" && typeof window.fbq === "function") {
-      window.fbq(
-        "track",
-        "Purchase",
-        {
-          value: purchaseValue,
-          currency: "INR",
-          content_ids: contentIds,
-          content_type: "product",
-          num_items: numItems,
-        },
-        { eventID: eventId }
-      );
-
-      if (process.env.NODE_ENV === "development") {
-        console.log("[Meta Tracking]", {
-          event_name: "Purchase",
-          event_id: eventId,
-          source: "browser",
-        });
-      }
-    }
-
-    // 2. GA4 Purchase event for consistency
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("event", "purchase", {
-        transaction_id: String(orderId),
-        value: purchaseValue,
-        currency: "INR",
-        items: [
-          { item_id: productSlug, item_name: "Construction Calculator Pro" },
-          ...purchasedAddons.map((a) => ({ item_id: a.id, item_name: a.title })),
-        ],
-      });
-    }
-  }, [verifyState, orderId, purchaseValue, addonsParam]);
 
   const displayGreeting = "Valued Builder";
   const displayEmail = "your registered email address";
