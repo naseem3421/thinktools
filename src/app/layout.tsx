@@ -119,7 +119,7 @@ export default function RootLayout({
         {/* Google Fonts */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@84..100,400..800&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Manrope:wght@500;600;700;800&display=swap"
         />
 
         {/* Preconnect & DNS-Prefetch for tracking, clarity & payments */}

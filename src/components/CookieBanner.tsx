@@ -23,6 +23,7 @@ export default function CookieBanner() {
   const handleAccept = () => {
     try {
       localStorage.setItem("thinktools_cookie_consent", "accepted");
+      window.dispatchEvent(new Event("thinktools_cookie_consent_accepted"));
     } catch {}
     setIsVisible(false);
   };

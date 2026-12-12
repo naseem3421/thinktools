@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "capi-param-builder-nodejs": "^1.3.2",
     "lucide-react": "^1.55.0",
+    "meta-capi-param-builder-clientjs": "^1.3.3",
     "next": "^16.4.6",
     "nodemailer": "^10.6.3",
     "razorpay": "^2.9.8",

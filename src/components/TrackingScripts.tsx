@@ -11,7 +11,34 @@ declare global {
     _fbq?: unknown;
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    clientParamBuilder?: {
+      processAndCollectAllParams: (url: string, getIpFn?: () => Promise<string>) => Promise<Record<string, string>>;
+      getFbc: () => string;
+      getFbp: () => string;
+      getClientIpAddress: () => string;
+      getNormalizedAndHashedPII: (value: string, dataType: string) => string;
+    };
   }
+}
+
+async function fetchClientIpForParamBuilder(): Promise<string> {
+  try {
+    const res = await fetch("/api/client-ip", { cache: "no-store" });
+    if (!res.ok) return "";
+    return (await res.text()).trim();
+  } catch {
+    return "";
+  }
+}
+
+function runClientParamBuilder() {
+  if (typeof window === "undefined") return;
+  try {
+    if (localStorage.getItem("thinktools_cookie_consent") === "dismissed") return;
+  } catch {}
+  const builder = window.clientParamBuilder;
+  if (!builder || typeof builder.processAndCollectAllParams !== "function") return;
+  builder.processAndCollectAllParams(window.location.href, fetchClientIpForParamBuilder).catch(() => {});
 }
 
 export type TrackingEventName =
@@ -58,12 +85,16 @@ function createEventId(eventName: TrackingEventName): string {
 function sendServerEvent(eventName: TrackingEventName, eventId: string, params?: TrackingEventParams) {
   try {
     getVisitorId(); // make sure the tt_eid cookie exists so the server mirror can read it
+    const builder = window.clientParamBuilder;
     const payload = JSON.stringify({
       event_name: eventName,
       event_id: eventId,
       event_source_url: window.location.href,
       custom_data: params,
       user_hashes: getStoredHashes(),
+      fbp: builder?.getFbp?.() || undefined,
+      fbc: builder?.getFbc?.() || undefined,
+      client_ip_address: builder?.getClientIpAddress?.() || undefined,
     });
     if (typeof navigator.sendBeacon === "function") {
       navigator.sendBeacon("/api/track", new Blob([payload], { type: "application/json" }));
@@ -143,6 +174,7 @@ function MetaPixelRouteTracker() {
     // Only fire PageView if the URL actually changed during client-side navigation
     if (lastTrackedUrl.current !== currentUrl) {
       lastTrackedUrl.current = currentUrl;
+      runClientParamBuilder();
 
       if (typeof window !== "undefined" && typeof window.fbq === "function") {
         const eventID = createEventId("PageView");
@@ -183,8 +215,21 @@ export default function TrackingScripts() {
     }
   }, [pixelId]);
 
+  useEffect(() => {
+    const onConsent = () => runClientParamBuilder();
+    window.addEventListener("thinktools_cookie_consent_accepted", onConsent);
+    return () => window.removeEventListener("thinktools_cookie_consent_accepted", onConsent);
+  }, []);
+
   return (
     <>
+      {/* Meta Client-Side Parameter Builder SDK */}
+      <Script
+        id="meta-client-param-builder"
+        src="/vendor/clientParamBuilder.bundle.js"
+        strategy="afterInteractive"
+        onLoad={runClientParamBuilder}
+      />
       {/* Client-side route change tracker for App Router (wrapped in Suspense for useSearchParams) */}
       {(pixelId || gaId) && (
         <Suspense fallback={null}>

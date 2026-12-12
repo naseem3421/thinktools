@@ -66,82 +66,6 @@ function DownloadContent() {
   // Strictly require server-verified download token before showing downloads or firing Purchase
   const isAuthorized = verifyState === "verified";
 
-  if (verifyState === "checking") {
-    return (
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center text-slate-600 text-sm">
-        Verifying your purchase...
-      </div>
-    );
-  }
-
-  // If unauthorized, render the verification-required block immediately
-  if (!isAuthorized) {
-    return (
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center">
-        <div className="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white p-7 sm:p-12 border-2 border-amber-500/40 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/15 rounded-full blur-[90px] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-60 h-60 bg-blue-500/10 rounded-full blur-[80px] pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col items-center space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center shadow-inner">
-              <Lock className="w-8 h-8" />
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
-              <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
-              <span>Order Verification Required</span>
-            </div>
-
-            <div className="space-y-3 max-w-lg">
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                No Active Purchase Found
-              </h1>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                No active purchase found. If you have already purchased, please open the access link sent to your email. Otherwise, get your license below.
-              </p>
-            </div>
-
-            <div className="w-full pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                href="/p/construction-calculator-pro"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm shadow-xl shadow-amber-500/25 transition-all transform hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <span>Get Construction Calculator Pro (₹299 / ₹499)</span>
-                <ArrowRight className="w-4 h-4 stroke-[3]" />
-              </Link>
-            </div>
-
-            <div className="pt-4 border-t border-white/10 w-full text-xs text-slate-400 space-y-1">
-              <p>
-                Already paid? Check your inbox (or spam folder) for an email from{" "}
-                <strong className="text-slate-200">orders@thinktools.in</strong>.
-              </p>
-              <p>
-                Need assistance? Contact{" "}
-                <a href="mailto:orders@thinktools.in" className="text-amber-400 underline font-semibold">
-                  orders@thinktools.in
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs text-slate-600 hover:text-slate-900 font-semibold"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Thinktools Homepage</span>
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  // Authorized path: Construct download URLs with signed token
-  const mainDownloadUrl = `/api/download?file=main&token=${encodeURIComponent(token)}${orderId ? `&order_id=${encodeURIComponent(orderId)}` : ""}`;
-
   const effectiveAddonIds = verifiedAddonIds.length > 0
     ? verifiedAddonIds
     : addonsParam
@@ -229,6 +153,82 @@ function DownloadContent() {
       });
     }
   }, [verifyState, orderId, purchaseValue, addonsParam]);
+
+  if (verifyState === "checking") {
+    return (
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center text-slate-600 text-sm">
+        Verifying your purchase...
+      </div>
+    );
+  }
+
+  // If unauthorized, render the verification-required block immediately
+  if (!isAuthorized) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white p-7 sm:p-12 border-2 border-amber-500/40 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/15 rounded-full blur-[90px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-60 h-60 bg-blue-500/10 rounded-full blur-[80px] pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col items-center space-y-6">
+            <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center shadow-inner">
+              <Lock className="w-8 h-8" />
+            </div>
+
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
+              <span>Order Verification Required</span>
+            </div>
+
+            <div className="space-y-3 max-w-lg">
+              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                No Active Purchase Found
+              </h1>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                No active purchase found. If you have already purchased, please open the access link sent to your email. Otherwise, get your license below.
+              </p>
+            </div>
+
+            <div className="w-full pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                href="/p/construction-calculator-pro"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm shadow-xl shadow-amber-500/25 transition-all transform hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span>Get Construction Calculator Pro (₹299 / ₹499)</span>
+                <ArrowRight className="w-4 h-4 stroke-[3]" />
+              </Link>
+            </div>
+
+            <div className="pt-4 border-t border-white/10 w-full text-xs text-slate-400 space-y-1">
+              <p>
+                Already paid? Check your inbox (or spam folder) for an email from{" "}
+                <strong className="text-slate-200">orders@thinktools.in</strong>.
+              </p>
+              <p>
+                Need assistance? Contact{" "}
+                <a href="mailto:orders@thinktools.in" className="text-amber-400 underline font-semibold">
+                  orders@thinktools.in
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs text-slate-600 hover:text-slate-900 font-semibold"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Return to Thinktools Homepage</span>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // Authorized path: Construct download URLs with signed token
+  const mainDownloadUrl = `/api/download?file=main&token=${encodeURIComponent(token)}${orderId ? `&order_id=${encodeURIComponent(orderId)}` : ""}`;
 
   const displayGreeting = "Valued Builder";
   const displayEmail = "your registered email address";

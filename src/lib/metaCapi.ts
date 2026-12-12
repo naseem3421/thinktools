@@ -1,4 +1,10 @@
 import crypto from "crypto";
+import {
+  ParamBuilder,
+  PlainDataObject,
+  PII_DATA_TYPE,
+  type CookieSettings,
+} from "capi-param-builder-nodejs";
 
 /** SHA-256 hex digests captured in the browser (see src/lib/visitorIdentity.ts). */
 export interface CapiHashedIdentity {
@@ -53,6 +59,7 @@ export interface MetaCapiParams {
   user: CapiUserData;
   customData?: CapiCustomData;
   eventSourceUrl?: string;
+  referrerUrl?: string;
 }
 
 function sha256(val: string): string {
@@ -92,21 +99,37 @@ export async function sendMetaCapiEvent(params: MetaCapiParams): Promise<boolean
   }
 
   try {
+    const piiBuilder = new ParamBuilder(["thinktools.in"]);
     const userData: Record<string, unknown> = {};
 
     if (params.user.email && params.user.email.trim()) {
-      userData.em = [sha256(params.user.email)];
+      const normalized =
+        piiBuilder.getNormalizedAndHashedPII(params.user.email, PII_DATA_TYPE.EMAIL) ||
+        sha256(params.user.email);
+      userData.em = [normalized];
     }
 
     if (params.user.phone && params.user.phone.trim()) {
-      userData.ph = [sha256(normalizePhone(params.user.phone))];
+      const normalized =
+        piiBuilder.getNormalizedAndHashedPII(normalizePhone(params.user.phone), PII_DATA_TYPE.PHONE) ||
+        sha256(normalizePhone(params.user.phone));
+      userData.ph = [normalized];
     }
 
     if (params.user.name && params.user.name.trim()) {
       const parts = params.user.name.trim().split(/\s+/);
-      if (parts[0]) userData.fn = [sha256(parts[0])];
+      if (parts[0]) {
+        userData.fn = [
+          piiBuilder.getNormalizedAndHashedPII(parts[0], PII_DATA_TYPE.FIRST_NAME) ||
+            sha256(parts[0]),
+        ];
+      }
       if (parts.length > 1 && parts[parts.length - 1]) {
-        userData.ln = [sha256(parts[parts.length - 1])];
+        const last = parts[parts.length - 1];
+        userData.ln = [
+          piiBuilder.getNormalizedAndHashedPII(last, PII_DATA_TYPE.LAST_NAME) ||
+            sha256(last),
+        ];
       }
     }
 
@@ -138,7 +161,10 @@ export async function sendMetaCapiEvent(params: MetaCapiParams): Promise<boolean
 
     // Stable anonymous visitor id: lets Meta link every event from the same visitor
     if (params.user.externalId && VISITOR_ID_PATTERN.test(params.user.externalId)) {
-      userData.external_id = [sha256(params.user.externalId)];
+      userData.external_id = [
+        piiBuilder.getNormalizedAndHashedPII(params.user.externalId, PII_DATA_TYPE.EXTERNAL_ID) ||
+          sha256(params.user.externalId),
+      ];
     }
 
     // Customer details remembered by the browser (already hashed) fill whatever raw data did not provide
@@ -150,6 +176,11 @@ export async function sendMetaCapiEvent(params: MetaCapiParams): Promise<boolean
       if (!userData.ln && hashed.ln) userData.ln = [hashed.ln];
     }
 
+    // Default country for Indian audience (hashed via Parameter Builder)
+    userData.country = [
+      piiBuilder.getNormalizedAndHashedPII("in", PII_DATA_TYPE.COUNTRY) || sha256("in"),
+    ];
+
     const eventPayload: Record<string, unknown> = {
       event_name: params.eventName,
       event_time: Math.floor(Date.now() / 1000),
@@ -158,6 +189,10 @@ export async function sendMetaCapiEvent(params: MetaCapiParams): Promise<boolean
       action_source: "website",
       user_data: userData,
     };
+
+    if (params.referrerUrl) {
+      eventPayload.referrer_url = params.referrerUrl;
+    }
 
     if (params.customData) {
       eventPayload.custom_data = {
@@ -230,4 +265,79 @@ export function extractMetaCookies(
     fbc: fbcMatch ? safeDecode(fbcMatch[1]) : undefined,
     externalId: externalId && VISITOR_ID_PATTERN.test(externalId) ? externalId : undefined,
   };
+}
+
+export interface ServerParamBuilderResult {
+  fbc?: string;
+  fbp?: string;
+  clientIpAddress?: string;
+  referrerUrl?: string;
+  eventSourceUrl?: string;
+  cookiesToSet: CookieSettings[];
+}
+
+/**
+ * Processes an incoming Web Request using Meta's official ParamBuilder.processRequestFromContext()
+ * to extract fbc, fbp, client_ip_address, referrer_url, event_source_url, and suggested cookies.
+ */
+export function buildMetaParamsFromRequest(
+  request: Request,
+  explicitSourceUrl?: string
+): ServerParamBuilderResult {
+  try {
+    const parsedUrl = new URL(explicitSourceUrl || request.url);
+    const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || parsedUrl.host;
+    const queryParams: Record<string, string> = {};
+    parsedUrl.searchParams.forEach((value, key) => {
+      queryParams[key] = value;
+    });
+
+    const cookies: Record<string, string> = {};
+    const cookieHeader = request.headers.get("cookie") || "";
+    for (const part of cookieHeader.split(";")) {
+      const eqIdx = part.indexOf("=");
+      if (eqIdx === -1) continue;
+      const k = part.slice(0, eqIdx).trim();
+      const v = part.slice(eqIdx + 1).trim();
+      if (!k) continue;
+      try {
+        cookies[k] = decodeURIComponent(v);
+      } catch {
+        cookies[k] = v;
+      }
+    }
+
+    const referer = request.headers.get("referer");
+    const xForwardedFor = request.headers.get("x-forwarded-for");
+    const remoteAddress = request.headers.get("x-real-ip");
+    const scheme = parsedUrl.protocol.replace(/:$/, "") || "https";
+    const requestUri = `${parsedUrl.pathname}${parsedUrl.search}`;
+
+    const domainBase = host.split(":")[0] || "thinktools.in";
+    const builder = new ParamBuilder(
+      domainBase === "localhost" ? ["localhost"] : [domainBase, "thinktools.in"]
+    );
+    const context = new PlainDataObject(
+      host,
+      queryParams,
+      cookies,
+      referer,
+      xForwardedFor,
+      remoteAddress,
+      scheme,
+      requestUri
+    );
+    const cookiesToSet = builder.processRequestFromContext(context) || [];
+
+    return {
+      fbc: builder.getFbc() || undefined,
+      fbp: builder.getFbp() || undefined,
+      clientIpAddress: builder.getClientIpAddress() || undefined,
+      referrerUrl: builder.getReferrerUrl() || undefined,
+      eventSourceUrl: builder.getEventSourceUrl() || undefined,
+      cookiesToSet,
+    };
+  } catch {
+    return { cookiesToSet: [] };
+  }
 }

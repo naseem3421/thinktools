@@ -199,7 +199,7 @@ function GatewayContent() {
               No subscription · Sent to your email · Needs Microsoft Excel
             </p>
             <p className="text-xs sm:text-sm font-bold text-slate-900 pt-0.5">
-              10+ years building homes
+              Designed with Experience of 10+ Years in Construction
             </p>
           </div>
 

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import ConstructionServicesTeaser from "@/components/construction-services/ConstructionServicesTeaser";
 import {
   CheckCircle2,
   Download,
@@ -1419,6 +1420,8 @@ export default function ConstructionCalculatorLanding({
             </div>
           </div>
         </section>
+
+        <ConstructionServicesTeaser role={role} />
 
         {/* 7. FREQUENTLY ASKED QUESTIONS (MERGED WITH BUILDERS ASK US) */}
         <section className="py-6 sm:py-9 max-w-3xl mx-auto px-3.5 sm:px-6">

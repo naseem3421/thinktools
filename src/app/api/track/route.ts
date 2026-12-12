@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
-import { sendMetaCapiEvent, extractMetaCookies, sanitizeHashedIdentity, CapiCustomData } from "@/lib/metaCapi";
+import {
+  sendMetaCapiEvent,
+  extractMetaCookies,
+  sanitizeHashedIdentity,
+  buildMetaParamsFromRequest,
+  CapiCustomData,
+} from "@/lib/metaCapi";
 
 // Only browsing events are accepted here. InitiateCheckout and Purchase are sent
 // exclusively from create-order / verify-payment so they cannot be spoofed.
@@ -61,23 +67,38 @@ export async function POST(request: Request) {
     undefined;
   const userAgent = request.headers.get("user-agent") || undefined;
   const { fbp, fbc, externalId } = extractMetaCookies(request.headers.get("cookie"));
+  const paramResult = buildMetaParamsFromRequest(request, body.event_source_url);
+
+  const clientFbp = typeof body.fbp === "string" ? body.fbp.slice(0, 200) : undefined;
+  const clientFbc = typeof body.fbc === "string" ? body.fbc.slice(0, 512) : undefined;
+  const clientIpParam = typeof body.client_ip_address === "string" ? body.client_ip_address.slice(0, 100) : undefined;
 
   sendMetaCapiEvent({
     eventName: body.event_name,
     eventId: body.event_id,
     user: {
-      ip: clientIp,
+      ip: paramResult.clientIpAddress || clientIpParam || clientIp,
       userAgent,
-      fbp,
-      fbc,
+      fbp: paramResult.fbp || clientFbp || fbp,
+      fbc: paramResult.fbc || clientFbc || fbc,
       externalId,
       hashed: sanitizeHashedIdentity(body.user_hashes),
     },
     customData: sanitizeCustomData(body.custom_data),
-    eventSourceUrl: body.event_source_url,
+    eventSourceUrl: body.event_source_url || paramResult.eventSourceUrl,
+    referrerUrl: paramResult.referrerUrl,
   }).catch((capiErr) => {
     console.error(`Async Meta CAPI ${body.event_name} delivery error:`, capiErr);
   });
 
-  return new NextResponse(null, { status: 204 });
+  const response = new NextResponse(null, { status: 204 });
+  for (const cookie of paramResult.cookiesToSet) {
+    response.cookies.set(cookie.name, cookie.value, {
+      maxAge: cookie.maxAge,
+      path: "/",
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    });
+  }
+  return response;
 }

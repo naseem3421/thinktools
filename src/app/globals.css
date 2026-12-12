@@ -112,3 +112,83 @@
 .animate-two-color-blink {
   animation: two-color-blink 1.8s ease-in-out infinite;
 }
+
+/* Construction Pro Services Typography & Hero Pen-Mark Draw Sequence */
+.font-archivo {
+  font-family: 'Archivo', var(--font-heading);
+}
+
+.font-archivo-heading {
+  font-family: 'Archivo', var(--font-heading);
+  font-variation-settings: 'wdth' 84, 'wght' 780;
+  font-weight: 780;
+}
+
+.font-kalam {
+  font-family: 'Kalam', cursive;
+}
+
+@keyframes pen-stroke-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pen-highlight-sweep {
+  from {
+    transform: scaleX(0);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pen-note-fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pen-draw-path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: pen-stroke-draw 0.65s ease-out forwards;
+  animation-delay: var(--pen-delay, 0.2s);
+}
+
+.pen-highlight-mark {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: pen-highlight-sweep 0.55s ease-out forwards;
+  animation-delay: var(--pen-delay, 1.5s);
+}
+
+.pen-note-animate {
+  opacity: 0;
+  animation: pen-note-fade 0.45s ease-out forwards;
+  animation-delay: var(--pen-delay, 2.3s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pen-draw-path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .pen-highlight-mark {
+    transform: scaleX(1);
+    animation: none;
+  }
+  .pen-note-animate {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
