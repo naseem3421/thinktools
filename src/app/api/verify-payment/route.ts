@@ -206,19 +206,29 @@ export async function POST(request: Request) {
     // Automatically dispatch instant digital delivery email with download links
     if (recipientEmail && shouldSendEmail) {
       const emailKey = razorpay_order_id || razorpay_payment_id;
-      sendOrderDeliveryEmail({
-        toEmail: recipientEmail,
-        customerName: body.customer_name || body.name || "Valued Builder",
-        orderId: razorpay_order_id,
-        paymentId: razorpay_payment_id,
-        productTitle: fullOrderTitle,
-        addonIds: validAddonIds,
-      })
-        .then((res) => (res.success ? markEmailSent(emailKey) : releaseEmailClaim(emailKey)))
-        .catch((emailErr) => {
-          console.error("Async email delivery error:", emailErr);
-          void releaseEmailClaim(emailKey);
+      try {
+        const emailPromise = sendOrderDeliveryEmail({
+          toEmail: recipientEmail,
+          customerName: body.customer_name || body.name || "Valued Builder",
+          orderId: razorpay_order_id,
+          paymentId: razorpay_payment_id,
+          productTitle: fullOrderTitle,
+          addonIds: validAddonIds,
         });
+        const timeoutPromise = new Promise<{ success: false; message: string }>((resolve) =>
+          setTimeout(() => resolve({ success: false, message: "SMTP timeout" }), 8000)
+        );
+        const emailRes = await Promise.race([emailPromise, timeoutPromise]);
+        if (emailRes.success) {
+          await markEmailSent(emailKey);
+        } else {
+          await releaseEmailClaim(emailKey);
+          console.error("Email delivery failed or timed out:", emailRes.message);
+        }
+      } catch (emailErr) {
+        console.error("Email delivery error:", emailErr);
+        await releaseEmailClaim(emailKey);
+      }
     }
 
     // Single authoritative CAPI Purchase dispatch with persistent atomic idempotency
