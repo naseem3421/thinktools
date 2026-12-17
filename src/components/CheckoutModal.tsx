@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { X, Lock, Check, AlertCircle, ShieldCheck, Sparkles, Play, ArrowLeft, ArrowRight } from "lucide-react";
-import { Product, ADDON_PRODUCTS, AddonProduct, HOMEOWNER_ADDON_IDS, CONTRACTOR_ADDON_IDS, REEL_VIDEOS } from "@/data/products";
+import { Product, ADDON_PRODUCTS, AddonProduct, HOMEOWNER_ADDON_IDS, CONTRACTOR_ADDON_IDS, REEL_VIDEOS, calculateOrderPricing } from "@/data/products";
 import { trackEvent } from "@/components/TrackingScripts";
 import { rememberCustomer } from "@/lib/visitorIdentity";
 
@@ -187,14 +187,11 @@ export default function CheckoutModal({
   };
 
   // Authoritatively compute total with selected add-ons and bundle discount
-  const selectedAddons: AddonProduct[] = (activeAddonIds || [])
-    .map((id) => ADDON_PRODUCTS[id])
-    .filter(Boolean);
-  const addonsSubtotal = selectedAddons.reduce((sum, item) => sum + item.price, 0);
-  const isCompleteBundle = (activeAddonIds || []).length >= 6;
-  const isBundleApplied = (activeAddonIds || []).length >= 3;
-  const bundleDiscount = isCompleteBundle ? 194 : isBundleApplied ? 97 : 0;
-  const grandTotal = product.price + addonsSubtotal - bundleDiscount;
+  const pricing = calculateOrderPricing(product.slug, activeAddonIds || []);
+  const addonsSubtotal = pricing.addonsSubtotal;
+  const isCompleteBundle = pricing.isCompleteBundle;
+  const bundleDiscount = pricing.bundleDiscount;
+  const grandTotal = pricing.totalPriceInRupees;
 
   if (!isOpen) return null;
 
@@ -282,11 +279,9 @@ export default function CheckoutModal({
     const finalAddons: AddonProduct[] = finalAddonIds
       .map((id) => ADDON_PRODUCTS[id])
       .filter(Boolean);
-    const finalSubtotal = finalAddons.reduce((sum, item) => sum + item.price, 0);
-    const finalDiscount =
-      finalAddonIds.length >= 6 ? 194 : finalAddonIds.length >= 3 ? 97 : 0;
-    const finalTotal = product.price + finalSubtotal - finalDiscount;
-    const finalAmountInPaise = Math.round(finalTotal * 100);
+    const finalPricing = calculateOrderPricing(product.slug, finalAddonIds);
+    const finalTotal = finalPricing.totalPriceInRupees;
+    const finalAmountInPaise = finalPricing.totalAmountPaise;
     const finalRole =
       finalAddonIds.length >= 6 ? "all" : activeRole;
 
@@ -507,7 +502,7 @@ export default function CheckoutModal({
                       {product.title}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-0.5">
-                      44 connected sheets (.xlsx) · 4 Starter Plans · 2 Examples · 13 PDF guides
+                      53 connected sheets (.xlsx) · 4 Starter Plans · 2 Examples · 13 PDF guides
                     </p>
                   </div>
                 </div>
@@ -693,8 +688,8 @@ export default function CheckoutModal({
                       {activeRole === "all"
                         ? "All 6 Tools (Homeowner + Contractor)"
                         : activeRole === "contractor"
-                        ? "Contractor Tools (₹99 each)"
-                        : "Homeowner Tools (₹99 each)"}
+                        ? `Contractor Tools (₹${pricing.addonUnitPrice} each)`
+                        : `Homeowner Tools (₹${pricing.addonUnitPrice} each)`}
                     </span>
                     <button
                       type="button"
@@ -704,10 +699,10 @@ export default function CheckoutModal({
                       {activeRole === "all"
                         ? allTabSelected
                           ? "Clear all 6"
-                          : "Add all 6 (₹699 · Save ₹194)"
+                          : `Add all 6 (₹${pricing.bundle6Total.toLocaleString("en-IN")} · Save ₹${pricing.bundle6Discount})`
                         : allTabSelected
                         ? "Clear these 3"
-                        : "Add all 3 (Save ₹97)"}
+                        : `Add all 3 (Save ₹${pricing.bundle3Discount})`}
                     </button>
                   </div>
 
@@ -774,7 +769,7 @@ export default function CheckoutModal({
                       </div>
                       <div className="text-right shrink-0">
                         <span className="font-mono font-bold text-xs text-amber-400">
-                          +₹{addon.price}
+                          +₹{pricing.addonUnitPrice}
                         </span>
                       </div>
                     </div>

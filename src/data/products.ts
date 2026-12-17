@@ -184,7 +184,7 @@ export const PRODUCTS: Record<string, Product> = {
     originalPrice: 999,
     currency: "INR",
     currencySymbol: "₹",
-    badge: "44 Connected Sheets · 5-Min Demo · 2 Finished Examples · 13 PDF Guides · 7 Bonuses",
+    badge: "53 Connected Sheets · 5-Min Demo · 2 Finished Examples · 13 PDF Guides · 7 Bonuses",
     unitsSupported: [
       "Feet & Inches (Indian Construction Practice)",
       "Metres & Millimetres (Metric Units)"
@@ -196,7 +196,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Instant Digital Download • One-Time Payment"
     ],
     summary:
-      "Construction Calculator Pro is one Excel workbook (44 tabs) that takes your room sizes and local rates and gives you a full cost estimate, a material buying list, a stage-wise budget, a payment and cash-flow plan, a schedule, and a client-ready report. Includes 4 starter plans (2BHK, 3BHK, Villa, Renovation) for an instant estimate, beginner/pro mode, yellow input cells with locked green formula cells, and an Additional Works tab for sump, septic, compound wall, and gates.",
+      "Construction Calculator Pro is one Excel workbook (53 tabs) that takes your room sizes and local rates and gives you a full cost estimate, a material buying list, a stage-wise budget, a payment and cash-flow plan, a schedule, and a client-ready report. Includes 4 starter plans (2BHK, 3BHK, Villa, Renovation) for an instant estimate, beginner/pro mode, yellow input cells with locked green formula cells, and an Additional Works tab for sump, septic, compound wall, and gates.",
     targetAudience: [
       {
         title: "Homeowner Building a House",
@@ -262,402 +262,482 @@ export const PRODUCTS: Record<string, Product> = {
     ],
     workbookSheets: [
       {
-        number: 1,
-        name: "Home",
-        category: "Guided Start",
-        part: "Part 1 · Guided Start",
-        description: "Main hub displaying Estimated Total, Headroom vs. Target budget, and quick links to every section.",
-        userEnters: "Nothing (Auto-reads project totals and target budget)",
-        userGets: "Instant project overview and one-click navigation across all 44 tabs"
+            "number": 1,
+            "name": "Home",
+            "category": "Guided Start",
+            "part": "Part 1 · Guided Start",
+            "description": "Main project hub displaying Estimated Total, Headroom vs. Target budget, and quick links to every section.",
+            "userEnters": "Nothing (auto-reads project totals and target budget)",
+            "userGets": "Instant project overview and one-click navigation across all 53 tabs"
       },
       {
-        number: 2,
-        name: "Start Here",
-        category: "Guided Start",
-        part: "Part 1 · Guided Start",
-        description: "Interactive map of all tabs in colour-coded groups, live status ticks, and Beginner / Pro mode switcher.",
-        userEnters: "Pick Beginner Mode (shows how-to panels) or Pro Mode (clean screen)",
-        userGets: "Live progress roadmap, colour-coded tab index, active tab checklist"
+            "number": 2,
+            "name": "Start Here",
+            "category": "Guided Start",
+            "part": "Part 1 · Guided Start",
+            "description": "Interactive map of all 53 tabs in colour-coded groups, live status ticks, and Beginner / Pro mode switcher.",
+            "userEnters": "Pick Beginner Mode (shows how-to panels) or Pro Mode (clean screen)",
+            "userGets": "Live progress roadmap, colour-coded tab index, and active tab checklist"
       },
       {
-        number: 3,
-        name: "Quick Start",
-        category: "Guided Start",
-        part: "Part 1 · Guided Start",
-        description: "Answer six simple questions to initialize the entire project and view live cost and quantity totals in minutes.",
-        userEnters: "Project name, client, built-up area, budget, city, and units (Feet or Metres)",
-        userGets: "Whole workbook populated; instant starting estimate and recommended tab order"
+            "number": 3,
+            "name": "Quick Start",
+            "category": "Guided Start",
+            "part": "Part 1 · Guided Start",
+            "description": "Answer six simple questions to initialize the entire project and view live cost and quantity totals in minutes.",
+            "userEnters": "Project name, client, built-up area, budget, city, and units (Feet or Metres)",
+            "userGets": "Whole workbook populated with instant starting estimate and recommended tab order"
       },
       {
-        number: 4,
-        name: "Quick Estimate",
-        category: "Guided Start",
-        part: "Part 1 · Guided Start",
-        description: "One-minute rough budget and material list (cement, steel, bricks, sand) based on your built-up area thumb rules.",
-        userEnters: "Built-up area (sq ft or sq m), finish level (Basic, Standard, Premium)",
-        userGets: "Instant thumb-rule material quantities and rough budget comparison range"
+            "number": 4,
+            "name": "Quick Estimate",
+            "category": "Guided Start",
+            "part": "Part 1 · Guided Start",
+            "description": "One-minute rough budget and material list (cement, steel, bricks, sand) based on built-up area thumb rules.",
+            "userEnters": "Built-up area (sq ft or sq m) and finish level (Basic, Standard, Premium)",
+            "userGets": "Instant thumb-rule material quantities and rough budget comparison range"
       },
       {
-        number: 5,
-        name: "Setup",
-        category: "Guided Start",
-        part: "Part 1 · Guided Start",
-        description: "Project parameters, unit conversion engine, contingency %, and company details for reports.",
-        userEnters: "Company name, phone, GST number, logo box, contingency % (10% default)",
-        userGets: "Business details populate Client Report and Quotation automatically"
+            "number": 5,
+            "name": "Mini BOQ",
+            "category": "Guided Start",
+            "part": "Part 1 · Guided Start",
+            "description": "Compact 1-page Bill of Quantities summarizing major construction stages and thumb-rule quantities for fast checks.",
+            "userEnters": "Built-up area, number of floors, and finish tier",
+            "userGets": "Quick stage-wise Mini BOQ summary before full room-by-room measurement"
       },
       {
-        number: 6,
-        name: "Room Area",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Calculates carpet area, built-up area, and room-by-room dimensions for up to 12 rooms.",
-        userEnters: "Room name, length, width, count (pre-filled from starter plan)",
-        userGets: "Carpet area per room (sq ft & sq m), total floor area, room proportions"
+            "number": 6,
+            "name": "Setup",
+            "category": "Guided Start",
+            "part": "Part 1 · Guided Start",
+            "description": "Project parameters, unit conversion engine, contingency %, and company details for client reports.",
+            "userEnters": "Company name, phone, GST number, contingency % (10% default)",
+            "userGets": "Business details populate Client Report and Quotation automatically"
       },
       {
-        number: 7,
-        name: "Earthwork",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Excavation volumes for foundation footings, trenches, and surplus soil cart-away.",
-        userEnters: "Length, width, depth, count of pits/trenches; safety allowance",
-        userGets: "Total volume to dig (cu.ft / cu.m) and excavation labor cost"
+            "number": 7,
+            "name": "Rates",
+            "category": "Rates & Setup",
+            "part": "Part 2 · Rates & Setup",
+            "description": "Central material and labour price list (cement, steel, sand, bricks, tiles, wages) with 90-day staleness warning.",
+            "userEnters": "Local city rates or choose pre-filled sample city rates",
+            "userGets": "Single rate change updates all 53 sheets, BOQ, and Cash Flow automatically"
       },
       {
-        number: 8,
-        name: "Paint & Tiles",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Net interior wall areas with doors/windows deducted; calculates primer, paint litres, and tile box counts.",
-        userEnters: "Wall heights, openings per room, tile sizes & coverage",
-        userGets: "Net wall area, primer & paint litres, tile box counts, and finishing costs"
+            "number": 8,
+            "name": "Rate Sets",
+            "category": "Rates & Setup",
+            "part": "Part 2 · Rates & Setup",
+            "description": "Pre-built city rate presets (Chennai, Bengaluru, Mumbai, Delhi, Hyderabad, Pune, etc.) for instant loading.",
+            "userEnters": "Select active city preset or custom tier",
+            "userGets": "Populates realistic local baseline rates across the workbook"
       },
       {
-        number: 9,
-        name: "Exterior & Roof",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Outside building perimeter, exterior wall weather-proof paint coverage, and flat terrace waterproofing area.",
-        userEnters: "Outside wall length, height, openings; flat roof dimensions",
-        userGets: "Exterior paint litres, painting labor, terrace waterproofing cost"
+            "number": 9,
+            "name": "Rate Library",
+            "category": "Rates & Setup",
+            "part": "Part 2 · Rates & Setup",
+            "description": "Historical database of material and labour quotes across different suppliers and cities for future reference.",
+            "userEnters": "Material item, unit, city, supplier name, quoted rate, and date",
+            "userGets": "Searchable reference library of past quotes for future projects"
       },
       {
-        number: 10,
-        name: "Concrete",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Footings, plinth beams, columns, lintels, and roof slabs concrete volume with nominal mix ratios (M15, M20, M25).",
-        userEnters: "Member dimensions, mix ratio from drawings (M15, M20, or M25)",
-        userGets: "Wet & dry concrete volume, cement bags, sand, aggregate, cost"
+            "number": 10,
+            "name": "Rate Quotes",
+            "category": "Rates & Setup",
+            "part": "Part 2 · Rates & Setup",
+            "description": "Side-by-side supplier quote log to compare dealer rates for cement, steel, blocks, and aggregates.",
+            "userEnters": "Supplier quotes, GST %, delivery charges, and credit terms",
+            "userGets": "Highlights lowest landed supplier rate per material"
       },
       {
-        number: 11,
-        name: "Bricks & Blocks",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "External 9-inch and internal 4.5-inch wall masonry quantities; supports red bricks and AAC blocks with breakage margins.",
-        userEnters: "Wall length, height, thickness; standard brick or AAC block sizes",
-        userGets: "Total brick / AAC block count, mortar cement bags, masonry labor"
+            "number": 11,
+            "name": "Room Area",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Calculates carpet area, built-up area, and room-by-room dimensions for up to 12 rooms.",
+            "userEnters": "Room name, length, width, count (pre-filled from starter plan)",
+            "userGets": "Carpet area per room (sq ft & sq m), total floor area, and room proportions"
       },
       {
-        number: 12,
-        name: "Plaster",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Internal wall, ceiling, and external plastering volume using areas linked automatically from Paint & Tiles.",
-        userEnters: "Plaster thickness (12mm/15mm/20mm), cement-sand ratio, wastage %",
-        userGets: "Cement bags, sand volume, material cost, and plastering labor"
+            "number": 12,
+            "name": "Earthwork",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Excavation volumes for foundation footings, trenches, anti-termite area, and surplus soil cart-away.",
+            "userEnters": "Length, width, depth, count of pits/trenches, and safety allowance",
+            "userGets": "Total volume to dig (cu.ft / cu.m) and excavation labour cost"
       },
       {
-        number: 13,
-        name: "Steel",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Theoretical rebar steel calculator using standard IS:1786 D²/162 formula across 8mm to 25mm bars.",
-        userEnters: "Bar diameter (8, 10, 12, 16, 20mm), bar length, number of bars",
-        userGets: "Weight in kg and metric tonnes; total rebar cost with cutting wastage"
+            "number": 13,
+            "name": "Foundation & Plinth",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Detailed substructure takeoff for PCC bed, isolated footings, plinth beams, and backfilling.",
+            "userEnters": "Footing sizes, PCC thickness, plinth beam dimensions, and mix grade",
+            "userGets": "Substructure concrete, steel, formwork, and backfilling quantities"
       },
       {
-        number: 14,
-        name: "Services",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Plumbing fixture inlets/outlets and electrical light/switch point tally with unit rates.",
-        userEnters: "Count of plumbing points and electrical switch points; rate per point",
-        userGets: "Total plumbing & electrical point contracting estimates"
+            "number": 14,
+            "name": "Concrete",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Footings, plinth beams, columns, lintels, and roof slabs concrete volume with nominal mix ratios (M15, M20, M25).",
+            "userEnters": "Member dimensions and mix ratio from drawings (M15, M20, or M25)",
+            "userGets": "Wet & dry concrete volume, cement bags, sand, aggregate, and concrete cost"
       },
       {
-        number: 15,
-        name: "Doors & Windows",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Schedule of doors and windows by type, size, and rate (sq ft rate or rate per piece) feeding Cost Estimate.",
-        userEnters: "Door & window types, width, height, count, unit rates or piece prices",
-        userGets: "Itemized schedule of openings and automated total doors/windows cost"
+            "number": 15,
+            "name": "Formwork",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Shuttering and centering area calculations for footings, columns, beams, and slabs.",
+            "userEnters": "Concrete member dimensions and shuttering rate per sq ft",
+            "userGets": "Total formwork area (sq ft / sq m) and shuttering labour/hire cost"
       },
       {
-        number: 16,
-        name: "Additional Works",
-        category: "Measure & Quantify",
-        part: "Part 2 · Measure & Quantify",
-        description: "Covers the essential extras most estimates miss: Sump & overhead tank, septic tank, compound wall, gates, borewell, rainwater pit, staircase, and extras checklist.",
-        userEnters: "People count, tank sizes, wall length/height, gate size, borewell depth",
-        userGets: "Exact materials & costs that flow automatically into Cost Estimate & Order List"
+            "number": 16,
+            "name": "Steel",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Rebar weight breakdown by bar diameter (8mm, 10mm, 12mm, 16mm, 20mm) and binding wire.",
+            "userEnters": "Bar lengths, counts per member (or kg/sq.ft thumb rule), and scrap %",
+            "userGets": "Total steel tonnage (MT / kg), binding wire kg, and steel cost"
       },
       {
-        number: 17,
-        name: "Material Compare",
-        category: "Cost & Budget",
-        part: "Part 3 · Cost & Budget",
-        description: "Side-by-side trade-off matrix: Red Brick vs AAC Block vs Fly-Ash walls, and M15 vs M20 vs M25 concrete.",
-        userEnters: "Select material option and local quoted rates",
-        userGets: "Direct comparison on total cost, execution time, and dead weight"
+            "number": 17,
+            "name": "Bricks & Blocks",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "External 9-inch and internal 4.5-inch wall masonry quantities; supports red bricks and AAC blocks with breakage margins.",
+            "userEnters": "Wall length, height, thickness, and standard brick or AAC block sizes",
+            "userGets": "Total brick / AAC block count, mortar cement bags, and masonry labour"
       },
       {
-        number: 18,
-        name: "Cost Estimate",
-        category: "Cost & Budget",
-        part: "Part 3 · Cost & Budget",
-        description: "Master estimate itemized across 20 cost lines, contingency, GST, total budget, and cost per sq ft.",
-        userEnters: "Specialized scopes (sanitaryware, kitchen, doors), actual spend",
-        userGets: "Complete itemized estimate, 10% contingency, GST, cost per sq ft"
+            "number": 18,
+            "name": "Plaster",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Internal wall, ceiling, and external plastering volume using net areas linked automatically from walls and openings.",
+            "userEnters": "Plaster thickness (12mm/15mm/20mm), cement-sand ratio, and wastage %",
+            "userGets": "Cement bags, sand volume, material cost, and plastering labour"
       },
       {
-        number: 19,
-        name: "My Extra Works",
-        category: "Cost & Budget",
-        part: "Part 3 · Cost & Budget",
-        description: "Custom tracker for extra site items, scope additions, and owner-approved variations beyond the base plan.",
-        userEnters: "Custom extra item description, unit, quantity, and agreed rate",
-        userGets: "Itemized extra works subtotal flowing directly into Cost Estimate"
+            "number": 19,
+            "name": "Doors & Windows",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Schedule of main doors, bedroom frames, UPVC/aluminium windows, ventilators, and hardware.",
+            "userEnters": "Opening sizes, counts, frame wood/UPVC type, and hardware allowance",
+            "userGets": "Total joinery cost, opening deduction areas, and shutter/frame count"
       },
       {
-        number: 20,
-        name: "Room Costs",
-        category: "Cost & Budget",
-        part: "Part 3 · Cost & Budget",
-        description: "Automated cost breakdown showing the finish cost and percentage share of each individual room.",
-        userEnters: "Nothing (Automatically reads from Paint & Tiles and Room Area)",
-        userGets: "Finish cost per room and each room's % share of finishing spend"
+            "number": 20,
+            "name": "Services",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Plumbing piping runs, sanitary fixtures, electrical conduits, switches, DB boxes, and wiring points.",
+            "userEnters": "Number of bathrooms, kitchen points, rooms, and fixture quality level",
+            "userGets": "Plumbing & electrical material + labour cost breakdown"
       },
       {
-        number: 21,
-        name: "Stage Budget",
-        category: "Cost & Budget",
-        part: "Part 3 · Cost & Budget",
-        description: "Splits construction spend into 9 construction stages against target percentages you set.",
-        userEnters: "Target % share for each of the 9 stages (foundation to finishes)",
-        userGets: "Estimate vs target per stage, variance flag, budget share chart"
+            "number": 21,
+            "name": "Paint & Tiles",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Net interior wall areas with doors/windows deducted; calculates primer, putty, paint litres, and tile boxes.",
+            "userEnters": "Wall heights, openings per room, tile sizes, and paint coverage",
+            "userGets": "Net wall area, primer & paint litres, tile box counts, and finishing costs"
       },
       {
-        number: 22,
-        name: "What-If",
-        category: "Cost & Budget",
-        part: "Part 3 · Cost & Budget",
-        description: "Price sensitivity simulator: test steel, cement, or labour rates 5% to 20% higher or lower to see price-rise risk.",
-        userEnters: "Percentage change for key materials or labour (-20% to +20%)",
-        userGets: "Impact on total project cost, cost per sq ft, and contingency buffer"
+            "number": 22,
+            "name": "Finishes & Fittings",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Granite countertops, staircase railings, bathroom accessories, mirrors, and hardware fittings.",
+            "userEnters": "Countertop length, railing running feet, and fitting counts",
+            "userGets": "Itemized finishing & hardware budget rolled into project cost"
       },
       {
-        number: 23,
-        name: "Cash Flow",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Month-by-month cash requirement forecast built from the timeline and stage budget against actual payments.",
-        userEnters: "Estimated stage durations and monthly inflow targets",
-        userGets: "Monthly cash demand forecast: know exactly what to arrange for next 3 months"
+            "number": 23,
+            "name": "Exterior & Roof",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Outside building perimeter, exterior weather-proof paint coverage, and flat terrace waterproofing area.",
+            "userEnters": "Outside wall length, height, openings, and flat roof dimensions",
+            "userGets": "Exterior paint litres, painting labour, and terrace waterproofing cost"
       },
       {
-        number: 24,
-        name: "Stage Checklist",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Mandatory quality and verification checks before moving to the next stage or releasing funds.",
-        userEnters: "Check status (Done/Pending), date, inspector name, site notes",
-        userGets: "Readiness clearance before paying contractors or starting next phase"
+            "number": 24,
+            "name": "More Work Items",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Custom scope worksheet for miscellaneous civil, fabrication, false ceiling, and elevation items.",
+            "userEnters": "Item description, unit, quantity, and unit rate",
+            "userGets": "Custom work totals linked automatically into BOQ and Cost Estimate"
       },
       {
-        number: 25,
-        name: "Order List",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Consolidated material purchase list with wastage buffers and costs grouped by construction stage.",
-        userEnters: "Wastage allowance % (e.g. 5%), selected supplier, order-by date",
-        userGets: "Itemized buying list ready to hand to suppliers or compare with quotes"
+            "number": 25,
+            "name": "Additional Works",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Calculates underground sump, septic tank, compound wall, main gate, rainwater pit, and borewell.",
+            "userEnters": "Tick items needed and enter sump litres, compound wall length, and gate budget",
+            "userGets": "Full cost of site extras often left out of contractor per-sq-ft quotes"
       },
       {
-        number: 26,
-        name: "Material Received",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Site delivery log recording cement, steel, sand, and brick arrivals against ordered quantities.",
-        userEnters: "Delivery date, supplier, material item, challan number, received quantity",
-        userGets: "Ordered vs. received balance and shortage tracking per material"
+            "number": 26,
+            "name": "Site Services Extras",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Temporary site shed, water/power connection, scaffolding, debris cartage, and EB/water deposit allowances.",
+            "userEnters": "Estimated connection fees, temporary power/water, and site cleanup allowances",
+            "userGets": "Prevents overlooked site setup and utility charges from surprising your budget"
       },
       {
-        number: 27,
-        name: "Task Tracker",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Site execution schedule tracking tasks, trade owners, target dates, and overdue alerts in red.",
-        userEnters: "Task name, stage, owner, start/end dates, priority, status",
-        userGets: "Days remaining, automated overdue alerts, visual progress chart"
+            "number": 27,
+            "name": "Material Compare",
+            "category": "Measure & Quantify",
+            "part": "Part 3 · Measure & Quantify",
+            "description": "Side-by-side comparison of Red Bricks vs AAC Blocks, River Sand vs M-Sand, and tile/finish alternatives.",
+            "userEnters": "Local rates for alternative materials and wall/floor areas",
+            "userGets": "Clear cost and quantity difference between material choices"
       },
       {
-        number: 28,
-        name: "Permits",
-        category: "Buy, Track & Approve",
-        part: "Part 4 · Buy, Track & Approve",
-        description: "Regulatory tracking ledger for municipal plan sanctions, electricity meter, water connections, and fees.",
-        userEnters: "Approval name, status, submission date, sanction ref, fee paid",
-        userGets: "Approval status log; total fees linked directly to Cost Estimate"
+            "number": 28,
+            "name": "Cost Estimate",
+            "category": "Budget & Costing",
+            "part": "Part 4 · Budget & Costing",
+            "description": "Master summary combining structural, masonry, finishing, services, and extra works into one total.",
+            "userEnters": "Nothing (auto-summarizes all measurement tabs) plus optional contingency %",
+            "userGets": "Complete cost per sq ft, material vs labour split, and grand total"
       },
       {
-        number: 29,
-        name: "Rates",
-        category: "Rates & Assumptions",
-        part: "Part 5 · Rates & Assumptions",
-        description: "Central database of 16 key rates with sample rates for 9 major Indian cities and a 90-day rate staleness warning.",
-        userEnters: "Your local supplier rates (or pick from 9 city sample sets)",
-        userGets: "Single-point update: changing one rate recalculates every sheet in the workbook"
+            "number": 29,
+            "name": "My Extra Works",
+            "category": "Budget & Costing",
+            "part": "Part 4 · Budget & Costing",
+            "description": "Log and verify mid-construction scope changes, owner upgrades, and contractor variation claims.",
+            "userEnters": "Change description, agreed rate, quantity, and approval status",
+            "userGets": "Running variation total separate from your base contract"
       },
       {
-        number: 30,
-        name: "Rate Sets",
-        category: "Rates & Assumptions",
-        part: "Part 5 · Rates & Assumptions",
-        description: "Indicative benchmark rates for 9 major Indian cities (Chennai, Bengaluru, Hyderabad, Mumbai, Delhi, etc.) for instant testing.",
-        userEnters: "City selection from Quick Start dropdown",
-        userGets: "Instant indicative rates pre-filled across the entire file"
+            "number": 30,
+            "name": "Project Costs",
+            "category": "Budget & Costing",
+            "part": "Part 4 · Budget & Costing",
+            "description": "Roll-up ledger of planned budget vs committed contracts, material bills, and unallocated reserve.",
+            "userEnters": "Committed amounts and approved variations",
+            "userGets": "Real-time committed vs remaining budget visibility"
       },
       {
-        number: 31,
-        name: "Rate Quotes",
-        category: "Rates & Assumptions",
-        part: "Part 5 · Rates & Assumptions",
-        description: "Side-by-side comparison ledger evaluating two suppliers on equal unit and site delivery terms.",
-        userEnters: "Quotes from Supplier A and Supplier B, including delivery freight",
-        userGets: "Highlights the true cheaper option factoring in delivery terms"
+            "number": 31,
+            "name": "Room Costs",
+            "category": "Budget & Costing",
+            "part": "Part 4 · Budget & Costing",
+            "description": "Allocates flooring, painting, electrical, plumbing, and finishing costs room-by-room.",
+            "userEnters": "Nothing (auto-reads from Room Area, Paint & Tiles, and Services)",
+            "userGets": "Per-room cost breakdown for kitchen, bedrooms, living room, and baths"
       },
       {
-        number: 32,
-        name: "Assumptions",
-        category: "Rates & Assumptions",
-        part: "Part 5 · Rates & Assumptions",
-        description: "Transparent engineering documentation of dry-volume ratios, mortar splits, and material consumption factors.",
-        userEnters: "Review notes from your qualified structural engineer or QS",
-        userGets: "Complete formula audit trail with source validation status"
+            "number": 32,
+            "name": "Stage Budget",
+            "category": "Budget & Costing",
+            "part": "Part 4 · Budget & Costing",
+            "description": "Breaks the total budget into Foundation, Plinth, Superstructure, Brick/Plaster, and Finishing stages.",
+            "userEnters": "Nothing (auto-grouped) or adjust stage % allocations",
+            "userGets": "Stage-by-stage target spend for milestone planning"
       },
       {
-        number: 33,
-        name: "Terms & Disclaimer",
-        category: "Rates & Assumptions",
-        part: "Part 5 · Rates & Assumptions",
-        description: "Operational scope, limit of liability, licensing terms (named buyer, own projects, no resale), and disclaimers.",
-        userEnters: "Nothing (Standard usage terms and license framework)",
-        userGets: "Legal clarity on preliminary estimation vs structural drawings"
+            "number": 33,
+            "name": "What If",
+            "category": "Budget & Costing",
+            "part": "Part 4 · Budget & Costing",
+            "description": "Interactive scenario simulator showing cost impact of finish upgrades or steel/cement rate swings.",
+            "userEnters": "Test +/- % price changes or finish tier switches",
+            "userGets": "Instant best-case, base-case, and high-case budget totals"
       },
       {
-        number: 34,
-        name: "Starter Plans",
-        category: "Rates & Assumptions",
-        part: "Part 5 · Rates & Assumptions",
-        description: "Ready-made starter plan templates: 2BHK, 3BHK, Villa, or Renovation for an instant 30-second estimate.",
-        userEnters: "Select starter plan (2BHK, 3BHK, Villa, or Renovation)",
-        userGets: "Pre-fills rooms, concrete, earthwork, steel, bricks, paint, and tasks instantly"
+            "number": 34,
+            "name": "Cash Flow",
+            "category": "Budget & Costing",
+            "part": "Part 4 · Budget & Costing",
+            "description": "Month-by-month fund requirement forecast aligned with your construction timeline.",
+            "userEnters": "Construction duration in months and milestone percentages",
+            "userGets": "Monthly cash-needed chart to plan bank loan tranches or savings"
       },
       {
-        number: 35,
-        name: "Dashboard",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Colour KPI cards (total, cost/sq ft, balance), stage-wise bar chart, cost doughnut chart, and budget alert table.",
-        userEnters: "Nothing (Real-time rollup of all sheets)",
-        userGets: "The entire project financial and physical status on one screen"
+            "number": 35,
+            "name": "Order List",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Consolidates total cement, steel, sand, bricks, and tiles into a single procurement schedule.",
+            "userEnters": "Minimum reorder buffers and vendor lead times",
+            "userGets": "Consolidated material quantities and when to order each lot"
       },
       {
-        number: 36,
-        name: "Client Report",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "One-page A4 summary with your business name, logo box, cost split by stage, schedule, payments, and key quantities.",
-        userEnters: "Nothing (Pulls project name, client, stage totals, and payments automatically)",
-        userGets: "Executive A4 summary to show clients, family members, or bank managers"
+            "number": 36,
+            "name": "Material Received",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Site delivery log tracking ordered vs received vs pending material quantities and challan numbers.",
+            "userEnters": "Challan date, supplier, material item, quantity received, and invoice amount",
+            "userGets": "Live stock received vs BOQ requirement to catch shortages early"
       },
       {
-        number: 37,
-        name: "Bill Check",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Contractor bill auditing tool. Compares claimed quantities against calculated norms with a 5% variance flag.",
-        userEnters: "Contractor's claimed bill quantities; tolerance margin (5% default)",
-        userGets: "Identifies quantity discrepancies and flags overclaims above tolerance"
+            "number": 37,
+            "name": "Stage Checklist",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Plain-English quality checks before concrete pours, masonry, waterproofing, and plastering.",
+            "userEnters": "Mark checks OK / Needs Fixing / Pending at each stage",
+            "userGets": "Structured site inspection record before releasing stage payments"
       },
       {
-        number: 38,
-        name: "Projects",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Multi-site portfolio tracker managing budgets, estimates, and actual spend for up to 5 properties.",
-        userEnters: "Project names, allocated budget, client details",
-        userGets: "Percentage of budget utilized and financial status per project"
+            "number": 38,
+            "name": "Task Tracker",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Action item tracker for owner decisions, material approvals, and contractor follow-ups.",
+            "userEnters": "Task name, owner, due date, and status",
+            "userGets": "Filtered open-task list so critical site decisions aren't delayed"
       },
       {
-        number: 39,
-        name: "Bids",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Contractor quotation comparison matrix analyzing up to 3 competitive bids side-by-side.",
-        userEnters: "Line-item quotations from up to 3 contractors",
-        userGets: "Identifies lowest bidder per scope and calculates total savings"
+            "number": 39,
+            "name": "Timeline",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Construction phase schedule monitoring planned start/end dates and actual milestone progress.",
+            "userEnters": "Phase dates and completion percentage",
+            "userGets": "Phase duration, progress status, and days remaining before handover"
       },
       {
-        number: 40,
-        name: "Payments",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Milestone payment tracker logging disbursements, contractor running balances, and retention money.",
-        userEnters: "Payment amount, date, milestone, and approved change order costs",
-        userGets: "Total paid to date, outstanding contractor balance, and remaining funds"
+            "number": 40,
+            "name": "Permits",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Checklist for municipal plan approval, soil test, EB meter, water/sewerage, and completion papers.",
+            "userEnters": "Application dates, fees paid, and approval status",
+            "userGets": "Complete compliance status tracker across authorities"
       },
       {
-        number: 41,
-        name: "Contacts & Vendors",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Central directory of contractors, masons, material suppliers, engineers, and site contacts.",
-        userEnters: "Vendor/contractor name, trade, phone number, GST/notes",
-        userGets: "Organized project contact list ready for site coordination"
+            "number": 41,
+            "name": "Payments",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Milestone payment tracker logging disbursements, contractor running balances, and retention money.",
+            "userEnters": "Payment amount, date, milestone, and payment mode",
+            "userGets": "Total paid to date, outstanding contractor balance, and remaining funds"
       },
       {
-        number: 42,
-        name: "Timeline",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Construction phase schedule monitoring planned start/end dates and actual milestone progress.",
-        userEnters: "Phase dates, completion percentage",
-        userGets: "Phase duration, critical path progress, and days remaining before handover"
+            "number": 42,
+            "name": "Projects",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Multi-site summary index for contractors or owners tracking more than one plot or phase.",
+            "userEnters": "Project name, client, location, status, and contract value",
+            "userGets": "Portfolio-level view of active and completed jobs"
       },
       {
-        number: 43,
-        name: "Quotation",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Clean, print-ready Bill of Quantities (BOQ) with business name, contact, GST number, and logo box.",
-        userEnters: "Business details entered once on Setup",
-        userGets: "Professional quotation ready to print or save as PDF for clients"
+            "number": 43,
+            "name": "Bids",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Contractor quotation comparison matrix analyzing up to 3 competitive bids side-by-side.",
+            "userEnters": "Line-item quotations and exclusions from up to 3 contractors",
+            "userGets": "Normalizes scope differences and highlights the lowest fair bidder"
       },
       {
-        number: 44,
-        name: "Rate Library",
-        category: "Overview & Reports",
-        part: "Part 6 · Overview & Reports",
-        description: "Historical database of material and labor quotes across different suppliers and cities for future reference.",
-        userEnters: "Material item, unit, city, supplier name, quoted rate, date",
-        userGets: "Searchable reference library of past quotes for future projects"
+            "number": 44,
+            "name": "Bill Check",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Verifies contractor Running Account (RA) bills against measured site quantities and agreed rates.",
+            "userEnters": "Billed quantity, billed rate, and measured quantity",
+            "userGets": "Flags overbilling, rate mismatches, and duplicate extra claims"
+      },
+      {
+            "number": 45,
+            "name": "Contacts & Vendors",
+            "category": "Site Tracking",
+            "part": "Part 5 · Site Tracking",
+            "description": "Central directory of contractors, masons, material suppliers, engineers, and site contacts.",
+            "userEnters": "Vendor/contractor name, trade, phone number, and GST/notes",
+            "userGets": "Organized project contact list ready for daily site coordination"
+      },
+      {
+            "number": 46,
+            "name": "BOQ Summary",
+            "category": "Reports & Summary",
+            "part": "Part 6 · Reports & Summary",
+            "description": "Clean section-by-section Bill of Quantities abstract rolling up quantities, rates, and totals.",
+            "userEnters": "Nothing (auto-reads all measurement and costing tabs)",
+            "userGets": "Structured BOQ Summary ready for tendering or bank submission"
+      },
+      {
+            "number": 47,
+            "name": "Contractor Quote",
+            "category": "Reports & Summary",
+            "part": "Part 6 · Reports & Summary",
+            "description": "Contractor-facing quotation builder with scope inclusions, exclusions, terms, and payment stages.",
+            "userEnters": "Client name, margin %, validity days, and standard terms",
+            "userGets": "Client-ready itemised quotation formatted under your company name"
+      },
+      {
+            "number": 48,
+            "name": "Quotation",
+            "category": "Reports & Summary",
+            "part": "Part 6 · Reports & Summary",
+            "description": "Clean, print-ready Bill of Quantities (BOQ) with business name, contact, GST number, and logo box.",
+            "userEnters": "Business details entered once on Setup",
+            "userGets": "Professional quotation ready to print or save as PDF for clients"
+      },
+      {
+            "number": 49,
+            "name": "Client Report",
+            "category": "Reports & Summary",
+            "part": "Part 6 · Reports & Summary",
+            "description": "Executive 1-page homeowner/client summary showing total budget, key quantities, and stage milestones.",
+            "userEnters": "Nothing (auto-generated from project tabs)",
+            "userGets": "Clean printable PDF summary for family review or bank loan files"
+      },
+      {
+            "number": 50,
+            "name": "Dashboard",
+            "category": "Reports & Summary",
+            "part": "Part 6 · Reports & Summary",
+            "description": "Visual KPI dashboard with cost breakdown charts, material vs labour split, and stage progress.",
+            "userEnters": "Nothing (live-linked to all 53 sheets)",
+            "userGets": "At-a-glance project health and budget charts"
+      },
+      {
+            "number": 51,
+            "name": "Assumptions",
+            "category": "Reports & Summary",
+            "part": "Part 6 · Reports & Summary",
+            "description": "Transparent reference sheet listing concrete mix factors, wastage %, steel ratios, and thumb rules used.",
+            "userEnters": "Optionally adjust default engineering factors or wastage %",
+            "userGets": "Full clarity on every calculation assumption inside the workbook"
+      },
+      {
+            "number": 52,
+            "name": "Terms & Disclaimer",
+            "category": "Reports & Summary",
+            "part": "Part 6 · Reports & Summary",
+            "description": "Standard quotation terms, payment schedule conditions, and structural engineer consultation note.",
+            "userEnters": "Customize quotation terms and validity period if needed",
+            "userGets": "Ready-to-print terms block for client proposals"
+      },
+      {
+            "number": 53,
+            "name": "Starter Plans",
+            "category": "Reports & Summary",
+            "part": "Part 6 · Reports & Summary",
+            "description": "Pre-filled 2BHK, 3BHK, Duplex Villa, and Renovation templates to load a working estimate in seconds.",
+            "userEnters": "Pick one of the 4 starter plans and enter your built-up area",
+            "userGets": "Instant realistic quantities and budget without starting from blank"
       }
-    
     ],
     implementationKit: [
       {
@@ -851,7 +931,7 @@ export const PRODUCTS: Record<string, Product> = {
     faqs: [
       {
         question: "What is included in the package?",
-        answer: "You receive 44 connected Excel sheets across master templates and finished examples (Blank Project Engine with 4 Starter Plans, New House 30x50 Example, and Flat Renovation Example), plus 13 PDF implementation guides, worksheets, checklists, negotiation scripts, and 7 specialized bonus kits."
+        answer: "You receive 53 connected Excel sheets across master templates and finished examples (Blank Project Engine with 4 Starter Plans, New House 30x50 Example, and Flat Renovation Example), plus 13 PDF implementation guides, worksheets, checklists, negotiation scripts, and 7 specialized bonus kits."
       },
       {
         question: "Can I use this for flat, apartment, or room renovations?",
@@ -863,7 +943,7 @@ export const PRODUCTS: Record<string, Product> = {
       },
       {
         question: "Can I enter my local city rates for cement, steel and sand?",
-        answer: "Yes! Sheet #29 is the 'Rates' tab. You can select pre-filled sample rates for 9 major Indian cities to get started, or overwrite with your own supplier quotes. All 44 sheets, cost estimate, cash flow, and client reports update in real time. It even includes a 90-day rate staleness warning."
+        answer: "Yes! Sheet #7 is the 'Rates' tab. You can select pre-filled sample rates for 9 major Indian cities to get started, or overwrite with your own supplier quotes. All 53 sheets, cost estimate, cash flow, and client reports update in real time. It even includes a 90-day rate staleness warning."
       },
       {
         question: "How does the 'Bill Check' tab help review contractor claims?",
@@ -871,7 +951,7 @@ export const PRODUCTS: Record<string, Product> = {
       },
       {
         question: "How does the digital delivery work?",
-        answer: "This is an instant digital product. Immediately after completing checkout, you will receive on-screen download links for all 44 Excel sheets and all 13 PDF guides, along with an automated email backup confirmation."
+        answer: "This is an instant digital product. Immediately after completing checkout, you will receive on-screen download links for all 53 Excel sheets and all 13 PDF guides, along with an automated email backup confirmation."
       },
       {
         question: "Are there any recurring monthly charges?",
@@ -1013,7 +1093,7 @@ export const PRODUCTS: Record<string, Product> = {
       {
         stepNumber: 1,
         action: "Inspect the Finished Example",
-        details: "Open the new-build example file (30x50 House Example) to see how a completed project looks with all 44 tabs linked.",
+        details: "Open the new-build example file (30x50 House Example) to see how a completed project looks with all 53 tabs linked.",
         fileOrGuide: "Construction_Calculator_Pro_EXAMPLE_filled.xlsx"
       },
       {
@@ -1418,6 +1498,17 @@ PRODUCTS["construction-calculator-pro-diwali"] = {
   badge: "🪔 Diwali Special Deal (₹299)",
 };
 
+PRODUCTS["construction-pro-499"] = {
+  ...PRODUCTS["construction-calculator-pro"],
+  id: "prod_const_india_pro_499",
+  slug: "construction-pro-499",
+  title: "Construction Calculator Pro (Direct WhatsApp Guidance)",
+  badgeTitle: "53-Sheet Excel + Direct WhatsApp Guidance",
+  price: 499,
+  originalPrice: 499,
+  badge: "10+ Years Experience · WhatsApp Support",
+};
+
 export interface AddonProduct {
   id: string;
   slug: string;
@@ -1666,4 +1757,65 @@ export const ADDON_PRODUCTS: Record<string, AddonProduct> = {
     fileFormat: ".zip / .xlsx (Microsoft Excel)"
   }
 };
+
+export interface OrderPricingBreakdown {
+  basePrice: number;
+  addonUnitPrice: number;
+  addonsSubtotal: number;
+  bundle3Discount: number;
+  bundle6Discount: number;
+  bundleDiscount: number;
+  isBundleApplied: boolean;
+  isCompleteBundle: boolean;
+  totalPriceInRupees: number;
+  totalAmountPaise: number;
+  bundle3Total: number;
+  bundle6Total: number;
+}
+
+/**
+ * Single authoritative pricing calculator shared across CheckoutModal,
+ * create-order, verify-payment, razorpay-webhook, and download verification.
+ */
+export function calculateOrderPricing(
+  productSlug: string,
+  addonIds: string[]
+): OrderPricingBreakdown {
+  const isPro499 = productSlug === "construction-pro-499";
+  const productObj = PRODUCTS[productSlug] || PRODUCTS["construction-calculator-pro"];
+  const basePrice = productObj.price;
+  const validIds = Array.from(new Set(addonIds)).filter((id) => Boolean(ADDON_PRODUCTS[id]));
+
+  const addonUnitPrice = isPro499 ? 199 : 99;
+  const bundle3Discount = isPro499 ? 197 : 97;
+  const bundle6Discount = isPro499 ? 494 : 194;
+
+  const addonsSubtotal = isPro499
+    ? validIds.length * 199
+    : validIds.reduce((sum, id) => sum + ADDON_PRODUCTS[id].price, 0);
+
+  const isCompleteBundle = validIds.length >= 6;
+  const isBundleApplied = validIds.length >= 3;
+  const bundleDiscount = isCompleteBundle
+    ? bundle6Discount
+    : isBundleApplied
+    ? bundle3Discount
+    : 0;
+
+  const totalPriceInRupees = basePrice + addonsSubtotal - bundleDiscount;
+  return {
+    basePrice,
+    addonUnitPrice,
+    addonsSubtotal,
+    bundle3Discount,
+    bundle6Discount,
+    bundleDiscount,
+    isBundleApplied,
+    isCompleteBundle,
+    totalPriceInRupees,
+    totalAmountPaise: Math.round(totalPriceInRupees * 100),
+    bundle3Total: basePrice + addonUnitPrice * 3 - bundle3Discount,
+    bundle6Total: basePrice + addonUnitPrice * 6 - bundle6Discount,
+  };
+}
 

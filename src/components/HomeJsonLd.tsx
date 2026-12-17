@@ -64,11 +64,11 @@ export default function HomeJsonLd() {
       {
         "@type": "Product",
         "@id": `${siteUrl}#construction-calculator-pro`,
-        "name": "Construction Calculator Pro (44 Connected Excel Sheets)",
+        "name": "Construction Calculator Pro (53 Connected Excel Sheets)",
         "description":
-          "44-sheet Microsoft Excel workbook for Indian residential construction quantity estimation, cost planning, contractor bill checks, and client BOQs.",
+          "53-sheet Microsoft Excel workbook for Indian residential construction quantity estimation, cost planning, contractor bill checks, and client BOQs.",
         "url": `${siteUrl}/p/construction-calculator-pro`,
-        "image": `${siteUrl}/screenshots/all_sheets/18_Cost_Estimate.png`,
+        "image": `${siteUrl}/screenshots/all_sheets/28_Cost_Estimate.png`,
         "brand": {
           "@type": "Brand",
           "name": "ThinkTools",

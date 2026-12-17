@@ -9,6 +9,7 @@ interface SendOrderDeliveryParams {
   paymentId: string;
   productTitle?: string;
   addonIds?: string[];
+  productSlug?: string;
 }
 
 export async function sendOrderDeliveryEmail({
@@ -18,6 +19,7 @@ export async function sendOrderDeliveryEmail({
   paymentId,
   productTitle = "Construction Calculator Pro Package",
   addonIds = [],
+  productSlug = "construction-calculator-pro",
 }: SendOrderDeliveryParams) {
   const host = process.env.SMTP_HOST || "smtp.hostinger.com";
   const port = Number(process.env.SMTP_PORT) || 465;
@@ -49,7 +51,7 @@ export async function sendOrderDeliveryEmail({
   const downloadToken = generateDownloadToken({
     order_id: orderId,
     addon_ids: addonIds,
-    product_slug: "construction-calculator-pro",
+    product_slug: productSlug,
     hoursValid: 8760,
   });
 
@@ -146,14 +148,14 @@ export async function sendOrderDeliveryEmail({
                 ⬇️ Download Master Calculator Bundle (2.1 MB)
               </a>
               <div style="font-size: 11px; color: #64748b; margin-top: 8px;">
-                Direct offline master package (.zip) • Includes 44 sheets &amp; PDF guides
+                Direct offline master package (.zip) • Includes 53 sheets &amp; PDF guides
               </div>
             </div>
 
             <div class="package-list">
               <h4>Included in your Master Package (2.1 MB):</h4>
               <ul>
-                <li><strong>Complete 44-Sheet System (.xlsx)</strong> with all 44 calculation tabs pre-linked.</li>
+                <li><strong>Complete 53-Sheet System (.xlsx)</strong> with all 53 calculation tabs pre-linked.</li>
                 <li><strong>Master Guide (PDF)</strong> with fast-track setup and IS 456 formula rules.</li>
                 <li><strong>7 Anti-Fear Bonuses &amp; Audit Kits</strong> (Tolerance audits, milestone schedule, snag checklist).</li>
                 <li><strong>Contractor Hiring Kit &amp; Negotiation Scripts</strong> for phone, email, and WhatsApp.</li>

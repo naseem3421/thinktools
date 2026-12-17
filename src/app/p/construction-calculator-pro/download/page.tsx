@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ADDON_PRODUCTS, AddonProduct } from "@/data/products";
+import { ADDON_PRODUCTS, AddonProduct, calculateOrderPricing } from "@/data/products";
 
 function DownloadContent() {
   const searchParams = useSearchParams();
@@ -34,6 +34,7 @@ function DownloadContent() {
   );
   const [verifiedOrderId, setVerifiedOrderId] = useState<string>(urlOrderId);
   const [verifiedAddonIds, setVerifiedAddonIds] = useState<string[]>([]);
+  const [verifiedProductSlug, setVerifiedProductSlug] = useState<string>("construction-calculator-pro");
 
   useEffect(() => {
     if (!token) {
@@ -48,6 +49,9 @@ function DownloadContent() {
         if (data?.valid) {
           setVerifiedOrderId(String(data.order_id || urlOrderId || ""));
           setVerifiedAddonIds(Array.isArray(data.addon_ids) ? data.addon_ids : []);
+          if (typeof data.product_slug === "string" && data.product_slug) {
+            setVerifiedProductSlug(data.product_slug);
+          }
           setVerifyState("verified");
         } else {
           setVerifyState("invalid");
@@ -78,10 +82,8 @@ function DownloadContent() {
 
   // Compute authoritative order value
   const rawAmount = parseFloat(amountParam);
-  const calculatedBase = 299;
-  const calculatedAddons = purchasedAddons.reduce((sum, a) => sum + a.price, 0);
-  const calculatedDiscount = purchasedAddons.length >= 6 ? 194 : purchasedAddons.length >= 3 ? 97 : 0;
-  const defaultAmount = calculatedBase + calculatedAddons - calculatedDiscount;
+  const pricing = calculateOrderPricing(verifiedProductSlug, effectiveAddonIds);
+  const defaultAmount = pricing.totalPriceInRupees;
   const purchaseValue = !isNaN(rawAmount) && rawAmount > 0 ? rawAmount : defaultAmount;
 
   // Exactly ONE browser-side Purchase event with matching eventID = "purchase_" + orderId

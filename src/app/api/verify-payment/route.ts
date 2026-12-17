@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import Razorpay from "razorpay";
 import { sendOrderDeliveryEmail } from "@/lib/mailer";
-import { PRODUCTS, ADDON_PRODUCTS } from "@/data/products";
+import { PRODUCTS, ADDON_PRODUCTS, calculateOrderPricing } from "@/data/products";
 import { extractMetaCookies } from "@/lib/metaCapi";
 import { generateDownloadToken } from "@/lib/downloadToken";
 import { logCheckoutLead } from "@/lib/leadLog";
@@ -102,13 +102,9 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-    const basePrice = productObj.price;
-    const addonsTotal = validAddonIds.reduce((sum: number, id: string) => sum + ADDON_PRODUCTS[id].price, 0);
-    const isCompleteBundle = validAddonIds.length >= 6;
-    const isBundleApplied = validAddonIds.length >= 3;
-    const bundleDiscount = isCompleteBundle ? 194 : isBundleApplied ? 97 : 0;
-    const totalPriceInRupees = basePrice + addonsTotal - bundleDiscount;
-    const totalAmountPaise = Math.round(totalPriceInRupees * 100);
+    const pricing = calculateOrderPricing(productSlug, validAddonIds);
+    const totalPriceInRupees = pricing.totalPriceInRupees;
+    const totalAmountPaise = pricing.totalAmountPaise;
 
     const productTitle = productObj.title;
     const fullOrderTitle = validAddonIds.length
@@ -214,6 +210,7 @@ export async function POST(request: Request) {
           paymentId: razorpay_payment_id,
           productTitle: fullOrderTitle,
           addonIds: validAddonIds,
+          productSlug,
         });
         const timeoutPromise = new Promise<{ success: false; message: string }>((resolve) =>
           setTimeout(() => resolve({ success: false, message: "SMTP timeout" }), 8000)

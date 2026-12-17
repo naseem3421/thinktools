@@ -21,9 +21,9 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     availability: "Available Now",
     isAvailable: true,
     coverImage: "/screenshots/01_cost_estimate.png",
-    description: "An end-to-end 44-sheet connected Excel estimation system for Indian home builders, contractors, and renovations.",
+    description: "An end-to-end 53-sheet connected Excel estimation system for Indian home builders, contractors, and renovations.",
     facts: [
-      "44 connected Excel sheets with 4 Starter Plans",
+      "53 connected Excel sheets with 4 Starter Plans",
       "5-Min Video Walkthrough included",
       "Feet/Inches & Metres 1-cell switchable",
       "Additional Works (sump, septic, compound wall)",
@@ -213,7 +213,7 @@ export const HOMEPAGE_FAQS: FAQItem[] = [
   },
   {
     question: "What products are available now?",
-    answer: "Construction Calculator Pro is currently listed at ₹499 as a one-time purchase. Construction Management SaaS and WhatsApp Automation are marked as Coming Soon.",
+    answer: "Construction Calculator Pro is currently listed at ₹299 as a one-time purchase (with optional companion tools and bundles available). Construction Management SaaS and WhatsApp Automation are marked as Coming Soon.",
   },
   {
     question: "What is Construction Calculator Pro?",

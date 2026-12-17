@@ -37,7 +37,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { trackEvent } from "@/components/TrackingScripts";
 import dynamic from "next/dynamic";
-import CalculatorGallery from "@/components/CalculatorGallery";
+import SimpleGallery from "@/components/SimpleGallery";
 
 const CheckoutModal = dynamic(() => import("@/components/CheckoutModal"), {
   ssr: false,
@@ -478,7 +478,7 @@ export default function ConstructionCalculatorLanding({
       : [
           {
             q: "Can I update my own city rates and send a clean BOQ to clients?",
-            a: "Yes. Change rates once on the Rates tab and all 44 sheets update automatically. You can print or export the 1-page Client Report directly for client sign-offs.",
+            a: "Yes. Change rates once on the Rates tab and all 53 sheets update automatically. You can print or export the 1-page Client Report directly for client sign-offs.",
           },
           {
             q: "Does it include steel cutting waste and peripheral works like sump and compound wall?",
@@ -505,7 +505,7 @@ export default function ConstructionCalculatorLanding({
     },
     {
       q: "Is there any refund or is this a final sale?",
-      a: "Because this is an instant digital Excel download, all sales are final. You can inspect all 44 sheet names and watch the walkthrough video on this page before buying.",
+      a: "Because this is an instant digital Excel download, all sales are final. You can inspect all 53 sheet names and watch the walkthrough video on this page before buying.",
     },
     {
       q: "Is this useful for both Homeowners and Civil Contractors?",
@@ -554,7 +554,7 @@ export default function ConstructionCalculatorLanding({
                   </span>
                   <span className="text-amber-400 font-bold hidden sm:inline">•</span>
                   <span className="text-amber-900 font-bold text-[11px] sm:text-xs">
-                    44 Connected Sheets
+                    Version 3.0 · 53 Connected Sheets
                   </span>
                 </div>
 
@@ -717,11 +717,11 @@ export default function ConstructionCalculatorLanding({
                     </div>
                     <span className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      44 Connected Tabs
+                      53 Connected Tabs
                     </span>
                   </div>
 
-                  <CalculatorGallery onUnlockClick={() => handleBuyClick("gallery")} />
+                  <SimpleGallery onUnlockClick={() => handleBuyClick("gallery")} />
 
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                     <button
@@ -738,7 +738,7 @@ export default function ConstructionCalculatorLanding({
                       className="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-2xs"
                     >
                       <Layers className="w-3.5 h-3.5 text-amber-600" />
-                      <span>See All 44 Sheet Names</span>
+                      <span>See All 53 Sheet Names</span>
                     </button>
                   </div>
                 </div>
@@ -880,7 +880,7 @@ export default function ConstructionCalculatorLanding({
 
               <div className="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2.5">
                 <span className="text-xs font-bold text-slate-700">
-                  ⚡ 44 connected worksheets · 4 starter plans · instant download
+                  ⚡ 53 connected worksheets · 4 starter plans · instant download
                 </span>
                 <button
                   type="button"
@@ -971,11 +971,11 @@ export default function ConstructionCalculatorLanding({
                     </span>
                     <span className="text-xs text-emerald-700 font-semibold font-mono">Main Tools</span>
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900">44-Sheet Main File + 2 Examples</h3>
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">53-Sheet Main File + 2 Examples</h3>
                   <div className="mt-2.5 space-y-1.5 text-xs text-slate-600">
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Main 44-Sheet Excel File:</strong> 4 Ready Plans + Beginner/Pro switch.</span>
+                      <span><strong>Main 53-Sheet Excel File:</strong> 4 Ready Plans + Beginner/Pro switch.</span>
                     </div>
                     <div className="flex items-start gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -1006,7 +1006,7 @@ export default function ConstructionCalculatorLanding({
                     className="w-full py-1.5 px-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-xs transition-colors flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <Layers className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Inspect All 44 Sheet Names &rarr;</span>
+                    <span>Inspect All 53 Sheet Names &rarr;</span>
                   </button>
                 </div>
               </div>
@@ -1104,13 +1104,13 @@ export default function ConstructionCalculatorLanding({
                     Construction Calculator Pro
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                    Main 44-sheet Excel workbook for material takeoff, cost estimate, and bill checks.
+                    Main 53-sheet Excel workbook for material takeoff, cost estimate, and bill checks.
                   </p>
 
                   <ul className="mt-4 space-y-2 text-xs sm:text-sm text-slate-800">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>44 connected Excel sheets (.xlsx) with Feet &amp; Metres switch</span>
+                      <span>53 connected Excel sheets (.xlsx) with Feet &amp; Metres switch</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />

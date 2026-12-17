@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import Razorpay from "razorpay";
 import { sendOrderDeliveryEmail } from "@/lib/mailer";
-import { PRODUCTS, ADDON_PRODUCTS } from "@/data/products";
+import { PRODUCTS, ADDON_PRODUCTS, calculateOrderPricing } from "@/data/products";
 import { logCheckoutLead } from "@/lib/leadLog";
 import {
   claimEmailDelivery,
@@ -176,8 +176,9 @@ export async function POST(request: Request) {
         .filter((id: string) => Boolean(ADDON_PRODUCTS[id]));
     }
 
-    // Safety fallback: If customer paid ₹499 (49900 paise), they purchased the 3-addon VIP bundle
-    if (amountPaise >= 49900 && validAddonIds.length === 0) {
+    // Safety fallback: If customer paid bundle price (₹499 for 299 tier, ₹899 for 499 tier), select the 3-addon bundle
+    const bundleFallbackThreshold = productSlug === "construction-pro-499" ? 89900 : 49900;
+    if (amountPaise >= bundleFallbackThreshold && validAddonIds.length === 0) {
       const audienceRole = notes.role || notes.audience;
       validAddonIds = audienceRole === "homeowner"
         ? ["house-budget-expense-tracker", "stage-payment-planner", "stage-quality-checklist"]
@@ -186,12 +187,8 @@ export async function POST(request: Request) {
 
     // Compute title and price
     const productObj = PRODUCTS[productSlug];
-    const basePrice = productObj ? productObj.price : 299;
-    const addonsTotal = validAddonIds.reduce((sum: number, id: string) => sum + (ADDON_PRODUCTS[id]?.price || 0), 0);
-    const isCompleteBundle = validAddonIds.length >= 6;
-    const isBundleApplied = validAddonIds.length >= 3;
-    const bundleDiscount = isCompleteBundle ? 194 : isBundleApplied ? 97 : 0;
-    const totalPriceInRupees = amountPaise > 0 ? Math.round(amountPaise / 100) : (basePrice + addonsTotal - bundleDiscount);
+    const pricing = calculateOrderPricing(productSlug, validAddonIds);
+    const totalPriceInRupees = amountPaise > 0 ? Math.round(amountPaise / 100) : pricing.totalPriceInRupees;
 
     const productTitle = productObj?.title || "Construction Calculator Pro";
     const fullOrderTitle = validAddonIds.length
@@ -220,6 +217,7 @@ export async function POST(request: Request) {
           paymentId: paymentId || primaryKey,
           productTitle: fullOrderTitle,
           addonIds: validAddonIds,
+          productSlug,
         });
         if (emailResult.success) {
           await markEmailSent(primaryKey);

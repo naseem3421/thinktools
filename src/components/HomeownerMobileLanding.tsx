@@ -44,7 +44,7 @@ import {
 import { SHOW_AGGREGATE_STATS, SHOW_TESTIMONIALS } from "@/config/landingConfig";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CalculatorGallery from "@/components/CalculatorGallery";
+import SimpleGallery from "@/components/SimpleGallery";
 import dynamic from "next/dynamic";
 import { trackEvent } from "@/components/TrackingScripts";
 
@@ -196,7 +196,7 @@ export default function HomeownerMobileLanding() {
       <div className="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 py-1.5 px-3 text-center text-[10px] sm:text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-xs">
         <Sparkles className="w-3.5 h-3.5 fill-current shrink-0" />
         <span className="leading-tight">
-          ⚡ SPECIAL HOMEOWNER LAUNCH: ₹299/- (Regular ₹999/-) • 40 CONNECTED SHEETS • INSTANT DOWNLOAD
+          ⚡ SPECIAL HOMEOWNER LAUNCH: ₹299/- (Regular ₹999/-) • 53 CONNECTED SHEETS • INSTANT DOWNLOAD
         </span>
       </div>
 
@@ -270,7 +270,7 @@ export default function HomeownerMobileLanding() {
             <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/screenshots/all_sheets/35_Dashboard.png?v=4"
+                src="/screenshots/all_sheets/50_Dashboard.png?v=6"
                 alt="Construction Calculator Pro 5-Minute Video Walkthrough Preview"
                 className="w-full h-full object-cover object-top opacity-85 group-hover:scale-105 group-hover:opacity-95 transition-all duration-300"
               />
@@ -301,7 +301,7 @@ export default function HomeownerMobileLanding() {
               <div className="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2">
                 <div className="min-w-0">
                   <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider block">
-                    Watch 40 Sheets in Action
+                    Watch 53 Sheets in Action
                   </span>
                   <p className="text-xs sm:text-sm font-extrabold text-white truncate drop-shadow-sm">
                     See how a home builder verifies contractor bills &amp; materials
@@ -321,7 +321,7 @@ export default function HomeownerMobileLanding() {
             <div className="p-2.5 sm:p-3 bg-slate-950 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] sm:text-xs text-slate-300">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>40 Connected Sheets</span>
+                <span>53 Connected Sheets</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -484,7 +484,7 @@ export default function HomeownerMobileLanding() {
                   1
                 </div>
                 <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">40 Connected Calculation Sheets</h3>
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">53 Connected Calculation Sheets</h3>
                   <p className="text-[11px] text-slate-600 mt-0.5">Footings, columns, beams, slabs, brickwork, plaster, tiles, compound wall &amp; MEP.</p>
                 </div>
               </div>
@@ -520,7 +520,7 @@ export default function HomeownerMobileLanding() {
               </div>
             </div>
 
-            {/* Quick 40-Sheet Inspector Button */}
+            {/* Quick 53-Sheet Inspector Button */}
             <div className="mt-4 text-center">
               <button
                 type="button"
@@ -528,7 +528,7 @@ export default function HomeownerMobileLanding() {
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs border border-slate-700 shadow-2xs transition-all cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 text-amber-400" />
-                <span>Click to Inspect All 40 Sheets, Inputs &amp; Formulas</span>
+                <span>Click to Inspect All 53 Sheets, Inputs &amp; Formulas</span>
               </button>
             </div>
           </div>
@@ -546,7 +546,7 @@ export default function HomeownerMobileLanding() {
           </div>
 
           <div className="relative">
-            <CalculatorGallery />
+            <SimpleGallery />
           </div>
         </section>
 
@@ -777,7 +777,7 @@ export default function HomeownerMobileLanding() {
             <div className="py-3 space-y-1.5 text-xs text-slate-700 text-left">
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>40 Connected Sheets (.xlsx) with zero macros</span>
+                <span>53 Connected Sheets (.xlsx) with zero macros</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -850,7 +850,7 @@ export default function HomeownerMobileLanding() {
               },
               {
                 q: "Does it support Feet & Inches?",
-                a: "Yes. In Quick Start & Setup, a single cell lets you toggle between Feet-Inches and Metres. Lengths, room areas, concrete volumes, rebar weight, and brick counts adapt immediately across all 40 sheets."
+                a: "Yes. In Quick Start & Setup, a single cell lets you toggle between Feet-Inches and Metres. Lengths, room areas, concrete volumes, rebar weight, and brick counts adapt immediately across all 53 sheets."
               },
               {
                 q: "How do I receive my download after payment?",

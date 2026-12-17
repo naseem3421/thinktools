@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
-import { PRODUCTS, ADDON_PRODUCTS } from "@/data/products";
+import { PRODUCTS, ADDON_PRODUCTS, calculateOrderPricing } from "@/data/products";
 import { sendMetaCapiEvent, extractMetaCookies } from "@/lib/metaCapi";
 import { initOrder } from "@/lib/orderStore";
 import { logCheckoutLead } from "@/lib/leadLog";
@@ -44,18 +44,9 @@ export async function POST(request: Request) {
 
     const idStrings: string[] = Array.from(new Set((rawAddonIds as unknown[]).map((id) => String(id).trim())));
     const validAddonIds: string[] = idStrings.filter((id) => Boolean(ADDON_PRODUCTS[id]));
-
-    const addonsPaise = validAddonIds.reduce(
-      (sum: number, id: string) => sum + Math.round(ADDON_PRODUCTS[id].price * 100),
-      0
-    );
-
-    // Bundle Offer Logic: 3-5 add-ons => ₹97 OFF (4-in-1 = ₹499); all 6 add-ons => ₹194 OFF (Complete 7-in-1 = ₹699)
-    const isCompleteBundle = validAddonIds.length >= 6;
-    const isBundleApplied = validAddonIds.length >= 3;
-    const bundleDiscountPaise = isCompleteBundle ? 194 * 100 : isBundleApplied ? 97 * 100 : 0;
-
-    const orderAmount = baseAmountPaise + addonsPaise - bundleDiscountPaise;
+    const pricing = calculateOrderPricing(actualSlug, validAddonIds);
+    const isBundleApplied = pricing.isBundleApplied;
+    const orderAmount = pricing.totalAmountPaise;
 
     // Minimum amount validation: Razorpay requires at least 100 paise (₹1)
     if (orderAmount < 100) {

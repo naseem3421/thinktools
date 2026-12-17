@@ -102,7 +102,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", marginRight: "32px" }}>
-            <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> 44-Tab Connected Suite
+            <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> 53-Tab Connected Suite
           </div>
           <div style={{ display: "flex", alignItems: "center", marginRight: "32px" }}>
             <span style={{ color: "#f59e0b", fontWeight: "900", marginRight: "8px" }}>[+]</span> Instant Digital Delivery

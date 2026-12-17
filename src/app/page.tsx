@@ -261,13 +261,13 @@ export default function HomePage() {
                   </div>
 
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    A comprehensive, 44-sheet connected estimation system built specifically for Indian residential and commercial construction. Features 4 instant starter plans, Beginner/Pro mode, Additional Works, and contractor bill verification.
+                    A comprehensive, 53-sheet connected estimation system built specifically for Indian residential and commercial construction. Features 4 instant starter plans, Beginner/Pro mode, Additional Works, and contractor bill verification.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 pt-0.5">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span><strong>44 Connected Sheets:</strong> 4 Starter Plans + Master &amp; Examples</span>
+                      <span><strong>53 Connected Sheets:</strong> 4 Starter Plans + Master &amp; Examples</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -447,7 +447,7 @@ export default function HomePage() {
                         </div>
                       </div>
                       <p className="text-[10px] text-amber-950/80 mt-0.5 leading-tight flex items-center justify-between">
-                        <span>44-Sheet Master Suite + 13 PDFs</span>
+                        <span>53-Sheet Master Suite + 13 PDFs</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </p>
                     </button>
@@ -501,7 +501,7 @@ export default function HomePage() {
                       className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium text-[11px] transition-colors whitespace-nowrap"
                     >
                       <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Inspect All 44 Sheet Names</span>
+                      <span>Inspect All 53 Sheet Names</span>
                     </Link>
                   </div>
                 </div>
@@ -1088,7 +1088,6 @@ export default function HomePage() {
         targetAudience="neutral"
         allowRoleSwitch={true}
         onWatchDemo={(addonId) => {
-          setIsCheckoutOpen(false);
           openReel(addonId);
         }}
       />
