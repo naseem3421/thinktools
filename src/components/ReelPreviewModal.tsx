@@ -259,28 +259,60 @@ export default function ReelPreviewModal({
     ? selectedAddonIds.includes(currentReel.addonId)
     : false;
 
+  const [showOverlayControls, setShowOverlayControls] = useState(true);
+  const hideControlsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const revealControls = () => {
+    setShowOverlayControls(true);
+    if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
+    hideControlsTimerRef.current = setTimeout(() => {
+      setShowOverlayControls(false);
+    }, 3000);
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      revealControls();
+    }
+    return () => {
+      if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
+    };
+  }, [isOpen, activeReelId]);
+
   return (
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[60] flex items-center justify-center p-1 sm:p-4 bg-slate-950/92 backdrop-blur-md animate-in fade-in duration-200"
+      className={`fixed inset-0 z-[60] flex items-center justify-center ${
+        isMainProductReel ? "p-0 sm:p-4 bg-black sm:bg-slate-950/95" : "p-1 sm:p-4 bg-slate-950/92"
+      } backdrop-blur-md animate-in fade-in duration-200`}
       onClick={handleClose}
+      onTouchStart={revealControls}
+      onMouseMove={revealControls}
     >
       {/* Outer Wrapper centering player and exterior controls */}
       <div
         className={`relative flex flex-col items-center justify-center ${
-          isMainProductReel ? "w-[min(98vw,980px)] sm:w-[min(94vw,980px)]" : ""
+          isMainProductReel ? "w-full h-[100dvh] sm:h-auto sm:w-[min(94vw,1100px)]" : ""
         }`}
-        onClick={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          revealControls();
+        }}
       >
-        {/* Exterior Close Button (never covers video) */}
+        {/* Close Button (shows on touch/tap/move, always easy to tap at top-right) */}
         <button
           type="button"
-          onClick={handleClose}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleClose();
+          }}
           aria-label="Close video player"
-          className="absolute -top-10 sm:-top-12 -right-1 sm:-right-2 z-[60] p-1.5 sm:p-2 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white transition-all cursor-pointer border border-white/20 shadow-xl hover:scale-110 flex items-center justify-center"
+          className={`fixed sm:absolute top-4 right-4 sm:-top-12 sm:-right-2 z-[70] p-2.5 sm:p-2 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white transition-all duration-200 cursor-pointer border border-white/25 shadow-xl hover:scale-110 flex items-center justify-center ${
+            showOverlayControls ? "opacity-100" : "opacity-0 pointer-events-none sm:opacity-100 sm:pointer-events-auto"
+          }`}
         >
-          <X className="w-4 h-4 sm:w-5 sm:h-5" />
+          <X className="w-5 h-5" />
         </button>
 
         {/* Side Nav Arrows (Desktop - Placed outside 9:16 frame, only when multiple reels exist) */}
@@ -305,13 +337,13 @@ export default function ReelPreviewModal({
           </>
         )}
 
-        {/* REELS CONTAINER: 16:9 ADAPTIVE FOR MAIN PRODUCT DEMO, 9:16 FOR ADDONS */}
+        {/* REELS CONTAINER: FULLSCREEN 16:9 FOR MAIN PRODUCT DEMO, 9:16 FOR ADDONS */}
         <div
           className={`relative ${
             isMainProductReel
-              ? "aspect-video w-[min(98vw,980px)] sm:w-[min(94vw,980px)] max-h-[72vh]"
-              : "aspect-[9/16] h-[min(90vh,760px)] w-auto max-w-[94vw]"
-          } bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/15 flex items-center justify-center select-none`}
+              ? "w-full h-full sm:h-auto sm:aspect-video sm:w-[min(94vw,1100px)] sm:max-h-[82vh] rounded-none sm:rounded-3xl"
+              : "aspect-[9/16] h-[min(90vh,760px)] w-auto max-w-[94vw] rounded-2xl sm:rounded-3xl"
+          } bg-black overflow-hidden shadow-2xl ring-1 ring-white/15 flex items-center justify-center select-none`}
         >
           {/* Top Video Progress & Scrub Bar (For 9:16 Addon reels only; 5-min demo uses dedicated playing bar below) */}
           {!isMainProductReel && (
