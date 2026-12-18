@@ -54,6 +54,25 @@ export default function ReelPreviewModal({
   const [showControls, setShowControls] = useState<boolean>(false); // Texts around OFF by default
 
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [showOverlayControls, setShowOverlayControls] = useState(true);
+  const hideControlsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const revealControls = () => {
+    setShowOverlayControls(true);
+    if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
+    hideControlsTimerRef.current = setTimeout(() => {
+      setShowOverlayControls(false);
+    }, 3000);
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      revealControls();
+    }
+    return () => {
+      if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
+    };
+  }, [isOpen, activeReelId]);
 
   const handleClose = () => {
     if (videoRef.current) {
@@ -258,26 +277,6 @@ export default function ReelPreviewModal({
   const isAddonInCart = currentReel.addonId
     ? selectedAddonIds.includes(currentReel.addonId)
     : false;
-
-  const [showOverlayControls, setShowOverlayControls] = useState(true);
-  const hideControlsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const revealControls = () => {
-    setShowOverlayControls(true);
-    if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
-    hideControlsTimerRef.current = setTimeout(() => {
-      setShowOverlayControls(false);
-    }, 3000);
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      revealControls();
-    }
-    return () => {
-      if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
-    };
-  }, [isOpen, activeReelId]);
 
   return (
     <div
