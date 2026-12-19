@@ -4,7 +4,7 @@
 ThinkTools (https://thinktools.in) publishes offline Microsoft Excel (.xlsx) estimation workbooks for Indian residential construction, built from 10+ years building homes. No SaaS subscriptions, no macros required. Formula cells are protected by default while yellow input cells stay unlocked for editing (no password).
 
 ## Pricing Structure (One-Time Payment in INR)
-- Construction Calculator Pro (44 Connected Excel Sheets): ₹299
+- Construction Calculator Pro (53 Connected Excel Sheets): ₹299
 - Individual Companion Add-ons (Homeowner or Contractor): ₹99 each
 - 4-in-1 Homeowner Bundle (Pro + 3 Homeowner Add-ons): ₹499
 - 4-in-1 Contractor Bundle (Pro + 3 Contractor Add-ons): ₹499
@@ -19,13 +19,13 @@ ThinkTools (https://thinktools.in) publishes offline Microsoft Excel (.xlsx) est
    - Focus: Prepare client quotes and BOQs in Excel with 9-city sample rates, wastage factors, and Feet/Metres toggle.
    - Companion Add-ons: Site Expense & Profit Tracker, Labour Attendance & Weekly Wage Sheet, Payment Collection Tracker.
 
-## 44-Sheet Workbook Architecture
-- Part 1 — Setup & Orientation: Home, Start Here, Quick Start, Quick Estimate, Setup (1-cell Feet/Metres toggle)
-- Part 2 — Quantity Takeoffs: Room Area, Earthwork, Paint & Tiles, Exterior & Roof, Concrete (IS 456), Bricks & Blocks, Plaster, Steel (IS 1786 by bar diameter 8mm–25mm), Services (Electrical & Plumbing), Doors & Windows, Additional Works (Sump, Septic Tank, Compound Wall)
-- Part 3 — Budget & Costing: Material Compare, Cost Estimate, My Extra Works, Room Costs, Stage Budget, What If
-- Part 4 — Execution & Site Control: Cash Flow, Stage Checklist, Order List, Material Received, Task Tracker, Permits
-- Part 5 — Rates & Starter Plans: Rates, Rate Sets, Rate Quotes, Assumptions, Terms & Disclaimer, Starter Plans (2BHK, 3BHK, Villa, Renovation)
-- Part 6 — Reports & Contractor Workflows: Dashboard, Client Report, Bill Check, Projects, Bids, Payments, Contacts & Vendors, Timeline, Quotation, Rate Library
+## 53-Sheet Workbook Architecture
+- Part 1 — Setup & Rates: Home, Start Here, Quick Start, Quick Estimate, Mini BOQ, Setup (1-cell Feet/Metres toggle), Rates, Rate Sets, Rate Library, Rate Quotes
+- Part 2 — Quantity Takeoffs: Room Area, Earthwork, Foundation & Plinth, Concrete (IS 456), Formwork, Steel (IS 1786 by bar diameter 8mm–25mm), Bricks & Blocks, Plaster, Doors & Windows, Services (Electrical & Plumbing), Paint & Tiles, Finishes & Fittings, Exterior & Roof, More Work Items, Additional Works (Sump, Septic Tank, Compound Wall), Site Services Extras
+- Part 3 — Budget & Costing: Material Compare, Cost Estimate, My Extra Works, Project Costs, Room Costs, Stage Budget, What If
+- Part 4 — Execution & Site Control: Cash Flow, Order List, Material Received, Stage Checklist, Task Tracker, Timeline, Permits, Payments, Projects, Bids, Bill Check, Contacts & Vendors
+- Part 5 — Reports & Quotes: BOQ Summary, Contractor Quote, Quotation, Client Report, Dashboard
+- Part 6 — Reference & Starter Plans: Assumptions, Terms & Disclaimer, Starter Plans (2BHK, 3BHK, Villa, Renovation)
 
 ## Frequently Asked Questions
 - **What software is required?** Microsoft Excel 2016 or later / Microsoft 365 (Windows or Mac). Pure .xlsx formulas, zero macros.

@@ -721,7 +721,9 @@ export default function ConstructionCalculatorLanding({
                     </span>
                   </div>
 
-                  <SimpleGallery onUnlockClick={() => handleBuyClick("gallery")} />
+                  <div id="calculator-gallery" className="scroll-mt-20">
+                    <SimpleGallery onUnlockClick={() => handleBuyClick("gallery")} />
+                  </div>
 
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                     <button
@@ -1197,7 +1199,7 @@ export default function ConstructionCalculatorLanding({
             </div>
 
             {/* Optional ₹99 Individual Companion Tools */}
-            <div className="pt-5 border-t border-slate-200">
+            <div id="business-tools" className="pt-5 border-t border-slate-200 scroll-mt-20">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div>
                   <h3 className="text-base sm:text-lg font-black text-slate-950">

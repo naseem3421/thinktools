@@ -119,13 +119,52 @@ export default function ReelPreviewModal({
     }
   };
 
-  // Handle ESC key and body scroll lock
+  const handlePrev = () => {
+    const prevIndex = (currentIndex - 1 + reelList.length) % reelList.length;
+    onSelectReel(reelList[prevIndex].id);
+  };
+
+  const handleNext = () => {
+    const nextIndex = (currentIndex + 1) % reelList.length;
+    onSelectReel(reelList[nextIndex].id);
+  };
+
+  const togglePlayPause = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPlaying(true);
+      setShowControls(false);
+      if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+      setShowControls(true);
+      if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
+    }
+    setShowCenterIcon(true);
+    setTimeout(() => setShowCenterIcon(false), 500);
+  };
+
+  // Body scroll lock and player defaults when it opens
   useEffect(() => {
     if (!isOpen) return;
 
     // When player opens: texts around are OFF and volume is ON
     setShowControls(false);
     setIsMuted(false);
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isOpen]);
+
+  // Keyboard controls. Re-subscribed on every render so the arrows act on the current video.
+  useEffect(() => {
+    if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") handleClose();
@@ -137,15 +176,9 @@ export default function ReelPreviewModal({
       }
     };
 
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  });
 
   // Reset video state on reel switch or open
   useEffect(() => {
@@ -210,33 +243,6 @@ export default function ReelPreviewModal({
   };
 
   if (!isOpen || !currentReel) return null;
-
-  const handlePrev = () => {
-    const prevIndex = (currentIndex - 1 + reelList.length) % reelList.length;
-    onSelectReel(reelList[prevIndex].id);
-  };
-
-  const handleNext = () => {
-    const nextIndex = (currentIndex + 1) % reelList.length;
-    onSelectReel(reelList[nextIndex].id);
-  };
-
-  const togglePlayPause = () => {
-    if (!videoRef.current) return;
-    if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsPlaying(true);
-      setShowControls(false);
-      if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
-    } else {
-      videoRef.current.pause();
-      setIsPlaying(false);
-      setShowControls(true);
-      if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
-    }
-    setShowCenterIcon(true);
-    setTimeout(() => setShowCenterIcon(false), 500);
-  };
 
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();

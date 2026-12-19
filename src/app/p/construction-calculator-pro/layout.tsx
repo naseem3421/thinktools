@@ -4,9 +4,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thinktools.in";
 const pageUrl = `${siteUrl}/p/construction-calculator-pro`;
 
 export const metadata: Metadata = {
-  title: "Construction Calculator Pro — 44-Tab Master Civil Suite & BOQ Estimator",
+  title: "Construction Calculator Pro — 53-Tab Master Civil Suite & BOQ Estimator",
   description:
-    "Excel construction cost estimator for Indian residential projects: 44 connected sheets, 4 starter plans, additional works, quantity takeoff, bill check, BOQ and 7 bonus resources. 10+ years building homes. ₹299 one-time.",
+    "Excel construction cost estimator for Indian residential projects: 53 connected sheets, 4 starter plans, additional works, quantity takeoff, bill check, BOQ and 7 bonus resources. 10+ years building homes. ₹299 one-time.",
   keywords: [
     "construction calculator pro",
     "excel construction estimator india",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     canonical: "/p/construction-calculator-pro",
   },
   openGraph: {
-    title: "Construction Calculator Pro — 44-Tab Master Civil Suite & Estimator",
+    title: "Construction Calculator Pro — 53-Tab Master Civil Suite & Estimator",
     description:
-      "Excel construction cost estimator for Indian residential projects: 44 connected sheets, 4 starter plans, additional works, quantity takeoff, bill check, BOQ and 7 bonus resources. 10+ years building homes. ₹299 one-time.",
+      "Excel construction cost estimator for Indian residential projects: 53 connected sheets, 4 starter plans, additional works, quantity takeoff, bill check, BOQ and 7 bonus resources. 10+ years building homes. ₹299 one-time.",
     url: pageUrl,
     type: "website",
     siteName: "Thinktools",
@@ -39,15 +39,15 @@ export const metadata: Metadata = {
         url: `${pageUrl}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Construction Calculator Pro — 44 Connected Excel Sheets for Civil Estimations (₹299)",
+        alt: "Construction Calculator Pro — 53 Connected Excel Sheets for Civil Estimations (₹299)",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Construction Calculator Pro — 44-Tab Master Civil Suite",
+    title: "Construction Calculator Pro — 53-Tab Master Civil Suite",
     description:
-      "Excel construction cost estimator for Indian residential projects: 44 connected sheets, 4 starter plans, additional works, quantity takeoff, bill check, BOQ and 7 bonus resources. 10+ years building homes. ₹299 one-time.",
+      "Excel construction cost estimator for Indian residential projects: 53 connected sheets, 4 starter plans, additional works, quantity takeoff, bill check, BOQ and 7 bonus resources. 10+ years building homes. ₹299 one-time.",
     images: [`${pageUrl}/opengraph-image`],
   },
   other: {
@@ -101,7 +101,7 @@ export default function ConstructionCalculatorLayout({
         "@id": `${pageUrl}#product`,
         "name": "Construction Calculator Pro",
         "description":
-          "Complete 44-worksheet construction cost estimating suite for Indian construction projects. Calculates cement, sand, aggregate, reinforcement steel (IS 1786), brickwork, plaster, flooring, and checks contractor running bills in Excel.",
+          "Complete 53-worksheet construction cost estimating suite for Indian construction projects. Calculates cement, sand, aggregate, reinforcement steel (IS 1786), brickwork, plaster, flooring, and checks contractor running bills in Excel.",
         "url": pageUrl,
         "image": `${pageUrl}/opengraph-image`,
         "sku": "TT-CCP-01",
@@ -144,7 +144,7 @@ export default function ConstructionCalculatorLayout({
             "acceptedAnswer": {
               "@type": "Answer",
               "text":
-                "Construction Calculator Pro uses standard Indian civil formulas (IS 456:2000 for concrete and IS 1786 for reinforcement steel). Users simply type room dimensions (feet or metres) and floor heights, or start with one of 4 ready-made starter plans. The 44 connected tabs automatically calculate cement bags (50kg), sand (cu.ft / brass), aggregate, red bricks/AAC blocks, steel rebar weight by bar diameter (8mm, 10mm, 12mm, 16mm, 20mm, 25mm), and additional works like sumps, septic tanks, and compound walls.",
+                "Construction Calculator Pro uses standard Indian civil formulas (IS 456:2000 for concrete and IS 1786 for reinforcement steel). Users simply type room dimensions (feet or metres) and floor heights, or start with one of 4 ready-made starter plans. The 53 connected tabs automatically calculate cement bags (50kg), sand (cu.ft / brass), aggregate, red bricks/AAC blocks, steel rebar weight by bar diameter (8mm, 10mm, 12mm, 16mm, 20mm, 25mm), and additional works like sumps, septic tanks, and compound walls.",
             },
           },
           {
@@ -180,7 +180,7 @@ export default function ConstructionCalculatorLayout({
             "acceptedAnswer": {
               "@type": "Answer",
               "text":
-                "The bundle includes 22 files: (1) Blank Master Excel Suite with 44 tabs; (2) Pre-filled 1,500 sq.ft Chennai G+1 Villa sample; (3) Pre-filled 1,000 sq.ft Flat Renovation sample; (4) 43-page Master Construction Guide PDF; (5) 7 bonus kits including contractor hiring negotiation scripts, material quality checks, and snag handover checklist.",
+                "The bundle includes 22 files: (1) Blank Master Excel Suite with 53 tabs; (2) Pre-filled 1,500 sq.ft Chennai G+1 Villa sample; (3) Pre-filled 1,000 sq.ft Flat Renovation sample; (4) 43-page Master Construction Guide PDF; (5) 7 bonus kits including contractor hiring negotiation scripts, material quality checks, and snag handover checklist.",
             },
           },
           {

@@ -85,7 +85,7 @@ export default function AboutPage() {
             From 10+ years building homes across India, we saw the same problem on almost every site: homeowners struggle to verify cement, steel, brick, and tile bills, while contractors spend hours rewriting rough quotes and tracking daily site cash on paper.
           </p>
           <p>
-            Most software tools are either expensive monthly subscriptions built for overseas projects or basic phone apps that cannot handle real Indian site dimensions. We built <strong>Construction Calculator Pro (44 Sheets)</strong> in Microsoft Excel so anyone can type room dimensions and local rates into yellow cells and review clear quantities, budgets, and BOQs right away.
+            Most software tools are either expensive monthly subscriptions built for overseas projects or basic phone apps that cannot handle real Indian site dimensions. We built <strong>Construction Calculator Pro (53 Sheets)</strong> in Microsoft Excel so anyone can type room dimensions and local rates into yellow cells and review clear quantities, budgets, and BOQs right away.
           </p>
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -112,7 +112,7 @@ export default function AboutPage() {
             Explore Construction Calculator Pro
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-            ₹299 for the 44-sheet Construction Calculator Pro, ₹99 per companion add-on, ₹499 for a 4-in-1 Homeowner or Contractor bundle, or ₹699 for all 6 add-ons included.
+            ₹299 for the 53-sheet Construction Calculator Pro, ₹99 per companion add-on, ₹499 for a 4-in-1 Homeowner or Contractor bundle, or ₹699 for all 6 add-ons included.
           </p>
           <div className="pt-2">
             <Link

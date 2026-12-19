@@ -6,9 +6,9 @@ const HOMEPAGE_MARKDOWN = `# ThinkTools — Work Smarter
 > Practical engineering calculation engines, Excel construction toolkits, and custom software solutions for Indian builders, civil engineers, contractors, and creators.
 
 ## Flagship Toolkit
-### Construction Calculator Pro (44 Sheets)
+### Construction Calculator Pro (53 Sheets)
 Complete estimation system aligned with Indian Standards (IS 456, IS 1200, CPWD).
-- **Base License:** ₹299 (Master 44-sheet calculation workbook + 4 Starter Plans + PDF quick-start guide + 7 contractor checklists)
+- **Base License:** ₹299 (Master 53-sheet calculation workbook + 4 Starter Plans + PDF quick-start guide + 7 contractor checklists)
 - **4-in-1 Bundle:** ₹499 (Master toolkit + 3 Homeowner or 3 Contractor companion trackers; ₹699 for all 6)
 - **Product Details & Checkout:** https://thinktools.in/p/construction-calculator-pro
 - **Format:** Microsoft Excel (.xlsx) with protected formula cells & editable yellow inputs (no password), 100% offline, zero subscriptions.

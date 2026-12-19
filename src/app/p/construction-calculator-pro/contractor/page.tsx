@@ -7,7 +7,7 @@ const pageUrl = `${siteUrl}/p/construction-calculator-pro/contractor`;
 export const metadata: Metadata = {
   title: "Construction Calculator Pro (Contractor Edition) — Client Quotes & BOQs",
   description:
-    "Make Client Quotes and BOQs in Excel. 44 Connected Excel sheets with unit toggle. Includes Site Expense Tracker, Labour Attendance Sheet, and Payment Collection Tracker.",
+    "Make Client Quotes and BOQs in Excel. 53 Connected Excel sheets with unit toggle. Includes Site Expense Tracker, Labour Attendance Sheet, and Payment Collection Tracker.",
   keywords: [
     "contractor BOQ excel template india",
     "construction quotation excel sheet",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Construction Calculator Pro (Contractor Edition) — ₹299",
     description:
-      "Make Client Quotes and BOQs in Excel. 44 connected sheets with 9-city rates and Feet/Metres toggle, plus optional Site Expense, Labour Wage, and Payment trackers.",
+      "Make Client Quotes and BOQs in Excel. 53 connected sheets with 9-city rates and Feet/Metres toggle, plus optional Site Expense, Labour Wage, and Payment trackers.",
     url: pageUrl,
     type: "website",
     siteName: "Thinktools",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Construction Calculator Pro (Contractor Edition) — ₹299",
     description:
-      "Make Client Quotes and BOQs in Excel. 44 connected sheets for Indian builders and contractors.",
+      "Make Client Quotes and BOQs in Excel. 53 connected sheets for Indian builders and contractors.",
   },
 };
 
@@ -44,7 +44,7 @@ export default function ContractorLandingPage() {
         name: "Can I update my own city rates and send a clean BOQ to clients?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. Change rates once on the Rates tab and all 44 sheets update automatically. You can print or export the 1-page Client Report directly for client sign-offs.",
+          text: "Yes. Change rates once on the Rates tab and all 53 sheets update automatically. You can print or export the 1-page Client Report directly for client sign-offs.",
         },
       },
       {

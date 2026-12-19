@@ -7,7 +7,7 @@ const pageUrl = `${siteUrl}/p/construction-calculator-pro/homeowner`;
 export const metadata: Metadata = {
   title: "Construction Calculator Pro (Homeowner Edition) — Check Quantities & Bills",
   description:
-    "Check Material Quantities and Contractor Bills in Excel. 44 Connected Excel sheets calibrated for Indian site realities. Includes House Budget Tracker, Stage Payment Planner, and Quality Checklist.",
+    "Check Material Quantities and Contractor Bills in Excel. 53 Connected Excel sheets calibrated for Indian site realities. Includes House Budget Tracker, Stage Payment Planner, and Quality Checklist.",
   keywords: [
     "house construction cost calculator excel india",
     "check contractor cement steel bill excel",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Construction Calculator Pro (Homeowner Edition) — ₹299",
     description:
-      "Check Material Quantities and Contractor Bills in Excel. 44 connected sheets for Indian homeowners, plus optional Budget, Payment, and Quality trackers.",
+      "Check Material Quantities and Contractor Bills in Excel. 53 connected sheets for Indian homeowners, plus optional Budget, Payment, and Quality trackers.",
     url: pageUrl,
     type: "website",
     siteName: "Thinktools",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Construction Calculator Pro (Homeowner Edition) — ₹299",
     description:
-      "Check Material Quantities and Contractor Bills in Excel. 44 connected sheets for Indian homeowners.",
+      "Check Material Quantities and Contractor Bills in Excel. 53 connected sheets for Indian homeowners.",
   },
 };
 

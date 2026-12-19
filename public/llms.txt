@@ -6,7 +6,7 @@ ThinkTools creates offline, one-time-purchase Microsoft Excel (.xlsx) workbooks 
 
 ## Flagship Product & Pricing (INR)
 
-- [Construction Calculator Pro (44 Sheets)](https://thinktools.in/p/construction-calculator-pro): ₹299 one-time. 44 connected Excel tabs covering area & room takeoff, earthwork, concrete, steel rebar (8mm–25mm), bricks/AAC blocks, plaster, paint, tiles, electrical & plumbing rough-in, doors/windows, additional works (sump, septic, compound wall), central 9-city rate library, 4 Starter Plans (2BHK, 3BHK, Villa, Renovation), 2 worked examples (1,500 sq.ft New House & 1,000 sq.ft Flat Renovation), 13 PDF guides, and 7 bonus checklists.
+- [Construction Calculator Pro (53 Sheets)](https://thinktools.in/p/construction-calculator-pro): ₹299 one-time. 53 connected Excel tabs covering area & room takeoff, earthwork, concrete, steel rebar (8mm–25mm), bricks/AAC blocks, plaster, paint, tiles, electrical & plumbing rough-in, doors/windows, additional works (sump, septic, compound wall), central 9-city rate library, 4 Starter Plans (2BHK, 3BHK, Villa, Renovation), 2 worked examples (1,500 sq.ft New House & 1,000 sq.ft Flat Renovation), 13 PDF guides, and 7 bonus checklists.
 - [Homeowner Edition](https://thinktools.in/p/construction-calculator-pro/homeowner): Tailored for house builders checking material quantities and contractor bills. Companion add-ons (₹99 each, or ₹499 4-in-1 bundle):
   - House Budget & Expense Tracker
   - Stage-wise Payment Planner
@@ -22,7 +22,7 @@ ThinkTools creates offline, one-time-purchase Microsoft Excel (.xlsx) workbooks 
 - [Home](https://thinktools.in/): Product overview and custom calculator/software enquiries.
 - [About ThinkTools](https://thinktools.in/about): Background, 10+ years building homes, and product philosophy.
 - [Contact & Support](https://thinktools.in/contact): Order help, Excel compatibility support, and WhatsApp support (+91 88387 42062).
-- [Full AI Context (llms-full.txt)](https://thinktools.in/llms-full.txt): Detailed 44-sheet breakdown and Q&A.
+- [Full AI Context (llms-full.txt)](https://thinktools.in/llms-full.txt): Detailed 53-sheet breakdown and Q&A.
 - [Terms of Service](https://thinktools.in/terms) | [Privacy Policy](https://thinktools.in/privacy-policy) | [Refund Policy](https://thinktools.in/refund-policy) | [Shipping Policy](https://thinktools.in/shipping-policy)
 
 ## Contact Information
